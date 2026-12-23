@@ -128,6 +128,219 @@ button { cursor: pointer; }
 }
 
 /* ==========================================================================
+   Avengers: Doomsday-Style GCSE Countdown Banner
+   ========================================================================== */
+.doomsday-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 130% at 50% 110%, rgba(28, 198, 108, 0.24) 0%, rgba(12, 58, 34, 0.14) 42%, rgba(5, 8, 7, 0) 74%),
+    linear-gradient(180deg, #060908 0%, #0A110E 55%, #050807 100%);
+  color: #E7F5EC;
+  border-bottom: 1px solid rgba(56, 232, 134, 0.28);
+  padding: 13px 0 14px;
+}
+
+.doomsday-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 8, 7, 0.85) 0%, rgba(5, 8, 7, 0) 22%, rgba(5, 8, 7, 0) 78%, rgba(5, 8, 7, 0.85) 100%);
+  pointer-events: none;
+}
+
+.doomsday-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.doomsday-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.doomsday-kicker {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #C5D5CC;
+  text-shadow: 0 0 14px rgba(46, 224, 126, 0.35);
+  white-space: nowrap;
+}
+
+.doomsday-target {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(188, 214, 199, 0.72);
+  white-space: nowrap;
+}
+
+.doomsday-clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.doom-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+}
+
+.doom-digits {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #EBF5EF;
+  text-shadow:
+    0 0 18px rgba(42, 220, 122, 0.38),
+    0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.doom-digits.doom-accent {
+  color: #46F096;
+  text-shadow:
+    0 0 20px rgba(56, 238, 140, 0.65),
+    0 0 6px rgba(56, 238, 140, 0.45);
+}
+
+.doom-label {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(180, 212, 193, 0.65);
+  margin-top: 3px;
+}
+
+.doom-sep {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  color: rgba(70, 240, 150, 0.5);
+  line-height: 1;
+  transform: translateY(-4px);
+}
+
+.doom-sep-live {
+  animation: doomPulse 1s steps(2, start) infinite;
+}
+
+@keyframes doomPulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.35; }
+}
+
+.doomsday-controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.doom-exam-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(70, 240, 150, 0.18);
+  padding: 3px;
+  border-radius: var(--r-pill);
+}
+
+.doom-tab {
+  border: 0;
+  background: transparent;
+  color: rgba(212, 232, 220, 0.72);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.doom-tab:hover {
+  color: #fff;
+}
+
+.doom-tab.active {
+  background: rgba(34, 197, 108, 0.22);
+  color: #5CF5A4;
+  box-shadow: inset 0 0 0 1px rgba(70, 240, 150, 0.45);
+}
+
+@media (max-width: 1020px) {
+  .doomsday-inner {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .doomsday-brand {
+    align-items: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .doomsday-banner {
+    padding: 11px 0 12px;
+  }
+
+  .doomsday-kicker {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .doomsday-target {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .doomsday-clock {
+    gap: 3px;
+  }
+
+  .doom-unit {
+    min-width: 44px;
+  }
+
+  .doom-digits {
+    font-size: 22px;
+  }
+
+  .doom-sep {
+    font-size: 18px;
+    transform: translateY(-3px);
+  }
+
+  .doom-label {
+    font-size: 8.5px;
+    letter-spacing: 0.11em;
+  }
+
+  .doom-tab {
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+}
+
+/* ==========================================================================
    Tutor Snapshot Banner
    ========================================================================== */
 .snapshot-banner {
@@ -2034,7 +2247,7 @@ button { cursor: pointer; }
    ========================================================================== */
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .app-header, .mobile-bottom-nav, .page-actions, .priority-pills-bar,
+  .doomsday-banner, .app-header, .mobile-bottom-nav, .page-actions, .priority-pills-bar,
   .snapshot-banner, .pin-btn, .tt-toolbar-card, .tt-bottom-bar, .toast {
     display: none !important;
   }
@@ -2045,6 +2258,51 @@ button { cursor: pointer; }
   </style>
 </head>
 <body>
+  <!-- Avengers: Doomsday-Style GCSE Countdown Banner -->
+  <section id="doomsday-banner" class="doomsday-banner" aria-label="GCSE Exams Countdown">
+    <div class="container doomsday-inner">
+      <div class="doomsday-brand">
+        <span class="doomsday-kicker">GCSE EXAMS ARE COMING</span>
+        <span id="doomsday-target-label" class="doomsday-target">BIOLOGY PAPER 1 · 11 MAY 2027 · 09:00 AM</span>
+      </div>
+
+      <div class="doomsday-clock" role="timer" aria-live="off" aria-label="Time remaining until GCSE exam">
+        <div class="doom-unit">
+          <span id="doom-months" class="doom-digits">00</span>
+          <span class="doom-label">Months</span>
+        </div>
+        <span class="doom-sep" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-days" class="doom-digits">00</span>
+          <span class="doom-label">Days</span>
+        </div>
+        <span class="doom-sep" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-hours" class="doom-digits">00</span>
+          <span class="doom-label">Hours</span>
+        </div>
+        <span class="doom-sep" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-mins" class="doom-digits doom-accent">00</span>
+          <span class="doom-label">Mins</span>
+        </div>
+        <span class="doom-sep doom-sep-live" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-secs" class="doom-digits doom-accent">00</span>
+          <span class="doom-label">Secs</span>
+        </div>
+      </div>
+
+      <div class="doomsday-controls">
+        <div class="doom-exam-tabs" role="group" aria-label="Choose GCSE Paper 1 exam countdown">
+          <button type="button" class="doom-tab active" data-doom-exam="biology">Bio · 11 May</button>
+          <button type="button" class="doom-tab" data-doom-exam="chemistry">Chem · 17 May</button>
+          <button type="button" class="doom-tab" data-doom-exam="physics">Phys · 25 May</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Tutor Snapshot Banner (only visible when opened via #share= link) -->
   <div id="tutor-snapshot-banner" class="snapshot-banner hidden" role="status">
     <div class="container snapshot-banner-inner">
@@ -5669,8 +5927,80 @@ const ui = {
   prioritySubject: 'all',
   priorityBand: 'needs-work',
   mobileDayKey: getTodayDayKey(),
-  editingSlot: null
+  editingSlot: null,
+  doomExam: 'biology'            // 'biology' | 'chemistry' | 'physics'
 };
+
+const DOOM_EXAMS = {
+  biology:   { iso: '2027-05-11T09:00:00+01:00', label: 'BIOLOGY PAPER 1 · 11 MAY 2027 · 09:00 AM' },
+  chemistry: { iso: '2027-05-17T09:00:00+01:00', label: 'CHEMISTRY PAPER 1 · 17 MAY 2027 · 09:00 AM' },
+  physics:   { iso: '2027-05-25T09:00:00+01:00', label: 'PHYSICS PAPER 1 · 25 MAY 2027 · 09:00 AM' }
+};
+
+function computeCalendarCountdown(nowDate, targetDate) {
+  if (targetDate <= nowDate) {
+    return { months: 0, days: 0, hours: 0, mins: 0, secs: 0 };
+  }
+  let months = 0;
+  let cursor = new Date(nowDate.getTime());
+  while (months < 120) {
+    const origDay = nowDate.getDate();
+    const next = new Date(nowDate.getFullYear(), nowDate.getMonth() + months + 1, 1);
+    const maxDay = new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate();
+    next.setDate(Math.min(origDay, maxDay));
+    next.setHours(nowDate.getHours(), nowDate.getMinutes(), nowDate.getSeconds(), nowDate.getMilliseconds());
+    if (next <= targetDate) {
+      months++;
+      cursor = next;
+    } else {
+      break;
+    }
+  }
+  let remSec = Math.max(0, Math.floor((targetDate.getTime() - cursor.getTime()) / 1000));
+  const days = Math.floor(remSec / 86400);
+  remSec %= 86400;
+  const hours = Math.floor(remSec / 3600);
+  remSec %= 3600;
+  const mins = Math.floor(remSec / 60);
+  const secs = remSec % 60;
+  return { months, days, hours, mins, secs };
+}
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function updateDoomsdayClock() {
+  const exam = DOOM_EXAMS[ui.doomExam] || DOOM_EXAMS.biology;
+  const target = new Date(exam.iso);
+  const { months, days, hours, mins, secs } = computeCalendarCountdown(new Date(), target);
+
+  const mEl = document.getElementById('doom-months');
+  const dEl = document.getElementById('doom-days');
+  const hEl = document.getElementById('doom-hours');
+  const minEl = document.getElementById('doom-mins');
+  const sEl = document.getElementById('doom-secs');
+  const labelEl = document.getElementById('doomsday-target-label');
+
+  if (mEl) mEl.textContent = pad2(months);
+  if (dEl) dEl.textContent = pad2(days);
+  if (hEl) hEl.textContent = pad2(hours);
+  if (minEl) minEl.textContent = pad2(mins);
+  if (sEl) sEl.textContent = pad2(secs);
+  if (labelEl) labelEl.textContent = exam.label;
+}
+
+function startDoomsdayCountdown() {
+  updateDoomsdayClock();
+  setInterval(updateDoomsdayClock, 1000);
+  document.querySelectorAll('[data-doom-exam]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.doomExam = btn.dataset.doomExam;
+      document.querySelectorAll('[data-doom-exam]').forEach(b => b.classList.toggle('active', b === btn));
+      updateDoomsdayClock();
+    });
+  });
+}
 
 const timer = {
   mode: 'focus',
@@ -5753,6 +6083,7 @@ function init() {
     details.textContent = `${shared.studentName || 'Student'} · ${shared.tier === 'foundation' ? 'Foundation' : 'Higher'} Tier`;
   }
 
+  startDoomsdayCountdown();
   bindEvents();
   renderApp();
 }

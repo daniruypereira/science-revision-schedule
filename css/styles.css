@@ -112,6 +112,219 @@ button { cursor: pointer; }
 }
 
 /* ==========================================================================
+   Avengers: Doomsday-Style GCSE Countdown Banner
+   ========================================================================== */
+.doomsday-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 130% at 50% 110%, rgba(28, 198, 108, 0.24) 0%, rgba(12, 58, 34, 0.14) 42%, rgba(5, 8, 7, 0) 74%),
+    linear-gradient(180deg, #060908 0%, #0A110E 55%, #050807 100%);
+  color: #E7F5EC;
+  border-bottom: 1px solid rgba(56, 232, 134, 0.28);
+  padding: 13px 0 14px;
+}
+
+.doomsday-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 8, 7, 0.85) 0%, rgba(5, 8, 7, 0) 22%, rgba(5, 8, 7, 0) 78%, rgba(5, 8, 7, 0.85) 100%);
+  pointer-events: none;
+}
+
+.doomsday-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.doomsday-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.doomsday-kicker {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #C5D5CC;
+  text-shadow: 0 0 14px rgba(46, 224, 126, 0.35);
+  white-space: nowrap;
+}
+
+.doomsday-target {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(188, 214, 199, 0.72);
+  white-space: nowrap;
+}
+
+.doomsday-clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.doom-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+}
+
+.doom-digits {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #EBF5EF;
+  text-shadow:
+    0 0 18px rgba(42, 220, 122, 0.38),
+    0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.doom-digits.doom-accent {
+  color: #46F096;
+  text-shadow:
+    0 0 20px rgba(56, 238, 140, 0.65),
+    0 0 6px rgba(56, 238, 140, 0.45);
+}
+
+.doom-label {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(180, 212, 193, 0.65);
+  margin-top: 3px;
+}
+
+.doom-sep {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  color: rgba(70, 240, 150, 0.5);
+  line-height: 1;
+  transform: translateY(-4px);
+}
+
+.doom-sep-live {
+  animation: doomPulse 1s steps(2, start) infinite;
+}
+
+@keyframes doomPulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.35; }
+}
+
+.doomsday-controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.doom-exam-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(70, 240, 150, 0.18);
+  padding: 3px;
+  border-radius: var(--r-pill);
+}
+
+.doom-tab {
+  border: 0;
+  background: transparent;
+  color: rgba(212, 232, 220, 0.72);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.doom-tab:hover {
+  color: #fff;
+}
+
+.doom-tab.active {
+  background: rgba(34, 197, 108, 0.22);
+  color: #5CF5A4;
+  box-shadow: inset 0 0 0 1px rgba(70, 240, 150, 0.45);
+}
+
+@media (max-width: 1020px) {
+  .doomsday-inner {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .doomsday-brand {
+    align-items: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .doomsday-banner {
+    padding: 11px 0 12px;
+  }
+
+  .doomsday-kicker {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .doomsday-target {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .doomsday-clock {
+    gap: 3px;
+  }
+
+  .doom-unit {
+    min-width: 44px;
+  }
+
+  .doom-digits {
+    font-size: 22px;
+  }
+
+  .doom-sep {
+    font-size: 18px;
+    transform: translateY(-3px);
+  }
+
+  .doom-label {
+    font-size: 8.5px;
+    letter-spacing: 0.11em;
+  }
+
+  .doom-tab {
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+}
+
+/* ==========================================================================
    Tutor Snapshot Banner
    ========================================================================== */
 .snapshot-banner {
@@ -2018,7 +2231,7 @@ button { cursor: pointer; }
    ========================================================================== */
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .app-header, .mobile-bottom-nav, .page-actions, .priority-pills-bar,
+  .doomsday-banner, .app-header, .mobile-bottom-nav, .page-actions, .priority-pills-bar,
   .snapshot-banner, .pin-btn, .tt-toolbar-card, .tt-bottom-bar, .toast {
     display: none !important;
   }

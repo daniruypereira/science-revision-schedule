@@ -16,6 +16,51 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Avengers: Doomsday-Style GCSE Countdown Banner -->
+  <section id="doomsday-banner" class="doomsday-banner" aria-label="GCSE Exams Countdown">
+    <div class="container doomsday-inner">
+      <div class="doomsday-brand">
+        <span class="doomsday-kicker">GCSE EXAMS ARE COMING</span>
+        <span id="doomsday-target-label" class="doomsday-target">BIOLOGY PAPER 1 · 11 MAY 2027 · 09:00 AM</span>
+      </div>
+
+      <div class="doomsday-clock" role="timer" aria-live="off" aria-label="Time remaining until GCSE exam">
+        <div class="doom-unit">
+          <span id="doom-months" class="doom-digits">00</span>
+          <span class="doom-label">Months</span>
+        </div>
+        <span class="doom-sep" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-days" class="doom-digits">00</span>
+          <span class="doom-label">Days</span>
+        </div>
+        <span class="doom-sep" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-hours" class="doom-digits">00</span>
+          <span class="doom-label">Hours</span>
+        </div>
+        <span class="doom-sep" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-mins" class="doom-digits doom-accent">00</span>
+          <span class="doom-label">Mins</span>
+        </div>
+        <span class="doom-sep doom-sep-live" aria-hidden="true">:</span>
+        <div class="doom-unit">
+          <span id="doom-secs" class="doom-digits doom-accent">00</span>
+          <span class="doom-label">Secs</span>
+        </div>
+      </div>
+
+      <div class="doomsday-controls">
+        <div class="doom-exam-tabs" role="group" aria-label="Choose GCSE Paper 1 exam countdown">
+          <button type="button" class="doom-tab active" data-doom-exam="biology">Bio · 11 May</button>
+          <button type="button" class="doom-tab" data-doom-exam="chemistry">Chem · 17 May</button>
+          <button type="button" class="doom-tab" data-doom-exam="physics">Phys · 25 May</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Tutor Snapshot Banner (only visible when opened via #share= link) -->
   <div id="tutor-snapshot-banner" class="snapshot-banner hidden" role="status">
     <div class="container snapshot-banner-inner">

@@ -37,8 +37,80 @@ const ui = {
   prioritySubject: 'all',
   priorityBand: 'needs-work',
   mobileDayKey: getTodayDayKey(),
-  editingSlot: null
+  editingSlot: null,
+  doomExam: 'biology'            // 'biology' | 'chemistry' | 'physics'
 };
+
+const DOOM_EXAMS = {
+  biology:   { iso: '2027-05-11T09:00:00+01:00', label: 'BIOLOGY PAPER 1 · 11 MAY 2027 · 09:00 AM' },
+  chemistry: { iso: '2027-05-17T09:00:00+01:00', label: 'CHEMISTRY PAPER 1 · 17 MAY 2027 · 09:00 AM' },
+  physics:   { iso: '2027-05-25T09:00:00+01:00', label: 'PHYSICS PAPER 1 · 25 MAY 2027 · 09:00 AM' }
+};
+
+function computeCalendarCountdown(nowDate, targetDate) {
+  if (targetDate <= nowDate) {
+    return { months: 0, days: 0, hours: 0, mins: 0, secs: 0 };
+  }
+  let months = 0;
+  let cursor = new Date(nowDate.getTime());
+  while (months < 120) {
+    const origDay = nowDate.getDate();
+    const next = new Date(nowDate.getFullYear(), nowDate.getMonth() + months + 1, 1);
+    const maxDay = new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate();
+    next.setDate(Math.min(origDay, maxDay));
+    next.setHours(nowDate.getHours(), nowDate.getMinutes(), nowDate.getSeconds(), nowDate.getMilliseconds());
+    if (next <= targetDate) {
+      months++;
+      cursor = next;
+    } else {
+      break;
+    }
+  }
+  let remSec = Math.max(0, Math.floor((targetDate.getTime() - cursor.getTime()) / 1000));
+  const days = Math.floor(remSec / 86400);
+  remSec %= 86400;
+  const hours = Math.floor(remSec / 3600);
+  remSec %= 3600;
+  const mins = Math.floor(remSec / 60);
+  const secs = remSec % 60;
+  return { months, days, hours, mins, secs };
+}
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function updateDoomsdayClock() {
+  const exam = DOOM_EXAMS[ui.doomExam] || DOOM_EXAMS.biology;
+  const target = new Date(exam.iso);
+  const { months, days, hours, mins, secs } = computeCalendarCountdown(new Date(), target);
+
+  const mEl = document.getElementById('doom-months');
+  const dEl = document.getElementById('doom-days');
+  const hEl = document.getElementById('doom-hours');
+  const minEl = document.getElementById('doom-mins');
+  const sEl = document.getElementById('doom-secs');
+  const labelEl = document.getElementById('doomsday-target-label');
+
+  if (mEl) mEl.textContent = pad2(months);
+  if (dEl) dEl.textContent = pad2(days);
+  if (hEl) hEl.textContent = pad2(hours);
+  if (minEl) minEl.textContent = pad2(mins);
+  if (sEl) sEl.textContent = pad2(secs);
+  if (labelEl) labelEl.textContent = exam.label;
+}
+
+function startDoomsdayCountdown() {
+  updateDoomsdayClock();
+  setInterval(updateDoomsdayClock, 1000);
+  document.querySelectorAll('[data-doom-exam]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.doomExam = btn.dataset.doomExam;
+      document.querySelectorAll('[data-doom-exam]').forEach(b => b.classList.toggle('active', b === btn));
+      updateDoomsdayClock();
+    });
+  });
+}
 
 const timer = {
   mode: 'focus',
@@ -121,6 +193,7 @@ function init() {
     details.textContent = `${shared.studentName || 'Student'} · ${shared.tier === 'foundation' ? 'Foundation' : 'Higher'} Tier`;
   }
 
+  startDoomsdayCountdown();
   bindEvents();
   renderApp();
 }
