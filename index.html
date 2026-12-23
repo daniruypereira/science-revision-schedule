@@ -13,7 +13,2036 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+/* ==========================================================================
+   Science Revision Schedule — Calm, Friendly, Responsive UI System
+   ========================================================================== */
+
+:root {
+  /* Palette — Clean, Bright, Approachable */
+  --bg-page: #F6F7F9;
+  --bg-card: #FFFFFF;
+  --bg-muted: #EEF0F4;
+  --bg-hover: #F1F3F6;
+
+  --ink-strong: #141824;
+  --ink-body: #343C4E;
+  --ink-muted: #667085;
+
+  --border: rgba(20, 24, 36, 0.09);
+  --border-strong: rgba(20, 24, 36, 0.16);
+
+  /* Brand & Subjects */
+  --brand: #167953;
+  --brand-hover: #116142;
+  --brand-soft: #E9F6F0;
+
+  --bio: #167953;
+  --bio-soft: #E9F6F0;
+  --chem: #1769AA;
+  --chem-soft: #EAF4FC;
+  --phys: #C85A17;
+  --phys-soft: #FDF1E8;
+
+  /* Confidence Scale (0★ – 3★) */
+  --c0: #C82829;
+  --c0-bg: #FEECEC;
+  --c1: #D45B12;
+  --c1-bg: #FFF1E6;
+  --c2: #A67500;
+  --c2-bg: #FEF6DC;
+  --c3: #167953;
+  --c3-bg: #E9F6F0;
+
+  /* Radii & Shadows */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.07), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 18px 42px rgba(16, 24, 40, 0.16);
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --header-h: 64px;
+  --mobile-nav-h: 64px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-strong);
+  background: var(--bg-page);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+p { margin: 0; }
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+.hidden { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   Tutor Snapshot Banner
+   ========================================================================== */
+.snapshot-banner {
+  background: var(--ink-strong);
+  color: #fff;
+  padding: 10px 0;
+  font-size: 13.5px;
+}
+
+.snapshot-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.snapshot-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.snapshot-pill {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.snapshot-banner-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.snapshot-banner .btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Header — Clean, Spacious, Uncluttered
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.app-subtitle {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-muted);
+  padding: 4px;
+  border-radius: var(--r-md);
+}
+
+.nav-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.nav-tab:hover { color: var(--ink-strong); }
+
+.nav-tab.active {
+  background: var(--bg-card);
+  color: var(--ink-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--c0-bg);
+  color: var(--c0);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.save-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand);
+  background: var(--brand-soft);
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+}
+
+.profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.profile-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* ==========================================================================
+   Buttons & Form Controls
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-sm {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:hover { background: var(--brand-hover); }
+
+.btn-outline {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--ink-strong);
+}
+
+.btn-outline:hover { background: var(--bg-hover); }
+
+.btn-subtle {
+  background: var(--bg-muted);
+  color: var(--ink-body);
+}
+
+.btn-subtle:hover {
+  background: #E4E7EE;
+  color: var(--ink-strong);
+}
+
+.btn-danger { color: var(--c0); }
+
+.clean-select, .text-input {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  font-size: 14px;
+  color: var(--ink-strong);
+}
+
+.clean-select:focus, .text-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(22, 121, 83, 0.14);
+}
+
+.full-width { width: 100%; }
+
+.mono-input {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.seg-control {
+  display: inline-flex;
+  background: var(--bg-muted);
+  padding: 3px;
+  border-radius: var(--r-sm);
+}
+
+.full-seg {
+  display: flex;
+  width: 100%;
+}
+
+.full-seg .seg-btn { flex: 1; }
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-body);
+  transition: all 0.14s ease;
+}
+
+.seg-btn.active {
+  background: var(--bg-card);
+  color: var(--ink-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Main Layout & Shared Page Header
+   ========================================================================== */
+.app-main {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+
+.view-section {
+  display: none;
+  animation: viewFade 0.18s ease;
+}
+
+.view-section.active { display: block; }
+
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.page-heading {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+.page-lead {
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  max-width: 640px;
+}
+
+.page-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   VIEW 1: SCIENCE CHECKLIST — Subject Switcher, Clean Pills & Paper Groups
+   ========================================================================== */
+.subject-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.subject-tab-card {
+  text-align: left;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.subject-tab-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.subject-tab-card.active.subj-biology {
+  border-color: var(--bio);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF7 100%);
+  box-shadow: 0 4px 14px rgba(22, 121, 83, 0.10);
+}
+
+.subject-tab-card.active.subj-chemistry {
+  border-color: var(--chem);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3F9FE 100%);
+  box-shadow: 0 4px 14px rgba(23, 105, 170, 0.10);
+}
+
+.subject-tab-card.active.subj-physics {
+  border-color: var(--phys);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FEF8F3 100%);
+  box-shadow: 0 4px 14px rgba(200, 90, 23, 0.10);
+}
+
+.subject-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subject-tab-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.subj-biology .subject-tab-name { color: var(--bio); }
+.subj-chemistry .subject-tab-name { color: var(--chem); }
+.subj-physics .subject-tab-name { color: var(--phys); }
+
+.subject-exam-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  background: var(--bg-muted);
+  color: var(--ink-body);
+}
+
+.subject-tab-bar {
+  height: 7px;
+  background: var(--bg-muted);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.subject-tab-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  transition: width 0.25s ease;
+}
+
+.subj-biology .subject-tab-fill { background: var(--bio); }
+.subj-chemistry .subject-tab-fill { background: var(--chem); }
+.subj-physics .subject-tab-fill { background: var(--phys); }
+
+.subject-tab-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* Search & Quick Filter Pills */
+.checklist-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.search-field svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search-field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 40px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  font-size: 14px;
+}
+
+.search-field input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(22, 121, 83, 0.12);
+}
+
+.quick-filters, .pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--ink-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  transition: all 0.14s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.filter-pill.active {
+  background: var(--ink-strong);
+  border-color: var(--ink-strong);
+  color: #fff;
+}
+
+/* Calm 1-Line Confidence Guide */
+.rating-guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.guide-prompt {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.guide-scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scale-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+}
+
+.chip-0 { background: var(--c0-bg); color: var(--c0); }
+.chip-1 { background: var(--c1-bg); color: var(--c1); }
+.chip-2 { background: var(--c2-bg); color: var(--c2); }
+.chip-3 { background: var(--c3-bg); color: var(--c3); }
+
+/* Paper 1 / Paper 2 Sections */
+.papers-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.paper-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  flex-wrap: wrap;
+}
+
+.paper-group-title {
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.paper-exam-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-body);
+  background: var(--bg-muted);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+}
+
+.units-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Clean Collapsible Unit Card */
+.unit-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.unit-toggle {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.unit-toggle:hover { background: #FAFBFD; }
+
+.unit-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.unit-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.subj-biology .unit-code { background: var(--bio-soft); color: var(--bio); }
+.subj-chemistry .unit-code { background: var(--chem-soft); color: var(--chem); }
+.subj-physics .unit-code { background: var(--phys-soft); color: var(--phys); }
+
+.unit-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.unit-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.unit-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.unit-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-muted);
+  color: var(--ink-body);
+}
+
+.unit-pill.urgent-pill {
+  background: var(--c0-bg);
+  color: var(--c0);
+}
+
+.unit-chevron {
+  color: var(--ink-muted);
+  transition: transform 0.2s ease;
+}
+
+.unit-card.collapsed .unit-chevron { transform: rotate(-90deg); }
+.unit-card.collapsed .unit-body { display: none; }
+
+.unit-body {
+  border-top: 1px solid var(--border);
+}
+
+.subhead-row {
+  padding: 8px 20px;
+  background: #F9FAFC;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-row:last-child { border-bottom: 0; }
+
+.topic-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.topic-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  padding-top: 2px;
+  min-width: 58px;
+  flex-shrink: 0;
+}
+
+.topic-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-strong);
+  line-height: 1.4;
+}
+
+.topic-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.mini-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.tag-ht { background: #E9ECF2; color: var(--ink-strong); }
+.tag-rp { background: #E5F6F8; color: #0E6B7B; }
+.tag-paper { background: var(--bg-muted); color: var(--ink-body); }
+.tag-bio { background: var(--bio-soft); color: var(--bio); }
+.tag-chem { background: var(--chem-soft); color: var(--chem); }
+.tag-phys { background: var(--phys-soft); color: var(--phys); }
+
+/* Unified 4-Step Confidence Selector (0★ | 1★ | 2★ | 3★) */
+.confidence-picker {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-muted);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.conf-opt {
+  border: 0;
+  background: transparent;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all 0.14s ease;
+}
+
+.conf-opt:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-strong);
+}
+
+.conf-opt.selected.opt-0 {
+  background: var(--c0);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.conf-opt.selected.opt-1 {
+  background: var(--c1);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.conf-opt.selected.opt-2 {
+  background: #D99B00;
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.conf-opt.selected.opt-3 {
+  background: var(--c3);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
+   ========================================================================== */
+.readiness-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.readiness-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.readiness-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.readiness-subj {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.subj-biology .readiness-subj { color: var(--bio); }
+.subj-chemistry .readiness-subj { color: var(--chem); }
+.subj-physics .readiness-subj { color: var(--phys); }
+
+.readiness-score {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+/* Visual 4-Color Stacked Confidence Bar */
+.stacked-bar {
+  display: flex;
+  height: 10px;
+  background: var(--bg-muted);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  margin-bottom: 12px;
+  gap: 1px;
+}
+
+.seg-0 { background: var(--c0); }
+.seg-1 { background: var(--c1); }
+.seg-2 { background: #E3A700; }
+.seg-3 { background: var(--c3); }
+
+.readiness-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.mini-counts {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.mini-counts span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.gentle-callout {
+  background: #FFF9E6;
+  border: 1px solid #F3DC96;
+  color: #6B4D00;
+  border-radius: var(--r-md);
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.priorities-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.card-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card-panel-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-panel-title {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.card-panel-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.priority-pills-bar {
+  padding: 12px 20px;
+  background: #FAFBFD;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.priority-pills-bar .filter-pill {
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.priority-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.priority-row:last-child { border-bottom: 0; }
+
+.priority-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rank-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  min-width: 28px;
+  padding-top: 2px;
+}
+
+.priority-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pin-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s ease;
+}
+
+.pin-btn:hover {
+  color: var(--ink-strong);
+  background: var(--bg-hover);
+}
+
+.pin-btn.pinned {
+  background: var(--phys-soft);
+  border-color: var(--phys);
+  color: var(--phys);
+}
+
+.weak-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 14px 20px;
+  text-align: left;
+  transition: background 0.14s ease;
+  display: block;
+}
+
+.weak-row:last-child { border-bottom: 0; }
+.weak-row:hover { background: #FAFBFD; }
+
+.weak-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.weak-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-strong);
+}
+
+.weak-avg {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.weak-bar {
+  height: 7px;
+  background: var(--bg-muted);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.weak-bar-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+}
+
+.weak-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.empty-box {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.empty-box h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.empty-box p {
+  max-width: 360px;
+  margin: 0 auto 16px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   VIEW 3: POMODORO REVISION TIMETABLE — Calm, Spacious, Clickable
+   ========================================================================== */
+.day-off-gate {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 36px 32px;
+  max-width: 720px;
+  margin: 16px auto;
+  box-shadow: var(--shadow-md);
+}
+
+.gate-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  margin-bottom: 12px;
+}
+
+.day-off-gate h3 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.day-off-gate p {
+  color: var(--ink-body);
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+.gate-choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.day-choice-card {
+  text-align: left;
+  padding: 20px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-strong);
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.day-choice-card:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  transform: translateY(-2px);
+}
+
+.day-choice-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+
+.day-choice-sub {
+  font-size: 13.5px;
+  color: var(--ink-body);
+}
+
+/* Timetable Toolbar */
+.tt-toolbar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.tt-toolbar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.tt-progress-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  background: var(--brand-soft);
+  padding: 9px 14px;
+  border-radius: var(--r-pill);
+}
+
+/* Subject Coverage Strip */
+.coverage-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.cov-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cov-pill.missing {
+  border-style: dashed;
+  border-color: var(--c1);
+  background: var(--c1-bg);
+  color: var(--c1);
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cov-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Day Picker Tabs (Mobile/Tablet) */
+.day-tabs {
+  display: none;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.day-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: var(--r-sm);
+  padding: 9px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-body);
+}
+
+.day-tab.active {
+  background: var(--ink-strong);
+  border-color: var(--ink-strong);
+  color: #fff;
+}
+
+.day-tab .off-dot {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.day-tab.active .off-dot { color: #8DE5BE; }
+
+/* Desktop 7-Day Grid (Clean & Airy) */
+.schedule-surface {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: 118px repeat(7, minmax(134px, 1fr));
+  min-width: 1056px;
+}
+
+.wg-cell {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 7px;
+  min-height: 68px;
+}
+
+.wg-cell:last-child { border-right: 0; }
+
+.wg-head {
+  min-height: 52px;
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+.wg-head.is-off {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.wg-head-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.wg-head.is-off .wg-head-sub { color: var(--brand); }
+
+.wg-time {
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 10px;
+}
+
+.wg-time-main {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+.wg-time-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.wg-band {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px;
+}
+
+.band-school { background: #F1F3F8; color: var(--ink-body); }
+.band-weekend { background: #FAFBFD; color: var(--ink-muted); font-weight: 500; }
+.band-rest { background: var(--brand-soft); color: var(--brand); }
+.band-bedtime { background: #1B2130; color: rgba(255, 255, 255, 0.92); min-height: 42px; }
+
+/* Clean Clickable Session Cards (no tiny cluttered icon buttons!) */
+.session-card {
+  width: 100%;
+  height: 100%;
+  min-height: 54px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  transition: all 0.14s ease;
+  background: #FAFBFD;
+}
+
+.session-card.type-study {
+  background: #FFFFFF;
+  border-left: 4px solid var(--slot-color, var(--brand));
+  box-shadow: var(--shadow-sm);
+}
+
+.session-card.type-study:hover {
+  border-color: var(--border-strong);
+  border-left-color: var(--slot-color, var(--brand));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.session-card.type-study.is-done {
+  background: var(--brand-soft);
+  border-color: rgba(22, 121, 83, 0.25);
+  border-left-color: var(--brand);
+}
+
+.session-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.session-subj {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink-strong);
+  line-height: 1.2;
+}
+
+.session-done-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.session-note {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.session-card.type-break {
+  background: #F4F5F8;
+  border: 1px dashed var(--border-strong);
+  align-items: center;
+  color: var(--ink-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.session-card.type-empty {
+  background: transparent;
+  border: 1px dashed transparent;
+  align-items: center;
+  color: transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.session-card.type-empty:hover,
+.session-card.type-empty:focus-visible {
+  background: #F9FAFC;
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.session-card.type-rest {
+  background: var(--brand-soft);
+  border-color: transparent;
+  align-items: center;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: default;
+}
+
+/* Mobile / Tablet Vertical Timeline */
+.day-timeline {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.timeline-band {
+  padding: 12px 15px;
+  border-radius: var(--r-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.timeline-time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 2px;
+}
+
+.day-timeline .session-card.type-empty {
+  border-color: var(--border);
+  color: var(--ink-muted);
+}
+
+.tt-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.tt-tip {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.tt-bottom-btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Mobile Bottom Navigation
+   ========================================================================== */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--mobile-nav-h);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  z-index: 50;
+  padding: 4px 8px env(safe-area-inset-bottom, 4px);
+}
+
+.mobile-nav-btn {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  position: relative;
+}
+
+.mobile-nav-btn.active { color: var(--brand); }
+
+.mobile-dot {
+  position: absolute;
+  top: 7px;
+  right: calc(50% - 16px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c0);
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 24, 36, 0.48);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  background: var(--bg-card);
+  border-radius: var(--r-lg);
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-wide { max-width: 560px; }
+.modal-timer { max-width: 400px; }
+
+.modal-header {
+  padding: 20px 22px 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.modal-subtitle {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.modal-close {
+  border: 0;
+  background: var(--bg-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--ink-body);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-close:hover { background: #E4E7EE; }
+
+.modal-body { padding: 20px 22px; }
+
+.modal-footer {
+  padding: 12px 22px 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.modal-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0;
+}
+
+.form-group { margin-bottom: 15px; }
+.form-group:last-child { margin-bottom: 0; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-body);
+  margin-bottom: 6px;
+}
+
+.field-hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.copy-row {
+  display: flex;
+  gap: 8px;
+}
+
+.copy-row input { flex: 1; }
+
+.backup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.backup-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Session Quick Action Bar inside Slot Modal */
+.slot-quick-actions {
+  padding: 14px 22px;
+  background: #F4FBF7;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+}
+
+.slot-quick-actions .btn { flex: 1; }
+
+/* Subject Chips inside Modal */
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.chip-del {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 16px;
+  padding: 0 2px;
+}
+
+.chip-del:hover { color: var(--c0); }
+
+.sug-chip {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-card);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-body);
+}
+
+.sug-chip:hover {
+  border-style: solid;
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* Pomodoro Timer */
+.timer-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.timer-ring-wrap {
+  position: relative;
+  width: 204px;
+  height: 204px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-ring-bg {
+  fill: none;
+  stroke: var(--bg-muted);
+  stroke-width: 9;
+}
+
+.timer-ring-fg {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-readout {
+  position: absolute;
+  text-align: center;
+}
+
+.timer-clock {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.timer-phase {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.timer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink-strong);
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Smartphone)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .priorities-layout { grid-template-columns: 1fr; }
+  .week-grid { display: none; }
+  .day-tabs { display: flex; }
+  .day-timeline { display: flex; }
+}
+
+@media (max-width: 780px) {
+  .subject-switcher,
+  .readiness-grid,
+  .gate-choices,
+  .settings-row {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-row,
+  .priority-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .confidence-picker {
+    width: 100%;
+  }
+
+  .conf-opt {
+    flex: 1;
+    height: 40px;
+  }
+
+  .priority-right {
+    width: 100%;
+  }
+
+  .priority-right .confidence-picker {
+    flex: 1;
+  }
+}
+
+@media (max-width: 680px) {
+  .container { padding: 0 14px; }
+
+  .desktop-nav { display: none; }
+  .mobile-bottom-nav { display: flex; }
+  .save-pill { display: none; }
+  .app-subtitle { display: none; }
+
+  .header-inner { height: 58px; gap: 8px; }
+  .brand-block { min-width: 0; flex: 1 1 auto; gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .brand-titles { min-width: 0; }
+  .app-title { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; }
+  .profile-btn { padding: 0 9px; gap: 5px; font-size: 12px; height: 34px; max-width: 118px; }
+  .profile-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .app-main {
+    padding-top: 16px;
+    padding-bottom: calc(var(--mobile-nav-h) + 28px);
+  }
+
+  .page-heading { font-size: 22px; }
+
+  .subject-switcher {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .subject-tab-card {
+    padding: 11px 10px;
+    gap: 6px;
+  }
+
+  .subject-tab-name { font-size: 14px; }
+  .subject-exam-chip { display: none; }
+  .subject-tab-meta { font-size: 11px; }
+
+  .search-field { max-width: none; }
+  .rating-guide-bar { padding: 10px 12px; }
+  .guide-prompt { display: none; }
+
+  .unit-toggle { padding: 14px 15px; }
+  .topic-row { padding: 13px 15px; }
+
+  .day-off-gate { padding: 24px 18px; }
+  .slot-quick-actions { flex-direction: column; }
+
+  .toast {
+    bottom: calc(var(--mobile-nav-h) + 14px);
+    max-width: calc(100vw - 28px);
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   Print / Tutor PDF Summary
+   ========================================================================== */
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .app-header, .mobile-bottom-nav, .page-actions, .priority-pills-bar,
+  .snapshot-banner, .pin-btn, .tt-toolbar-card, .tt-bottom-bar, .toast {
+    display: none !important;
+  }
+  .priorities-layout { grid-template-columns: 1fr; }
+  .card-panel, .readiness-card { box-shadow: none; break-inside: avoid; }
+}
+
+  </style>
 </head>
 <body>
   <!-- Tutor Snapshot Banner (only visible when opened via #share= link) -->
@@ -478,6 +2507,4521 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+// --- syllabus.js ---
+// AQA GCSE Combined Science: Trilogy (8464) Complete Specification Dataset
+// Generated directly from AQA-8464-SP-2016.PDF with June 2027 Paper 1 exam dates
+
+const SCIENCE_SUBJECTS = {
+  "biology": {
+    "id": "biology",
+    "name": "Biology",
+    "shortName": "Bio",
+    "paper1Date": "2027-05-11",
+    "paper1Label": "11 May 2027 (AM \u00b7 1h 15m)",
+    "paper1Code": "8464/B/1",
+    "paper2Code": "8464/B/2",
+    "examOrder": 1
+  },
+  "chemistry": {
+    "id": "chemistry",
+    "name": "Chemistry",
+    "shortName": "Chem",
+    "paper1Date": "2027-05-17",
+    "paper1Label": "17 May 2027 (AM \u00b7 1h 15m)",
+    "paper1Code": "8464/C/1",
+    "paper2Code": "8464/C/2",
+    "examOrder": 2
+  },
+  "physics": {
+    "id": "physics",
+    "name": "Physics",
+    "shortName": "Phys",
+    "paper1Date": "2027-05-25",
+    "paper1Label": "25 May 2027 (AM \u00b7 1h 15m)",
+    "paper1Code": "8464/P/1",
+    "paper2Code": "8464/P/2",
+    "examOrder": 3
+  }
+};
+
+const SYLLABUS_UNITS = [
+  {
+    "id": "4.1",
+    "subject": "biology",
+    "paper": 1,
+    "title": "Cell biology",
+    "topics": [
+      {
+        "id": "4.1.1.1",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell structure",
+        "title": "Eukaryotes and prokaryotes",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.1.2",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell structure",
+        "title": "Animal and plant cells",
+        "htOnly": false,
+        "practicals": [
+          "RP 1: Light microscope (plant & animal cells)"
+        ]
+      },
+      {
+        "id": "4.1.1.3",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell structure",
+        "title": "Cell specialisation",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.1.4",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell structure",
+        "title": "Cell differentiation",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.1.5",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell structure",
+        "title": "Microscopy",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.2.1",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell division",
+        "title": "Chromosomes",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.2.2",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell division",
+        "title": "Mitosis and the cell cycle",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.2.3",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Cell division",
+        "title": "Stem cells",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.3.1",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Transport in cells",
+        "title": "Diffusion",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.1.3.2",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Transport in cells",
+        "title": "Osmosis",
+        "htOnly": false,
+        "practicals": [
+          "RP 2: Osmosis in plant tissue"
+        ]
+      },
+      {
+        "id": "4.1.3.3",
+        "unitId": "4.1",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Transport in cells",
+        "title": "Active transport",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "4.2",
+    "subject": "biology",
+    "paper": 1,
+    "title": "Organisation",
+    "topics": [
+      {
+        "id": "4.2.1",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Organisation",
+        "title": "Principles of organisation",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.2.1",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Animal tissues, organs and organ systems",
+        "title": "The human digestive system",
+        "htOnly": false,
+        "practicals": [
+          "RP 3: Food tests (carbohydrates, lipids, proteins)",
+          "RP 4: Effect of pH on amylase enzyme"
+        ]
+      },
+      {
+        "id": "4.2.2.2",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Animal tissues, organs and organ systems",
+        "title": "The heart and blood vessels",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.2.3",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Animal tissues, organs and organ systems",
+        "title": "Blood",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.2.4",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Animal tissues, organs and organ systems",
+        "title": "Coronary heart disease: a non-communicable disease",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.2.5",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Animal tissues, organs and organ systems",
+        "title": "Health issues",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.2.6",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Animal tissues, organs and organ systems",
+        "title": "The effect of lifestyle on some non-communicable diseases",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.2.7",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Animal tissues, organs and organ systems",
+        "title": "Cancer",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.3.1",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Plant tissues, organs and systems",
+        "title": "Plant tissues",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.2.3.2",
+        "unitId": "4.2",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Plant tissues, organs and systems",
+        "title": "Plant organ system",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "4.3",
+    "subject": "biology",
+    "paper": 1,
+    "title": "Infection and response",
+    "topics": [
+      {
+        "id": "4.3.1.1",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Communicable (infectious) diseases",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.2",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Viral diseases",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.3",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Bacterial diseases",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.4",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Fungal diseases",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.5",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Protist diseases",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.6",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Human defence systems",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.7",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Vaccination",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.8",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Antibiotics and painkillers",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.3.1.9",
+        "unitId": "4.3",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Communicable diseases",
+        "title": "Discovery and development of drugs",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "4.4",
+    "subject": "biology",
+    "paper": 1,
+    "title": "Bioenergetics",
+    "topics": [
+      {
+        "id": "4.4.1.1",
+        "unitId": "4.4",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Photosynthesis",
+        "title": "Photosynthetic reaction",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.4.1.2",
+        "unitId": "4.4",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Photosynthesis",
+        "title": "Rate of photosynthesis",
+        "htOnly": false,
+        "practicals": [
+          "RP 5: Light intensity & rate of photosynthesis"
+        ]
+      },
+      {
+        "id": "4.4.1.3",
+        "unitId": "4.4",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Photosynthesis",
+        "title": "Uses of glucose from photosynthesis",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.4.2.1",
+        "unitId": "4.4",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Respiration",
+        "title": "Aerobic and anaerobic respiration",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.4.2.2",
+        "unitId": "4.4",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Respiration",
+        "title": "Response to exercise",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.4.2.3",
+        "unitId": "4.4",
+        "subject": "biology",
+        "paper": 1,
+        "section": "Respiration",
+        "title": "Metabolism",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "4.5",
+    "subject": "biology",
+    "paper": 2,
+    "title": "Homeostasis and response",
+    "topics": [
+      {
+        "id": "4.5.1",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Homeostasis and response",
+        "title": "Homeostasis",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.5.2",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Homeostasis and response",
+        "title": "The human nervous system",
+        "htOnly": false,
+        "practicals": [
+          "RP 6: Human reaction time"
+        ]
+      },
+      {
+        "id": "4.5.3.1",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Hormonal coordination in humans",
+        "title": "Human endocrine system",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.5.3.2",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Hormonal coordination in humans",
+        "title": "Control of blood glucose concentration",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.5.3.3",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Hormonal coordination in humans",
+        "title": "Hormones in human reproduction",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.5.3.4",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Hormonal coordination in humans",
+        "title": "Contraception",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.5.3.5",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Hormonal coordination in humans",
+        "title": "The use of hormones to treat infertility",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "4.5.3.6",
+        "unitId": "4.5",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Hormonal coordination in humans",
+        "title": "Feedback systems",
+        "htOnly": true,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "4.6",
+    "subject": "biology",
+    "paper": 2,
+    "title": "Inheritance, variation and evolution",
+    "topics": [
+      {
+        "id": "4.6.1.1",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Reproduction",
+        "title": "Sexual and asexual reproduction",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.1.2",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Reproduction",
+        "title": "Meiosis",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.1.3",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Reproduction",
+        "title": "DNA and the genome",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.1.4",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Reproduction",
+        "title": "Genetic inheritance",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.1.5",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Reproduction",
+        "title": "Inherited disorders",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.1.6",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Reproduction",
+        "title": "Sex determination",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.2.1",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Variation and evolution",
+        "title": "Variation",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.2.2",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Variation and evolution",
+        "title": "Evolution",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.2.3",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Variation and evolution",
+        "title": "Selective breeding",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.2.4",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Variation and evolution",
+        "title": "Genetic engineering",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.3.1",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "The development of understanding of genetics and evolution",
+        "title": "Evidence for evolution",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.3.2",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "The development of understanding of genetics and evolution",
+        "title": "Fossils",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.3.3",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "The development of understanding of genetics and evolution",
+        "title": "Extinction",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.3.4",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "The development of understanding of genetics and evolution",
+        "title": "Resistant bacteria",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.6.4",
+        "unitId": "4.6",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Inheritance, variation and evolution",
+        "title": "Classification of living organisms",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "4.7",
+    "subject": "biology",
+    "paper": 2,
+    "title": "Ecology",
+    "topics": [
+      {
+        "id": "4.7.1.1",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Adaptations, interdependence and competition",
+        "title": "Communities",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.1.2",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Adaptations, interdependence and competition",
+        "title": "Abiotic factors",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.1.3",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Adaptations, interdependence and competition",
+        "title": "Biotic factors",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.1.4",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Adaptations, interdependence and competition",
+        "title": "Adaptations",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.2.1",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Organisation of an ecosystem",
+        "title": "Levels of organisation",
+        "htOnly": false,
+        "practicals": [
+          "RP 7: Field sampling & population size"
+        ]
+      },
+      {
+        "id": "4.7.2.2",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Organisation of an ecosystem",
+        "title": "How materials are cycled",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.3.1",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Biodiversity and the effect of human interaction on ecosystems",
+        "title": "Biodiversity",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.3.2",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Biodiversity and the effect of human interaction on ecosystems",
+        "title": "Waste management",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.3.3",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Biodiversity and the effect of human interaction on ecosystems",
+        "title": "Land use",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.3.4",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Biodiversity and the effect of human interaction on ecosystems",
+        "title": "Deforestation",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.3.5",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Biodiversity and the effect of human interaction on ecosystems",
+        "title": "Global warming",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "4.7.3.6",
+        "unitId": "4.7",
+        "subject": "biology",
+        "paper": 2,
+        "section": "Biodiversity and the effect of human interaction on ecosystems",
+        "title": "Maintaining biodiversity",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.1",
+    "subject": "chemistry",
+    "paper": 1,
+    "title": "Atomic structure and the periodic table",
+    "topics": [
+      {
+        "id": "5.1.1.1",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+        "title": "Atoms, elements and compounds",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.1.2",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+        "title": "Mixtures",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.1.3",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+        "title": "The development of the model of the atom (common content with physics)",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.1.4",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+        "title": "Relative electrical charges of subatomic particles",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.1.5",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+        "title": "Size and mass of atoms",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.1.6",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+        "title": "Relative atomic mass",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.1.7",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+        "title": "Electronic structure",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.2.1",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "The periodic table",
+        "title": "The periodic table",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.2.2",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "The periodic table",
+        "title": "Development of the periodic table",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.2.3",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "The periodic table",
+        "title": "Metals and non-metals",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.2.4",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "The periodic table",
+        "title": "Group 0",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.2.5",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "The periodic table",
+        "title": "Group 1",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.1.2.6",
+        "unitId": "5.1",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "The periodic table",
+        "title": "Group 7",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.2",
+    "subject": "chemistry",
+    "paper": 1,
+    "title": "Bonding, structure, and the properties of matter",
+    "topics": [
+      {
+        "id": "5.2.1.1",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical bonds, ionic, covalent and metallic",
+        "title": "Chemical bonds",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.1.2",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical bonds, ionic, covalent and metallic",
+        "title": "Ionic bonding",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.1.3",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical bonds, ionic, covalent and metallic",
+        "title": "Ionic compounds",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.1.4",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical bonds, ionic, covalent and metallic",
+        "title": "Covalent bonding",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.1.5",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical bonds, ionic, covalent and metallic",
+        "title": "Metallic bonding",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.1",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "The three states of matter",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.2",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "State symbols",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.3",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "Properties of ionic compounds",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.4",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "Properties of small molecules",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.5",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "Polymers",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.6",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "Giant covalent structures",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.7",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "Properties of metals and alloys",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.2.8",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "How bonding and structure are related to the properties of substances",
+        "title": "Metals as conductors",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.3.1",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Structure and bonding of carbon",
+        "title": "Diamond",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.3.2",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Structure and bonding of carbon",
+        "title": "Graphite",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.2.3.3",
+        "unitId": "5.2",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Structure and bonding of carbon",
+        "title": "Graphene and fullerenes",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.3",
+    "subject": "chemistry",
+    "paper": 1,
+    "title": "Quantitative chemistry",
+    "topics": [
+      {
+        "id": "5.3.1.1",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical measurements, conservation of mass and the quantitative interpretation of chemical equations",
+        "title": "Conservation of mass and balanced chemical equations",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.3.1.2",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical measurements, conservation of mass and the quantitative interpretation of chemical equations",
+        "title": "Relative formula mass",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.3.1.3",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical measurements, conservation of mass and the quantitative interpretation of chemical equations",
+        "title": "Mass changes when a reactant or product is a gas",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.3.1.4",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Chemical measurements, conservation of mass and the quantitative interpretation of chemical equations",
+        "title": "Chemical measurements",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.3.2.1",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Use of amount of substance in relation to masses of pure substances",
+        "title": "Moles",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.3.2.2",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Use of amount of substance in relation to masses of pure substances",
+        "title": "Amounts of substances in equations",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.3.2.3",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Use of amount of substance in relation to masses of pure substances",
+        "title": "Using moles to balance equations",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.3.2.4",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Use of amount of substance in relation to masses of pure substances",
+        "title": "Limiting reactants",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.3.2.5",
+        "unitId": "5.3",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Use of amount of substance in relation to masses of pure substances",
+        "title": "Concentration of solutions",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.4",
+    "subject": "chemistry",
+    "paper": 1,
+    "title": "Chemical changes",
+    "topics": [
+      {
+        "id": "5.4.1.1",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactivity of metals",
+        "title": "Metal oxides",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.1.2",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactivity of metals",
+        "title": "The reactivity series",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.1.3",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactivity of metals",
+        "title": "Extraction of metals and reduction",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.1.4",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactivity of metals",
+        "title": "Oxidation and reduction in terms of electrons",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.4.2.1",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactions of acids",
+        "title": "Reactions of acids with metals",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.2.2",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactions of acids",
+        "title": "Neutralisation of acids and salt production",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.2.3",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactions of acids",
+        "title": "Soluble salts",
+        "htOnly": false,
+        "practicals": [
+          "RP 8: Making a pure, dry soluble salt"
+        ]
+      },
+      {
+        "id": "5.4.2.4",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactions of acids",
+        "title": "The pH scale and neutralisation",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.2.5",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Reactions of acids",
+        "title": "Strong and weak acids",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.4.3.1",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Electrolysis",
+        "title": "The process of electrolysis",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.3.2",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Electrolysis",
+        "title": "Electrolysis of molten ionic compounds",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.3.3",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Electrolysis",
+        "title": "Using electrolysis to extract metals",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.4.3.4",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Electrolysis",
+        "title": "Electrolysis of aqueous solutions",
+        "htOnly": false,
+        "practicals": [
+          "RP 9: Electrolysis of aqueous solutions"
+        ]
+      },
+      {
+        "id": "5.4.3.5",
+        "unitId": "5.4",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Electrolysis",
+        "title": "Representation of reactions at electrodes as half equations",
+        "htOnly": true,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.5",
+    "subject": "chemistry",
+    "paper": 1,
+    "title": "Energy changes",
+    "topics": [
+      {
+        "id": "5.5.1.1",
+        "unitId": "5.5",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Exothermic and endothermic reactions",
+        "title": "Energy transfer during exothermic and endothermic reactions",
+        "htOnly": false,
+        "practicals": [
+          "RP 10: Temperature changes in reacting solutions"
+        ]
+      },
+      {
+        "id": "5.5.1.2",
+        "unitId": "5.5",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Exothermic and endothermic reactions",
+        "title": "Reaction profiles",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.5.1.3",
+        "unitId": "5.5",
+        "subject": "chemistry",
+        "paper": 1,
+        "section": "Exothermic and endothermic reactions",
+        "title": "The energy change of reactions",
+        "htOnly": true,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.6",
+    "subject": "chemistry",
+    "paper": 2,
+    "title": "The rate and extent of chemical change",
+    "topics": [
+      {
+        "id": "5.6.1.1",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Rate of reaction",
+        "title": "Calculating rates of reactions",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.6.1.2",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Rate of reaction",
+        "title": "Factors which affect the rates of chemical reactions",
+        "htOnly": false,
+        "practicals": [
+          "RP 11: Concentration & rates of reaction"
+        ]
+      },
+      {
+        "id": "5.6.1.3",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Rate of reaction",
+        "title": "Collision theory and activation energy",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.6.1.4",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Rate of reaction",
+        "title": "Catalysts",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.6.2.1",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Reversible reactions and dynamic equilibrium",
+        "title": "Reversible reactions",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.6.2.2",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Reversible reactions and dynamic equilibrium",
+        "title": "Energy changes and reversible reactions",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.6.2.3",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Reversible reactions and dynamic equilibrium",
+        "title": "Equilibrium",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.6.2.4",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Reversible reactions and dynamic equilibrium",
+        "title": "The effect of changing conditions on equilibrium",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.6.2.5",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Reversible reactions and dynamic equilibrium",
+        "title": "The effect of changing concentration",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.6.2.6",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Reversible reactions and dynamic equilibrium",
+        "title": "The effect of temperature changes on equilibrium",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.6.2.7",
+        "unitId": "5.6",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Reversible reactions and dynamic equilibrium",
+        "title": "The effect of pressure changes on equilibrium",
+        "htOnly": true,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.7",
+    "subject": "chemistry",
+    "paper": 2,
+    "title": "Organic chemistry",
+    "topics": [
+      {
+        "id": "5.7.1.1",
+        "unitId": "5.7",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon compounds as fuels and feedstock",
+        "title": "Crude oil, hydrocarbons and alkanes",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.7.1.2",
+        "unitId": "5.7",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon compounds as fuels and feedstock",
+        "title": "Fractional distillation and petrochemicals",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.7.1.3",
+        "unitId": "5.7",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon compounds as fuels and feedstock",
+        "title": "Properties of hydrocarbons",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.7.1.4",
+        "unitId": "5.7",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon compounds as fuels and feedstock",
+        "title": "Cracking and alkenes",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.8",
+    "subject": "chemistry",
+    "paper": 2,
+    "title": "Chemical analysis",
+    "topics": [
+      {
+        "id": "5.8.1.1",
+        "unitId": "5.8",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Purity, formulations and chromatography",
+        "title": "Pure substances",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.8.1.2",
+        "unitId": "5.8",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Purity, formulations and chromatography",
+        "title": "Formulations",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.8.1.3",
+        "unitId": "5.8",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Purity, formulations and chromatography",
+        "title": "Chromatography",
+        "htOnly": false,
+        "practicals": [
+          "RP 12: Paper chromatography & Rf values"
+        ]
+      },
+      {
+        "id": "5.8.2.1",
+        "unitId": "5.8",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Identification of common gases",
+        "title": "Test for hydrogen",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.8.2.2",
+        "unitId": "5.8",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Identification of common gases",
+        "title": "Test for oxygen",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.8.2.3",
+        "unitId": "5.8",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Identification of common gases",
+        "title": "Test for carbon dioxide",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.8.2.4",
+        "unitId": "5.8",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Identification of common gases",
+        "title": "Test for chlorine",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.9",
+    "subject": "chemistry",
+    "paper": 2,
+    "title": "Chemistry of the atmosphere",
+    "topics": [
+      {
+        "id": "5.9.1.1",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "The composition and evolution of the Earth's atmosphere",
+        "title": "The proportions of different gases in the atmosphere",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.1.2",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "The composition and evolution of the Earth's atmosphere",
+        "title": "The Earth's early atmosphere",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.1.3",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "The composition and evolution of the Earth's atmosphere",
+        "title": "How oxygen increased",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.1.4",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "The composition and evolution of the Earth's atmosphere",
+        "title": "How carbon dioxide decreased",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.2.1",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon dioxide and methane as greenhouse gases",
+        "title": "Greenhouse gases",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.2.2",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon dioxide and methane as greenhouse gases",
+        "title": "Human activities which contribute to an increase in greenhouse gases in the atmosphere",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.2.3",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon dioxide and methane as greenhouse gases",
+        "title": "Global climate change",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.2.4",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Carbon dioxide and methane as greenhouse gases",
+        "title": "The carbon footprint and its reduction",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.3.1",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Common atmospheric pollutants and their sources",
+        "title": "Atmospheric pollutants from fuels",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.9.3.2",
+        "unitId": "5.9",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Common atmospheric pollutants and their sources",
+        "title": "Properties and effects of atmospheric pollutants",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "5.10",
+    "subject": "chemistry",
+    "paper": 2,
+    "title": "Using resources",
+    "topics": [
+      {
+        "id": "5.10.1.1",
+        "unitId": "5.10",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Using the Earth's resources and obtaining potable water",
+        "title": "Using the Earth's resources and sustainable development",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.10.1.2",
+        "unitId": "5.10",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Using the Earth's resources and obtaining potable water",
+        "title": "Potable water",
+        "htOnly": false,
+        "practicals": [
+          "RP 13: Analysis & purification of water samples"
+        ]
+      },
+      {
+        "id": "5.10.1.3",
+        "unitId": "5.10",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Using the Earth's resources and obtaining potable water",
+        "title": "Waste water treatment",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.10.1.4",
+        "unitId": "5.10",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Using the Earth's resources and obtaining potable water",
+        "title": "Alternative methods of extracting metals",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "5.10.2.1",
+        "unitId": "5.10",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Life cycle assessment and recycling",
+        "title": "Life cycle assessment",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "5.10.2.2",
+        "unitId": "5.10",
+        "subject": "chemistry",
+        "paper": 2,
+        "section": "Life cycle assessment and recycling",
+        "title": "Ways of reducing the use of resources",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "6.1",
+    "subject": "physics",
+    "paper": 1,
+    "title": "Energy",
+    "topics": [
+      {
+        "id": "6.1.1.1",
+        "unitId": "6.1",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy changes in a system, and the ways energy is stored before and after such changes",
+        "title": "Energy stores and systems",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.1.1.2",
+        "unitId": "6.1",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy changes in a system, and the ways energy is stored before and after such changes",
+        "title": "Changes in energy",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.1.1.3",
+        "unitId": "6.1",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy changes in a system, and the ways energy is stored before and after such changes",
+        "title": "Energy changes in systems",
+        "htOnly": false,
+        "practicals": [
+          "RP 14: Specific heat capacity"
+        ]
+      },
+      {
+        "id": "6.1.1.4",
+        "unitId": "6.1",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy changes in a system, and the ways energy is stored before and after such changes",
+        "title": "Power",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.1.2.1",
+        "unitId": "6.1",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Conservation and dissipation of energy",
+        "title": "Energy transfers in a system",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.1.2.2",
+        "unitId": "6.1",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Conservation and dissipation of energy",
+        "title": "Efficiency",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.1.3",
+        "unitId": "6.1",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy",
+        "title": "National and global energy resources",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "6.2",
+    "subject": "physics",
+    "paper": 1,
+    "title": "Electricity",
+    "topics": [
+      {
+        "id": "6.2.1.1",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Current, potential difference and resistance",
+        "title": "Standard circuit diagram symbols",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.2.1.2",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Current, potential difference and resistance",
+        "title": "Electrical charge and current",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.2.1.3",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Current, potential difference and resistance",
+        "title": "Current, resistance and potential difference",
+        "htOnly": false,
+        "practicals": [
+          "RP 15: Resistance of a wire & circuits"
+        ]
+      },
+      {
+        "id": "6.2.1.4",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Current, potential difference and resistance",
+        "title": "Resistors",
+        "htOnly": false,
+        "practicals": [
+          "RP 16: I\u2013V characteristics (resistor, lamp, diode)"
+        ]
+      },
+      {
+        "id": "6.2.2",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Electricity",
+        "title": "Series and parallel circuits",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.2.3.1",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Domestic uses and safety",
+        "title": "Direct and alternating potential difference",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.2.3.2",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Domestic uses and safety",
+        "title": "Mains electricity",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.2.4.1",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy transfers",
+        "title": "Power",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.2.4.2",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy transfers",
+        "title": "Energy transfers in everyday appliances",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.2.4.3",
+        "unitId": "6.2",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Energy transfers",
+        "title": "The National Grid",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "6.3",
+    "subject": "physics",
+    "paper": 1,
+    "title": "Particle model of matter",
+    "topics": [
+      {
+        "id": "6.3.1.1",
+        "unitId": "6.3",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Changes of state and the particle model",
+        "title": "Density of materials",
+        "htOnly": false,
+        "practicals": [
+          "RP 17: Density of solids & liquids"
+        ]
+      },
+      {
+        "id": "6.3.1.2",
+        "unitId": "6.3",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Changes of state and the particle model",
+        "title": "Changes of state",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.3.2.1",
+        "unitId": "6.3",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Internal energy and energy transfers",
+        "title": "Internal energy",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.3.2.2",
+        "unitId": "6.3",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Internal energy and energy transfers",
+        "title": "Temperature changes in a system and specific heat capacity",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.3.2.3",
+        "unitId": "6.3",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Internal energy and energy transfers",
+        "title": "Changes of state and specific latent heat",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.3.3.1",
+        "unitId": "6.3",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Particle model and pressure",
+        "title": "Particle motion in gases",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "6.4",
+    "subject": "physics",
+    "paper": 1,
+    "title": "Atomic structure",
+    "topics": [
+      {
+        "id": "6.4.1.1",
+        "unitId": "6.4",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Atoms and isotopes",
+        "title": "The structure of an atom",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.4.1.2",
+        "unitId": "6.4",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Atoms and isotopes",
+        "title": "Mass number, atomic number and isotopes",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.4.1.3",
+        "unitId": "6.4",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Atoms and isotopes",
+        "title": "The development of the model of the atom (common content with chemistry)",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.4.2.1",
+        "unitId": "6.4",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Atoms and nuclear radiation",
+        "title": "Radioactive decay and nuclear radiation",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.4.2.2",
+        "unitId": "6.4",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Atoms and nuclear radiation",
+        "title": "Nuclear equations",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.4.2.3",
+        "unitId": "6.4",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Atoms and nuclear radiation",
+        "title": "Half-lives and the random nature of radioactive decay",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.4.2.4",
+        "unitId": "6.4",
+        "subject": "physics",
+        "paper": 1,
+        "section": "Atoms and nuclear radiation",
+        "title": "Radioactive contamination",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "6.5",
+    "subject": "physics",
+    "paper": 2,
+    "title": "Forces",
+    "topics": [
+      {
+        "id": "6.5.1.1",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and their interactions",
+        "title": "Scalar and vector quantities",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.1.2",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and their interactions",
+        "title": "Contact and non-contact forces",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.1.3",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and their interactions",
+        "title": "Gravity",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.1.4",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and their interactions",
+        "title": "Resultant forces",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.2",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces",
+        "title": "Work done and energy transfer",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.3",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces",
+        "title": "Forces and elasticity",
+        "htOnly": false,
+        "practicals": [
+          "RP 18: Force and extension of a spring"
+        ]
+      },
+      {
+        "id": "6.5.4.1.1",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Distance and displacement",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.1.2",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Speed",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.1.3",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Velocity",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.1.4",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "The distance\u2013time relationship",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.1.5",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Acceleration",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.2.1",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Newton's First Law",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.2.2",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Newton's Second Law",
+        "htOnly": false,
+        "practicals": [
+          "RP 19: Force, mass & acceleration (Newton's 2nd Law)"
+        ]
+      },
+      {
+        "id": "6.5.4.2.3",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Newton's Third Law",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.3.1",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Stopping distance",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.3.2",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Reaction time",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.3.3",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Factors affecting braking distance 1",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.4.3.4",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Forces and motion",
+        "title": "Factors affecting braking distance 2",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.5.5.1",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Momentum",
+        "title": "Momentum is a property of moving objects",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "6.5.5.2",
+        "unitId": "6.5",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Momentum",
+        "title": "Conservation of momentum",
+        "htOnly": true,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "6.6",
+    "subject": "physics",
+    "paper": 2,
+    "title": "Waves",
+    "topics": [
+      {
+        "id": "6.6.1.1",
+        "unitId": "6.6",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Waves in air, fluids and solids",
+        "title": "Transverse and longitudinal waves",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.6.1.2",
+        "unitId": "6.6",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Waves in air, fluids and solids",
+        "title": "Properties of waves",
+        "htOnly": false,
+        "practicals": [
+          "RP 20: Measuring waves (ripple tank & solid)"
+        ]
+      },
+      {
+        "id": "6.6.2.1",
+        "unitId": "6.6",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Electromagnetic waves",
+        "title": "Types of electromagnetic waves",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.6.2.2",
+        "unitId": "6.6",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Electromagnetic waves",
+        "title": "Properties of electromagnetic waves 1",
+        "htOnly": false,
+        "practicals": [
+          "RP 21: Infrared radiation absorption & emission"
+        ]
+      },
+      {
+        "id": "6.6.2.3",
+        "unitId": "6.6",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Electromagnetic waves",
+        "title": "Properties of electromagnetic waves 2",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.6.2.4",
+        "unitId": "6.6",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Electromagnetic waves",
+        "title": "Uses and applications of electromagnetic waves",
+        "htOnly": false,
+        "practicals": []
+      }
+    ]
+  },
+  {
+    "id": "6.7",
+    "subject": "physics",
+    "paper": 2,
+    "title": "Magnetism and electromagnetism",
+    "topics": [
+      {
+        "id": "6.7.1.1",
+        "unitId": "6.7",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Permanent and induced magnetism, magnetic forces and fields",
+        "title": "Poles of a magnet",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.7.1.2",
+        "unitId": "6.7",
+        "subject": "physics",
+        "paper": 2,
+        "section": "Permanent and induced magnetism, magnetic forces and fields",
+        "title": "Magnetic fields",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.7.2.1",
+        "unitId": "6.7",
+        "subject": "physics",
+        "paper": 2,
+        "section": "The motor effect",
+        "title": "Electromagnetism",
+        "htOnly": false,
+        "practicals": []
+      },
+      {
+        "id": "6.7.2.2",
+        "unitId": "6.7",
+        "subject": "physics",
+        "paper": 2,
+        "section": "The motor effect",
+        "title": "Fleming's left-hand rule",
+        "htOnly": true,
+        "practicals": []
+      },
+      {
+        "id": "6.7.2.3",
+        "unitId": "6.7",
+        "subject": "physics",
+        "paper": 2,
+        "section": "The motor effect",
+        "title": "Electric motors",
+        "htOnly": true,
+        "practicals": []
+      }
+    ]
+  }
+];
+
+const ALL_TOPICS = SYLLABUS_UNITS.flatMap(u => u.topics.map(t => ({ ...t, unitTitle: u.title })));
+
+// --- storage.js ---
+// Persistent Storage, Auto-Save & Tutor Share Link Encoding for Science Revision Schedule
+
+const STORAGE_KEY = 'science_revision_schedule_v1';
+
+const DEFAULT_GCSE_SUBJECTS = [
+  { id: 'biology', name: 'Biology', color: '#1E7A56', isScience: true },
+  { id: 'chemistry', name: 'Chemistry', color: '#1C6CA8', isScience: true },
+  { id: 'physics', name: 'Physics', color: '#C45D1E', isScience: true },
+  { id: 'maths', name: 'Mathematics', color: '#4B55A2', isScience: false },
+  { id: 'english-lang', name: 'English Language', color: '#8C3B5E', isScience: false },
+  { id: 'english-lit', name: 'English Literature', color: '#6E4A8E', isScience: false }
+];
+
+const SUGGESTED_GCSE_SUBJECTS = [
+  { id: 'history', name: 'History', color: '#8F5B2B' },
+  { id: 'geography', name: 'Geography', color: '#2F7D6D' },
+  { id: 'french', name: 'French', color: '#395B8A' },
+  { id: 'spanish', name: 'Spanish', color: '#B84B39' },
+  { id: 'computer-science', name: 'Computer Science', color: '#385C6E' },
+  { id: 'business', name: 'Business Studies', color: '#5A6738' },
+  { id: 'religious-studies', name: 'Religious Studies', color: '#7A5478' },
+  { id: 'art', name: 'Art & Design', color: '#B34D6E' },
+  { id: 'pe', name: 'Physical Education', color: '#2D6E4E' },
+  { id: 'dt', name: 'Design & Technology', color: '#6C5E4C' },
+  { id: 'music', name: 'Music', color: '#5D4E8C' },
+  { id: 'drama', name: 'Drama', color: '#9E4257' },
+  { id: 'psychology', name: 'Psychology', color: '#3F6B8C' },
+  { id: 'german', name: 'German', color: '#6B6235' }
+];
+
+function createDefaultState() {
+  return {
+    version: 1,
+    studentName: '',
+    tier: 'higher', // 'higher' | 'foundation'
+    ratings: {},    // { [topicId]: 0 | 1 | 2 | 3 }
+    pinned: {},     // { [topicId]: true } — tutor/student priority pin
+    notes: {},      // { [topicId]: string }
+    gcseSubjects: DEFAULT_GCSE_SUBJECTS.map(s => ({ ...s })),
+    timetable: {
+      dayOff: null,          // null until chosen, then 'sat' | 'sun'
+      pomodorosPerDay: 4,    // 2..8
+      dinnerSlot: '18:30',   // '17:30' | '18:00' | '18:30' | '19:00' | 'none'
+      slots: {},             // { [dayKey]: { [timeKey]: { subjectId, topicId?, customNote?, type: 'study'|'break' } } }
+      completed: {}          // { [dayKey + '_' + timeKey]: true }
+    },
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const base = createDefaultState();
+    return {
+      ...base,
+      ...parsed,
+      ratings: parsed.ratings || {},
+      pinned: parsed.pinned || {},
+      notes: parsed.notes || {},
+      gcseSubjects: Array.isArray(parsed.gcseSubjects) && parsed.gcseSubjects.length
+        ? parsed.gcseSubjects
+        : base.gcseSubjects,
+      timetable: {
+        ...base.timetable,
+        ...(parsed.timetable || {}),
+        slots: (parsed.timetable && parsed.timetable.slots) || {},
+        completed: (parsed.timetable && parsed.timetable.completed) || {}
+      }
+    };
+  } catch (err) {
+    console.warn('Could not load saved state:', err);
+    return createDefaultState();
+  }
+}
+
+function saveState(state) {
+  try {
+    const toSave = {
+      ...state,
+      updatedAt: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+    return toSave.updatedAt;
+  } catch (err) {
+    console.error('Failed to save state to localStorage:', err);
+    return null;
+  }
+}
+
+// Compact UTF-8 safe base64url encoder for Share with Tutor links
+function toBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(b64) {
+  const pad = b64.length % 4 === 0 ? '' : '='.repeat(4 - (b64.length % 4));
+  const binary = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeTutorShareUrl(state) {
+  // Compact payload with short keys so links stay clean and reliable
+  const payload = {
+    v: 1,
+    n: state.studentName || '',
+    t: state.tier === 'foundation' ? 'f' : 'h',
+    r: state.ratings || {},
+    p: Object.keys(state.pinned || {}).filter(k => state.pinned[k]),
+    s: (state.gcseSubjects || []).map(s => [s.id, s.name, s.color, s.isScience ? 1 : 0]),
+    tt: {
+      d: state.timetable.dayOff,
+      ppd: state.timetable.pomodorosPerDay,
+      din: state.timetable.dinnerSlot,
+      sl: state.timetable.slots
+    },
+    u: state.updatedAt || new Date().toISOString()
+  };
+  const encoded = toBase64Url(JSON.stringify(payload));
+  const baseUrl = window.location.origin + window.location.pathname;
+  return `${baseUrl}#share=${encoded}`;
+}
+
+function decodeTutorShareFromHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#share=')) return null;
+  try {
+    const encoded = hash.slice('#share='.length);
+    const payload = JSON.parse(fromBase64Url(encoded));
+    const base = createDefaultState();
+    const pinned = {};
+    if (Array.isArray(payload.p)) {
+      payload.p.forEach(k => { pinned[k] = true; });
+    }
+    const subjects = Array.isArray(payload.s) && payload.s.length
+      ? payload.s.map(arr => ({ id: arr[0], name: arr[1], color: arr[2], isScience: !!arr[3] }))
+      : base.gcseSubjects;
+    return {
+      ...base,
+      studentName: payload.n || 'Student Snapshot',
+      tier: payload.t === 'f' ? 'foundation' : 'higher',
+      ratings: payload.r || {},
+      pinned,
+      gcseSubjects: subjects,
+      timetable: {
+        ...base.timetable,
+        dayOff: payload.tt ? payload.tt.d : null,
+        pomodorosPerDay: payload.tt ? (payload.tt.ppd || 4) : 4,
+        dinnerSlot: payload.tt ? (payload.tt.din || '18:30') : '18:30',
+        slots: (payload.tt && payload.tt.sl) || {},
+        completed: {}
+      },
+      updatedAt: payload.u || new Date().toISOString()
+    };
+  } catch (err) {
+    console.warn('Invalid tutor share link:', err);
+    return null;
+  }
+}
+
+function exportStateJson(state) {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeName = (state.studentName || 'student').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  a.href = url;
+  a.download = `science-revision-schedule-${safeName}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+// --- priority.js ---
+// Priority Calculation & Tutor At-a-Glance Analytics Engine
+
+const PRIORITY_BANDS = {
+  0: {
+    key: 'critical',
+    label: 'Critical Priority',
+    shortLabel: 'Critical (0★)',
+    description: 'Not confident at all — schedule first',
+    badgeClass: 'band-critical'
+  },
+  1: {
+    key: 'high',
+    label: 'High Priority',
+    shortLabel: 'High (1★)',
+    description: 'Low confidence — needs focused tutoring & practice',
+    badgeClass: 'band-high'
+  },
+  2: {
+    key: 'medium',
+    label: 'Medium Priority',
+    shortLabel: 'Medium (2★)',
+    description: 'Developing confidence — consolidate with exam questions',
+    badgeClass: 'band-medium'
+  },
+  3: {
+    key: 'maintain',
+    label: 'Confident',
+    shortLabel: 'Confident (3★)',
+    description: 'Very confident — occasional spaced recall',
+    badgeClass: 'band-maintain'
+  }
+};
+
+function getActiveTopics(tier) {
+  if (tier === 'foundation') {
+    return ALL_TOPICS.filter(t => !t.htOnly);
+  }
+  return ALL_TOPICS;
+}
+
+function getActiveUnits(tier) {
+  return SYLLABUS_UNITS.map(u => ({
+    ...u,
+    topics: tier === 'foundation' ? u.topics.filter(t => !t.htOnly) : u.topics
+  })).filter(u => u.topics.length > 0);
+}
+
+/**
+ * Calculates a transparent numeric urgency score (0..120+) for every rated topic:
+ * - Confidence rating drives the primary tier:
+ *     0 stars = 100 base points (Critical)
+ *     1 star  = 70 base points  (High)
+ *     2 stars = 40 base points  (Medium)
+ *     3 stars = 10 base points  (Maintain)
+ * - Paper 1 exams come first in May 2027 (+12 pts)
+ * - Subject exam proximity order: Biology 11 May (+4), Chemistry 17 May (+2), Physics 25 May (+0)
+ * - Required Practical included (+6 pts — high exam mark value)
+ * - Pinned by Tutor or Student (+20 pts)
+ */
+function computeTopicPriority(topic, rating, isPinned = false) {
+  const baseByStar = { 0: 100, 1: 70, 2: 40, 3: 10 };
+  const base = baseByStar[rating] ?? 0;
+  const paperBoost = topic.paper === 1 ? 12 : 0;
+  const subjMeta = SCIENCE_SUBJECTS[topic.subject];
+  const examOrderBoost = subjMeta ? (4 - subjMeta.examOrder) * 2 : 0; // Bio +6, Chem +4, Phys +2
+  const rpBoost = topic.practicals && topic.practicals.length > 0 ? 6 : 0;
+  const pinBoost = isPinned ? 20 : 0;
+
+  return base + paperBoost + examOrderBoost + rpBoost + pinBoost;
+}
+
+function buildPriorityReport(state) {
+  const activeTopics = getActiveTopics(state.tier);
+  const ratings = state.ratings || {};
+  const pinned = state.pinned || {};
+
+  const ratedItems = [];
+  const unratedItems = [];
+
+  for (const topic of activeTopics) {
+    const rating = ratings[topic.id];
+    const isPinned = !!pinned[topic.id];
+    if (rating === 0 || rating === 1 || rating === 2 || rating === 3) {
+      const score = computeTopicPriority(topic, rating, isPinned);
+      ratedItems.push({
+        topic,
+        rating,
+        isPinned,
+        score,
+        band: PRIORITY_BANDS[rating]
+      });
+    } else {
+      unratedItems.push(topic);
+    }
+  }
+
+  // Sort strictly by: tutor-pinned first, then priority score desc, then spec code asc
+  ratedItems.sort((a, b) => {
+    if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+    if (b.score !== a.score) return b.score - a.score;
+    return a.topic.id.localeCompare(b.topic.id, undefined, { numeric: true });
+  });
+
+  // Subject summaries
+  const subjectStats = {};
+  for (const subjId of ['biology', 'chemistry', 'physics']) {
+    const subjTopics = activeTopics.filter(t => t.subject === subjId);
+    const counts = { 0: 0, 1: 0, 2: 0, 3: 0, unrated: 0 };
+    let sum = 0;
+    let ratedCount = 0;
+
+    for (const t of subjTopics) {
+      const r = ratings[t.id];
+      if (r === 0 || r === 1 || r === 2 || r === 3) {
+        counts[r]++;
+        sum += r;
+        ratedCount++;
+      } else {
+        counts.unrated++;
+      }
+    }
+
+    const avg = ratedCount > 0 ? sum / ratedCount : null;
+    const readinessPct = ratedCount > 0 ? Math.round((sum / (ratedCount * 3)) * 100) : 0;
+
+    subjectStats[subjId] = {
+      subject: SCIENCE_SUBJECTS[subjId],
+      total: subjTopics.length,
+      ratedCount,
+      counts,
+      avg,
+      readinessPct,
+      urgentCount: counts[0] + counts[1]
+    };
+  }
+
+  // Unit breakdown sorted weakest first (for Tutor At-a-Glance heatmap)
+  const activeUnits = getActiveUnits(state.tier);
+  const unitStats = activeUnits.map(unit => {
+    const counts = { 0: 0, 1: 0, 2: 0, 3: 0, unrated: 0 };
+    let sum = 0;
+    let ratedCount = 0;
+    for (const t of unit.topics) {
+      const r = ratings[t.id];
+      if (r === 0 || r === 1 || r === 2 || r === 3) {
+        counts[r]++;
+        sum += r;
+        ratedCount++;
+      } else {
+        counts.unrated++;
+      }
+    }
+    const avg = ratedCount > 0 ? sum / ratedCount : null;
+    return {
+      unit,
+      total: unit.topics.length,
+      ratedCount,
+      counts,
+      avg,
+      urgentCount: counts[0] + counts[1]
+    };
+  });
+
+  const weakestUnits = [...unitStats]
+    .filter(u => u.ratedCount > 0)
+    .sort((a, b) => {
+      if (a.avg !== b.avg) return a.avg - b.avg;
+      return b.urgentCount - a.urgentCount;
+    });
+
+  // Overall stats
+  const totalTopics = activeTopics.length;
+  const totalRated = ratedItems.length;
+  const totalStars = ratedItems.reduce((acc, item) => acc + item.rating, 0);
+  const overallAvg = totalRated > 0 ? totalStars / totalRated : null;
+  const overallReadinessPct = totalRated > 0 ? Math.round((totalStars / (totalRated * 3)) * 100) : 0;
+
+  return {
+    totalTopics,
+    totalRated,
+    unratedCount: unratedItems.length,
+    overallAvg,
+    overallReadinessPct,
+    criticalCount: ratedItems.filter(i => i.rating === 0).length,
+    highCount: ratedItems.filter(i => i.rating === 1).length,
+    mediumCount: ratedItems.filter(i => i.rating === 2).length,
+    confidentCount: ratedItems.filter(i => i.rating === 3).length,
+    ratedItems,
+    unratedItems,
+    subjectStats,
+    unitStats,
+    weakestUnits
+  };
+}
+
+function getDaysUntil(dateStr) {
+  const target = new Date(dateStr + 'T09:00:00');
+  const now = new Date();
+  const diffMs = target.getTime() - now.getTime();
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+}
+
+// --- timetable.js ---
+// Pomodoro 25-Min Revision Timetable Engine (17:00 – 22:00 Bedtime, Mandatory Sat/Sun Rest Day)
+
+const DAYS_OF_WEEK = [
+  { key: 'mon', label: 'Monday', short: 'Mon', isWeekend: false },
+  { key: 'tue', label: 'Tuesday', short: 'Tue', isWeekend: false },
+  { key: 'wed', label: 'Wednesday', short: 'Wed', isWeekend: false },
+  { key: 'thu', label: 'Thursday', short: 'Thu', isWeekend: false },
+  { key: 'fri', label: 'Friday', short: 'Fri', isWeekend: false },
+  { key: 'sat', label: 'Saturday', short: 'Sat', isWeekend: true },
+  { key: 'sun', label: 'Sunday', short: 'Sun', isWeekend: true }
+];
+
+// Ten authentic 25-min Pomodoro cycles (25m focus + 5m short break) from 5:00 PM to 10:00 PM bedtime
+const EVENING_SLOTS = [
+  { time: '17:00', end: '17:25', label: '17:00 – 17:25', breakLabel: '5m break' },
+  { time: '17:30', end: '17:55', label: '17:30 – 17:55', breakLabel: '5m break' },
+  { time: '18:00', end: '18:25', label: '18:00 – 18:25', breakLabel: '5m break' },
+  { time: '18:30', end: '18:55', label: '18:30 – 18:55', breakLabel: '5m break' },
+  { time: '19:00', end: '19:25', label: '19:00 – 19:25', breakLabel: '5m break' },
+  { time: '19:30', end: '19:55', label: '19:30 – 19:55', breakLabel: '5m break' },
+  { time: '20:00', end: '20:25', label: '20:00 – 20:25', breakLabel: '5m break' },
+  { time: '20:30', end: '20:55', label: '20:30 – 20:55', breakLabel: '5m break' },
+  { time: '21:00', end: '21:25', label: '21:00 – 21:25', breakLabel: '5m break' },
+  { time: '21:30', end: '21:55', label: '21:30 – 21:55', breakLabel: 'Bedtime 22:00' }
+];
+
+const DINNER_OPTIONS = [
+  { value: '18:00', label: '18:00 – 19:00 (2 slots)', blocked: ['18:00', '18:30'] },
+  { value: '18:30', label: '18:30 – 19:30 (2 slots)', blocked: ['18:30', '19:00'] },
+  { value: '19:00', label: '19:00 – 20:00 (2 slots)', blocked: ['19:00', '19:30'] },
+  { value: '17:30', label: '17:30 – 18:30 (2 slots)', blocked: ['17:30', '18:00'] },
+  { value: 'none',  label: 'No fixed dinner block',    blocked: [] }
+];
+
+const CUSTOM_COLOR_PALETTE = [
+  '#3A6B8C', '#7D4F73', '#2E7A65', '#9C5B2D', '#515A99',
+  '#8C3D4E', '#4F6E3B', '#6E5544', '#396E78', '#8A6728'
+];
+
+function pickSubjectColor(existingCount) {
+  return CUSTOM_COLOR_PALETTE[existingCount % CUSTOM_COLOR_PALETTE.length];
+}
+
+/**
+ * Generates a balanced weekly Pomodoro timetable (17:00–22:00):
+ * - Strictly blocks the mandatory rest day (Saturday OR Sunday).
+ * - Blocks the chosen dinner break window on every study day.
+ * - Guarantees EVERY GCSE subject gets slotted across the 6 study days.
+ * - Gives extra Pomodoro weight to Science subjects that have urgent (0★/1★) topics,
+ *   and attaches the highest-priority Science topics directly to Bio/Chem/Phys slots!
+ */
+function generateSmartTimetable(state) {
+  const dayOff = state.timetable.dayOff || 'sun';
+  const pomodorosPerDay = Math.max(2, Math.min(8, Number(state.timetable.pomodorosPerDay) || 4));
+  const dinnerValue = state.timetable.dinnerSlot || '18:30';
+  const dinnerDef = DINNER_OPTIONS.find(d => d.value === dinnerValue) || DINNER_OPTIONS[1];
+  const dinnerBlocked = new Set(dinnerDef.blocked);
+
+  const subjects = state.gcseSubjects && state.gcseSubjects.length ? state.gcseSubjects : [];
+  if (subjects.length === 0) return {};
+
+  const report = buildPriorityReport(state);
+
+  // Build priority queues for each Science subject (0★ & 1★ first, then 2★, then unrated)
+  const scienceTopicQueues = { biology: [], chemistry: [], physics: [] };
+  for (const item of report.ratedItems) {
+    if (item.rating <= 2) {
+      scienceTopicQueues[item.topic.subject].push(item.topic);
+    }
+  }
+  for (const t of report.unratedItems) {
+    scienceTopicQueues[t.subject].push(t);
+  }
+  // Fallback to 3★ topics if everything is rated 3★
+  for (const item of report.ratedItems) {
+    if (item.rating === 3) {
+      scienceTopicQueues[item.topic.subject].push(item.topic);
+    }
+  }
+  const queueCursor = { biology: 0, chemistry: 0, physics: 0 };
+
+  const studyDays = DAYS_OF_WEEK.filter(d => d.key !== dayOff);
+  const availableTimesPerDay = EVENING_SLOTS
+    .map(s => s.time)
+    .filter(t => !dinnerBlocked.has(t));
+
+  // Pick realistic slot times for each day up to pomodorosPerDay, finishing well before 22:00 when possible
+  const chosenTimes = availableTimesPerDay.slice(0, pomodorosPerDay);
+  const totalSlots = studyDays.length * chosenTimes.length;
+
+  // Build weighted subject rotation ensuring EVERY GCSE subject appears at least once
+  // (and Science subjects with more 0★/1★ topics get proportionate extra slots)
+  const weights = subjects.map(subj => {
+    let w = 1;
+    if (subj.isScience && report.subjectStats[subj.id]) {
+      const urgent = report.subjectStats[subj.id].urgentCount;
+      w = urgent >= 10 ? 2.2 : urgent >= 4 ? 1.7 : urgent >= 1 ? 1.4 : 1.15;
+    }
+    return { subj, weight: w };
+  });
+
+  // Allocate exact integer slot counts summing to totalSlots
+  const counts = new Map();
+  subjects.forEach(s => counts.set(s.id, totalSlots >= subjects.length ? 1 : 0));
+  let assigned = Array.from(counts.values()).reduce((a, b) => a + b, 0);
+
+  if (totalSlots < subjects.length) {
+    // Edge case: fewer total slots than subjects — pick highest-weight subjects first
+    const sorted = [...weights].sort((a, b) => b.weight - a.weight);
+    for (let i = 0; i < totalSlots; i++) {
+      counts.set(sorted[i].subj.id, 1);
+    }
+  } else {
+    const remaining = totalSlots - assigned;
+    const totalWeight = weights.reduce((acc, item) => acc + item.weight, 0);
+    const remainders = [];
+    let added = 0;
+    for (const item of weights) {
+      const exact = (item.weight / totalWeight) * remaining;
+      const whole = Math.floor(exact);
+      counts.set(item.subj.id, counts.get(item.subj.id) + whole);
+      added += whole;
+      remainders.push({ id: item.subj.id, frac: exact - whole, weight: item.weight });
+    }
+    remainders.sort((a, b) => b.frac - a.frac || b.weight - a.weight);
+    for (let i = 0; i < remaining - added; i++) {
+      const id = remainders[i % remainders.length].id;
+      counts.set(id, counts.get(id) + 1);
+    }
+  }
+
+  // Spread subjects smoothly so the same subject doesn't repeat back-to-back on the same evening
+  const pool = [];
+  const workingCounts = new Map(counts);
+  let lastPickedId = null;
+  while (pool.length < totalSlots) {
+    const candidates = subjects
+      .filter(s => (workingCounts.get(s.id) || 0) > 0)
+      .sort((a, b) => {
+        const aSame = a.id === lastPickedId ? 1 : 0;
+        const bSame = b.id === lastPickedId ? 1 : 0;
+        if (aSame !== bSame) return aSame - bSame;
+        return (workingCounts.get(b.id) || 0) - (workingCounts.get(a.id) || 0);
+      });
+    if (!candidates.length) break;
+    const chosen = candidates[0];
+    pool.push(chosen);
+    workingCounts.set(chosen.id, workingCounts.get(chosen.id) - 1);
+    lastPickedId = chosen.id;
+  }
+
+  // Fill schedule day by day
+  const slots = {};
+  for (const day of DAYS_OF_WEEK) {
+    slots[day.key] = {};
+    if (day.key === dayOff) continue;
+
+    // Insert dinner break slots
+    for (const t of dinnerDef.blocked) {
+      slots[day.key][t] = {
+        type: 'break',
+        label: 'Dinner & Rest'
+      };
+    }
+  }
+
+  let poolIdx = 0;
+  for (const day of studyDays) {
+    for (const time of chosenTimes) {
+      const subj = pool[poolIdx++];
+      if (!subj) break;
+      const entry = {
+        type: 'study',
+        subjectId: subj.id
+      };
+      if (subj.isScience && scienceTopicQueues[subj.id] && scienceTopicQueues[subj.id].length > 0) {
+        const q = scienceTopicQueues[subj.id];
+        const topic = q[queueCursor[subj.id] % q.length];
+        queueCursor[subj.id]++;
+        entry.topicId = topic.id;
+        entry.topicTitle = `${topic.id} ${topic.title}`;
+      }
+      slots[day.key][time] = entry;
+    }
+  }
+
+  return slots;
+}
+
+function getWeeklyTimetableStats(state) {
+  const dayOff = state.timetable.dayOff;
+  const slots = state.timetable.slots || {};
+  const completed = state.timetable.completed || {};
+  const subjectCounts = {};
+  let totalSessions = 0;
+  let completedSessions = 0;
+
+  for (const day of DAYS_OF_WEEK) {
+    if (day.key === dayOff) continue;
+    const daySlots = slots[day.key] || {};
+    for (const [time, entry] of Object.entries(daySlots)) {
+      if (entry && entry.type === 'study' && entry.subjectId) {
+        totalSessions++;
+        subjectCounts[entry.subjectId] = (subjectCounts[entry.subjectId] || 0) + 1;
+        if (completed[`${day.key}_${time}`]) {
+          completedSessions++;
+        }
+      }
+    }
+  }
+
+  const missingSubjects = (state.gcseSubjects || []).filter(s => !subjectCounts[s.id]);
+
+  return {
+    totalSessions,
+    completedSessions,
+    totalMinutes: totalSessions * 25,
+    subjectCounts,
+    missingSubjects
+  };
+}
+
+// --- app.js ---
+// Science Revision Schedule — Streamlined, Student- & Tutor-Friendly Controller
+
+
+
+
+// ============================================================================
+// State & Calm Default UI Settings
+// ============================================================================
+let state = loadState();
+let isTutorSnapshotMode = false;
+let personalBackupState = null;
+
+const ui = {
+  activeView: 'checklist',       // 'checklist' | 'priorities' | 'timetable'
+  activeSubject: 'biology',      // 'biology' | 'chemistry' | 'physics'
+  filterMode: 'all',             // 'all' | 'unrated' | 'urgent' | 'practicals'
+  searchQuery: '',
+  expandedUnits: new Set(['4.1', '5.1', '6.1']), // Only 1st unit open per subject by default!
+  prioritySubject: 'all',
+  priorityBand: 'needs-work',
+  mobileDayKey: getTodayDayKey(),
+  editingSlot: null
+};
+
+const timer = {
+  mode: 'focus',
+  totalSeconds: 25 * 60,
+  remainingSeconds: 25 * 60,
+  running: false,
+  intervalId: null,
+  slotKey: null,
+  label: ''
+};
+
+function getTodayDayKey() {
+  const map = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  return map[new Date().getDay()] || 'mon';
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function format12h(hhmm) {
+  const [hStr, mStr] = hhmm.split(':');
+  const h = Number(hStr);
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${mStr} ${suffix}`;
+}
+
+function formatSlotRange(slotDef) {
+  const startShort = format12h(slotDef.time).replace(' PM', '');
+  const endFull = format12h(slotDef.end);
+  return `${startShort}–${endFull}`;
+}
+
+// ============================================================================
+// Toast & Auto-Save Indicator
+// ============================================================================
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+let saveTimer = null;
+function persistAndRender(render = true) {
+  if (!isTutorSnapshotMode) {
+    saveState(state);
+    const label = document.getElementById('save-indicator-text');
+    if (label) {
+      label.textContent = 'Saving…';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { label.textContent = 'Saved'; }, 300);
+    }
+  }
+  if (render) renderApp();
+}
+
+// ============================================================================
+// Init & View Switching
+// ============================================================================
+function init() {
+  const shared = decodeTutorShareFromHash();
+  if (shared) {
+    personalBackupState = state;
+    state = shared;
+    isTutorSnapshotMode = true;
+    ui.activeView = 'priorities';
+    const banner = document.getElementById('tutor-snapshot-banner');
+    const details = document.getElementById('snapshot-banner-details');
+    banner.classList.remove('hidden');
+    details.textContent = `${shared.studentName || 'Student'} · ${shared.tier === 'foundation' ? 'Foundation' : 'Higher'} Tier`;
+  }
+
+  bindEvents();
+  renderApp();
+}
+
+function setActiveView(view) {
+  ui.activeView = view;
+  document.querySelectorAll('.view-section').forEach(s => {
+    s.classList.toggle('active', s.id === `view-${view}`);
+  });
+  document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+  });
+  renderActiveView();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderApp() {
+  syncProfileHeader();
+  updateUrgentBadges();
+  renderActiveView();
+}
+
+function syncProfileHeader() {
+  const label = document.getElementById('header-profile-label');
+  if (label) {
+    const tierShort = state.tier === 'foundation' ? 'Foundation' : 'Higher';
+    label.textContent = state.studentName?.trim()
+      ? `${state.studentName.trim()} · ${tierShort}`
+      : `${tierShort} Tier`;
+  }
+  const nameInput = document.getElementById('input-student-name');
+  if (nameInput && nameInput.value !== (state.studentName || '')) {
+    nameInput.value = state.studentName || '';
+  }
+  document.querySelectorAll('[data-tier]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tier === state.tier);
+  });
+}
+
+function updateUrgentBadges() {
+  const report = buildPriorityReport(state);
+  const urgent = report.criticalCount + report.highCount;
+  const navBadge = document.getElementById('nav-urgent-count');
+  const mobileDot = document.getElementById('mobile-urgent-dot');
+  if (navBadge) {
+    navBadge.textContent = String(urgent);
+    navBadge.classList.toggle('hidden', urgent === 0);
+  }
+  if (mobileDot) {
+    mobileDot.classList.toggle('hidden', urgent === 0);
+  }
+}
+
+function renderActiveView() {
+  if (ui.activeView === 'checklist') {
+    renderSubjectTabs();
+    renderChecklist();
+  } else if (ui.activeView === 'priorities') {
+    renderPrioritiesView();
+  } else if (ui.activeView === 'timetable') {
+    renderTimetableView();
+  }
+}
+
+// ============================================================================
+// Unified 4-Step Confidence Control (0★ | 1★ | 2★ | 3★)
+// ============================================================================
+function renderConfidencePicker(topicId, currentRating) {
+  const options = [
+    { val: 0, label: '0★', title: '0★ — Not confident at all' },
+    { val: 1, label: '1★', title: '1★ — Needs work' },
+    { val: 2, label: '2★', title: '2★ — Getting there' },
+    { val: 3, label: '3★', title: '3★ — Very confident' }
+  ];
+
+  return `
+    <div class="confidence-picker" role="group" aria-label="Confidence rating for topic ${escapeHtml(topicId)}">
+      ${options.map(o => `
+        <button type="button"
+          class="conf-opt opt-${o.val} ${currentRating === o.val ? 'selected' : ''}"
+          data-rate-topic="${escapeHtml(topicId)}"
+          data-rate-value="${o.val}"
+          title="${o.title}"
+          aria-label="${o.title}"
+          aria-pressed="${currentRating === o.val ? 'true' : 'false'}">
+          ${o.label}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ============================================================================
+// VIEW 1: SCIENCE REVISION CHECKLIST
+// ============================================================================
+function renderSubjectTabs() {
+  const container = document.getElementById('subject-tabs-grid');
+  if (!container) return;
+  const report = buildPriorityReport(state);
+
+  container.innerHTML = ['biology', 'chemistry', 'physics'].map(subjId => {
+    const s = report.subjectStats[subjId];
+    const pct = s.total ? Math.round((s.ratedCount / s.total) * 100) : 0;
+    const days = getDaysUntil(s.subject.paper1Date);
+    const isActive = ui.activeSubject === subjId;
+    const examShort = s.subject.paper1Label.split('(')[0].trim().replace(' 2027', '');
+
+    return `
+      <button type="button"
+        class="subject-tab-card subj-${subjId} ${isActive ? 'active' : ''}"
+        data-select-subject="${subjId}"
+        role="tab"
+        aria-selected="${isActive}">
+        <div class="subject-tab-top">
+          <span class="subject-tab-name">${s.subject.name}</span>
+          <span class="subject-exam-chip">P1 · ${examShort}${days > 0 ? ` (${days}d)` : ''}</span>
+        </div>
+        <div class="subject-tab-bar" aria-hidden="true">
+          <div class="subject-tab-fill" style="width:${pct}%"></div>
+        </div>
+        <div class="subject-tab-meta">
+          <span>${s.ratedCount}/${s.total} rated</span>
+          <span>${s.urgentCount > 0 ? `${s.urgentCount} urgent` : (s.avg !== null ? `${s.avg.toFixed(1)}★ avg` : 'Start rating')}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderChecklist() {
+  const container = document.getElementById('checklist-container');
+  if (!container) return;
+
+  const q = ui.searchQuery.trim().toLowerCase();
+  const isFiltering = q.length > 0 || ui.filterMode !== 'all';
+
+  // When searching, search across the selected subject (or if empty, show clear option)
+  const units = getActiveUnits(state.tier)
+    .filter(u => u.subject === ui.activeSubject)
+    .map(u => {
+      const topics = u.topics.filter(t => {
+        const r = state.ratings[t.id];
+        const isRated = r === 0 || r === 1 || r === 2 || r === 3;
+
+        if (ui.filterMode === 'unrated' && isRated) return false;
+        if (ui.filterMode === 'urgent' && !(r === 0 || r === 1)) return false;
+        if (ui.filterMode === 'practicals' && (!t.practicals || t.practicals.length === 0)) return false;
+
+        if (q) {
+          const hay = `${t.id} ${t.title} ${t.section} ${u.title} ${(t.practicals || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      return { ...u, topics };
+    })
+    .filter(u => u.topics.length > 0);
+
+  if (units.length === 0) {
+    container.innerHTML = `
+      <div class="card-panel empty-box">
+        <h4>No ${SCIENCE_SUBJECTS[ui.activeSubject].name} topics match this filter</h4>
+        <p>${ui.filterMode === 'urgent'
+          ? 'No 0★ or 1★ topics yet in this subject. Switch back to All to rate topics.'
+          : 'Try clearing your search or switching back to All topics.'}</p>
+        <button id="btn-reset-checklist-filters" class="btn btn-outline btn-sm" type="button">Show All ${SCIENCE_SUBJECTS[ui.activeSubject].name} Topics</button>
+      </div>
+    `;
+    return;
+  }
+
+  const subjMeta = SCIENCE_SUBJECTS[ui.activeSubject];
+  const tierSuffix = state.tier === 'foundation' ? 'F' : 'H';
+  const days = getDaysUntil(subjMeta.paper1Date);
+
+  const paper1Units = units.filter(u => u.paper === 1);
+  const paper2Units = units.filter(u => u.paper === 2);
+
+  const chevronSvg = `<svg class="unit-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+  function renderUnitCard(unit) {
+    const isExpanded = isFiltering || ui.expandedUnits.has(unit.id);
+    let sum = 0;
+    let rated = 0;
+    let urgent = 0;
+    for (const t of unit.topics) {
+      const r = state.ratings[t.id];
+      if (r === 0 || r === 1 || r === 2 || r === 3) {
+        sum += r;
+        rated++;
+        if (r <= 1) urgent++;
+      }
+    }
+
+    const statusPill = urgent > 0
+      ? `<span class="unit-pill urgent-pill">${urgent} needs work</span>`
+      : rated > 0
+        ? `<span class="unit-pill">${(sum / rated).toFixed(1)}★ avg</span>`
+        : `<span class="unit-pill">${unit.topics.length} topics</span>`;
+
+    let lastSub = null;
+    const rowsHtml = unit.topics.map(t => {
+      let subBanner = '';
+      if (t.section && t.section !== unit.title && t.section !== lastSub) {
+        lastSub = t.section;
+        subBanner = `<div class="subhead-row">${escapeHtml(t.section)}</div>`;
+      }
+      const badges = [];
+      if (t.htOnly) badges.push(`<span class="mini-tag tag-ht">Higher Tier</span>`);
+      if (t.practicals && t.practicals.length) {
+        t.practicals.forEach(rp => badges.push(`<span class="mini-tag tag-rp">${escapeHtml(rp)}</span>`));
+      }
+
+      return `
+        ${subBanner}
+        <div class="topic-row">
+          <div class="topic-main">
+            <span class="topic-code">${escapeHtml(t.id)}</span>
+            <div>
+              <div class="topic-title">${escapeHtml(t.title)}</div>
+              ${badges.length ? `<div class="topic-badges">${badges.join('')}</div>` : ''}
+            </div>
+          </div>
+          ${renderConfidencePicker(t.id, state.ratings[t.id])}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <article class="unit-card subj-${unit.subject} ${isExpanded ? '' : 'collapsed'}" id="unit-${unit.id.replace(/\./g, '-')}">
+        <button class="unit-toggle" type="button" data-toggle-unit="${escapeHtml(unit.id)}" aria-expanded="${isExpanded}">
+          <div class="unit-left">
+            <span class="unit-code">${escapeHtml(unit.id)}</span>
+            <div>
+              <div class="unit-title">${escapeHtml(unit.title)}</div>
+              <div class="unit-sub">${rated} of ${unit.topics.length} topics rated</div>
+            </div>
+          </div>
+          <div class="unit-right">
+            ${statusPill}
+            ${chevronSvg}
+          </div>
+        </button>
+        <div class="unit-body">${rowsHtml}</div>
+      </article>
+    `;
+  }
+
+  let html = '';
+  if (paper1Units.length) {
+    html += `
+      <div>
+        <div class="paper-group-header">
+          <h2 class="paper-group-title">
+            <span>${subjMeta.name} Paper 1</span>
+            <span class="paper-exam-tag">${subjMeta.paper1Code}${tierSuffix} · ${subjMeta.paper1Label}${days > 0 ? ` · ${days} days` : ''}</span>
+          </h2>
+        </div>
+        <div class="units-stack">${paper1Units.map(renderUnitCard).join('')}</div>
+      </div>
+    `;
+  }
+  if (paper2Units.length) {
+    html += `
+      <div>
+        <div class="paper-group-header">
+          <h2 class="paper-group-title">
+            <span>${subjMeta.name} Paper 2</span>
+            <span class="paper-exam-tag">${subjMeta.paper2Code}${tierSuffix} · 1h 15m</span>
+          </h2>
+        </div>
+        <div class="units-stack">${paper2Units.map(renderUnitCard).join('')}</div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+}
+
+// ============================================================================
+// VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
+// ============================================================================
+function renderPrioritiesView() {
+  const report = buildPriorityReport(state);
+
+  // 1. Subject Readiness Cards with 4-Colour Stacked Bar
+  const grid = document.getElementById('tutor-subject-grid');
+  if (grid) {
+    grid.innerHTML = ['biology', 'chemistry', 'physics'].map(subjId => {
+      const s = report.subjectStats[subjId];
+      const denom = s.total || 1;
+      const w0 = (s.counts[0] / denom) * 100;
+      const w1 = (s.counts[1] / denom) * 100;
+      const w2 = (s.counts[2] / denom) * 100;
+      const w3 = (s.counts[3] / denom) * 100;
+
+      return `
+        <div class="readiness-card subj-${subjId}">
+          <div class="readiness-head">
+            <span class="readiness-subj">${s.subject.name}</span>
+            <span class="readiness-score">${s.avg !== null ? `${s.avg.toFixed(1)}★ / 3.0` : 'Unrated'}</span>
+          </div>
+          <div class="stacked-bar" title="0★ Red · 1★ Orange · 2★ Amber · 3★ Green">
+            ${w0 > 0 ? `<div class="seg-0" style="width:${w0}%"></div>` : ''}
+            ${w1 > 0 ? `<div class="seg-1" style="width:${w1}%"></div>` : ''}
+            ${w2 > 0 ? `<div class="seg-2" style="width:${w2}%"></div>` : ''}
+            ${w3 > 0 ? `<div class="seg-3" style="width:${w3}%"></div>` : ''}
+          </div>
+          <div class="readiness-foot">
+            <span>${s.ratedCount}/${s.total} rated</span>
+            <div class="mini-counts">
+              <span class="chip-0">${s.counts[0]}× 0★</span>
+              <span class="chip-1">${s.counts[1]}× 1★</span>
+              <span class="chip-2">${s.counts[2]}× 2★</span>
+              <span class="chip-3">${s.counts[3]}× 3★</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 2. Gentle Unrated Reminder
+  const callout = document.getElementById('unrated-callout');
+  if (callout) {
+    if (report.totalRated > 0 && report.unratedCount > 0) {
+      callout.classList.remove('hidden');
+      callout.innerHTML = `
+        <span><strong>${report.unratedCount}</strong> topics still haven't been rated yet.</span>
+        <button id="btn-jump-unrated" class="btn btn-outline btn-sm" type="button">Rate Remaining Topics</button>
+      `;
+    } else {
+      callout.classList.add('hidden');
+    }
+  }
+
+  // 3. Ranked Priority List
+  const list = document.getElementById('priority-list-container');
+  if (list) {
+    const filtered = report.ratedItems.filter(item => {
+      if (ui.prioritySubject !== 'all' && item.topic.subject !== ui.prioritySubject) return false;
+      if (ui.priorityBand === 'needs-work') return item.rating <= 1 || item.isPinned;
+      if (['0', '1', '2', '3'].includes(ui.priorityBand)) return String(item.rating) === ui.priorityBand;
+      return true;
+    });
+
+    if (report.totalRated === 0) {
+      list.innerHTML = `
+        <div class="empty-box">
+          <h4>No priority list yet</h4>
+          <p>Rate your confidence from <strong>0★ to 3★</strong> in the Science Checklist and your revision priorities will appear here automatically.</p>
+          <button id="btn-go-checklist" class="btn btn-primary" type="button">Go to Checklist</button>
+        </div>
+      `;
+    } else if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="empty-box">
+          <h4>No topics in this filter</h4>
+          <p>${ui.priorityBand === 'needs-work'
+            ? 'No 0★ or 1★ topics here! Tap "All Rated" above to review 2★ and 3★ topics.'
+            : 'Try selecting another subject or priority pill above.'}</p>
+        </div>
+      `;
+    } else {
+      const pinSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>`;
+
+      list.innerHTML = filtered.map((item, idx) => {
+        const t = item.topic;
+        const subjClass = t.subject === 'biology' ? 'tag-bio' : t.subject === 'chemistry' ? 'tag-chem' : 'tag-phys';
+        return `
+          <div class="priority-row">
+            <div class="priority-left">
+              <span class="rank-num">#${idx + 1}</span>
+              <div>
+                <div class="topic-title">
+                  <strong style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);margin-right:6px;">${escapeHtml(t.id)}</strong>
+                  ${escapeHtml(t.title)}
+                </div>
+                <div class="topic-badges">
+                  <span class="mini-tag ${subjClass}">${SCIENCE_SUBJECTS[t.subject].name}</span>
+                  <span class="mini-tag tag-paper">Paper ${t.paper}</span>
+                  ${t.practicals && t.practicals.length ? `<span class="mini-tag tag-rp">${escapeHtml(t.practicals[0])}</span>` : ''}
+                  ${item.isPinned ? `<span class="mini-tag tag-phys">Tutor Pinned</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="priority-right">
+              ${renderConfidencePicker(t.id, item.rating)}
+              <button type="button"
+                class="pin-btn ${item.isPinned ? 'pinned' : ''}"
+                data-pin-topic="${escapeHtml(t.id)}"
+                title="${item.isPinned ? 'Unpin from #1' : 'Pin topic to #1 for tutoring'}"
+                aria-label="${item.isPinned ? 'Unpin topic' : 'Pin topic to top'}"
+                aria-pressed="${item.isPinned ? 'true' : 'false'}">
+                ${pinSvg}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  // 4. Weakest Chapters Sidebar (clickable to jump straight to that unit!)
+  const weakEl = document.getElementById('weakest-units-container');
+  if (weakEl) {
+    if (report.weakestUnits.length === 0) {
+      weakEl.innerHTML = `
+        <div class="empty-box">
+          <p>Rate topics in any chapter to see your weakest chapters ranked here.</p>
+        </div>
+      `;
+    } else {
+      weakEl.innerHTML = report.weakestUnits.map(u => {
+        const pct = Math.round((u.avg / 3) * 100);
+        const col = u.avg < 1 ? 'var(--c0)' : u.avg < 1.8 ? 'var(--c1)' : u.avg < 2.5 ? '#D99B00' : 'var(--c3)';
+        return `
+          <button type="button" class="weak-row" data-jump-unit="${escapeHtml(u.unit.subject)}|${escapeHtml(u.unit.id)}">
+            <div class="weak-top">
+              <span class="weak-name">${escapeHtml(u.unit.id)} ${escapeHtml(u.unit.title)}</span>
+              <span class="weak-avg" style="color:${col}">${u.avg.toFixed(1)}★</span>
+            </div>
+            <div class="weak-bar">
+              <div class="weak-bar-fill" style="width:${pct}%;background:${col}"></div>
+            </div>
+            <div class="weak-meta">
+              <span>${SCIENCE_SUBJECTS[u.unit.subject].name} · Paper ${u.unit.paper}</span>
+              <span>${u.counts[0]} critical · ${u.counts[1]} high</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+  }
+}
+
+// ============================================================================
+// VIEW 3: POMODORO REVISION TIMETABLE (5:00 PM – 10:00 PM BEDTIME)
+// ============================================================================
+function renderTimetableView() {
+  const gate = document.getElementById('day-off-gate');
+  const workspace = document.getElementById('timetable-workspace');
+  const headerActions = document.getElementById('tt-header-actions');
+
+  if (!state.timetable.dayOff) {
+    gate.classList.remove('hidden');
+    workspace.classList.add('hidden');
+    headerActions.classList.add('hidden');
+    return;
+  }
+
+  gate.classList.add('hidden');
+  workspace.classList.remove('hidden');
+  headerActions.classList.remove('hidden');
+
+  document.getElementById('btn-dayoff-sat').classList.toggle('active', state.timetable.dayOff === 'sat');
+  document.getElementById('btn-dayoff-sun').classList.toggle('active', state.timetable.dayOff === 'sun');
+  document.getElementById('select-pomodoros-per-day').value = String(state.timetable.pomodorosPerDay || 4);
+  document.getElementById('select-dinner-slot').value = state.timetable.dinnerSlot || '18:30';
+
+  const stats = getWeeklyTimetableStats(state);
+  const summaryEl = document.getElementById('tt-weekly-summary');
+  if (summaryEl) {
+    const hrs = Math.floor(stats.totalMinutes / 60);
+    const mins = stats.totalMinutes % 60;
+    summaryEl.textContent = `${stats.completedSessions}/${stats.totalSessions} done · ${hrs}h ${mins}m/wk`;
+  }
+
+  const covBar = document.getElementById('gcse-coverage-bar');
+  if (covBar) {
+    covBar.innerHTML = state.gcseSubjects.map(subj => {
+      const cnt = stats.subjectCounts[subj.id] || 0;
+      const missing = stats.totalSessions > 0 && cnt === 0;
+      return `
+        <span class="cov-pill ${missing ? 'missing' : ''}">
+          <span class="swatch" style="background:${escapeHtml(subj.color)}"></span>
+          <span>${escapeHtml(subj.name)}</span>
+          <span class="cov-count">${cnt}×25m</span>
+        </span>
+      `;
+    }).join('');
+  }
+
+  const dayTabs = document.getElementById('mobile-day-tabs');
+  if (dayTabs) {
+    dayTabs.innerHTML = DAYS_OF_WEEK.map(day => {
+      const isOff = day.key === state.timetable.dayOff;
+      const active = ui.mobileDayKey === day.key;
+      return `
+        <button type="button"
+          class="day-tab ${active ? 'active' : ''}"
+          data-mobile-day="${day.key}"
+          role="tab"
+          aria-selected="${active}">
+          <span>${day.short}</span>
+          ${isOff ? '<span class="off-dot">OFF</span>' : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  renderScheduleGrid();
+}
+
+function getSubjectById(id) {
+  return state.gcseSubjects.find(s => s.id === id) || null;
+}
+
+function renderSessionButton(dayKey, slotDef) {
+  if (dayKey === state.timetable.dayOff) {
+    return `<div class="session-card type-rest">Rest Day</div>`;
+  }
+
+  const entry = state.timetable.slots?.[dayKey]?.[slotDef.time];
+  const slotKey = `${dayKey}_${slotDef.time}`;
+  const isDone = !!state.timetable.completed?.[slotKey];
+
+  if (!entry || entry.type === 'free') {
+    return `
+      <button type="button" class="session-card type-empty" data-open-slot="${dayKey}|${slotDef.time}">
+        + Add 25m
+      </button>
+    `;
+  }
+
+  if (entry.type === 'break') {
+    return `
+      <button type="button" class="session-card type-break" data-open-slot="${dayKey}|${slotDef.time}">
+        ${escapeHtml(entry.label || 'Dinner & Rest')}
+      </button>
+    `;
+  }
+
+  const subj = getSubjectById(entry.subjectId);
+  const name = subj ? subj.name : entry.subjectId;
+  const color = subj ? subj.color : '#167953';
+  const note = entry.customNote || entry.topicTitle || '25m focused study';
+
+  return `
+    <button type="button"
+      class="session-card type-study ${isDone ? 'is-done' : ''}"
+      style="--slot-color:${escapeHtml(color)}"
+      data-open-slot="${dayKey}|${slotDef.time}">
+      <div class="session-top-row">
+        <span class="session-subj">${escapeHtml(name)}</span>
+        ${isDone ? '<span class="session-done-badge">✓</span>' : ''}
+      </div>
+      <span class="session-note">${escapeHtml(note)}</span>
+    </button>
+  `;
+}
+
+function renderScheduleGrid() {
+  const container = document.getElementById('timetable-grid-container');
+  if (!container) return;
+
+  // Desktop 7-Day Week Grid
+  let desktop = `<div class="week-grid">`;
+  desktop += `<div class="wg-cell wg-head">Time<span class="wg-head-sub">25m slots</span></div>`;
+  for (const d of DAYS_OF_WEEK) {
+    const isOff = d.key === state.timetable.dayOff;
+    desktop += `
+      <div class="wg-cell wg-head ${isOff ? 'is-off' : ''}">
+        <span>${d.label}</span>
+        <span class="wg-head-sub">${isOff ? 'Mandatory Day Off' : d.isWeekend ? 'Weekend Study' : 'School Day'}</span>
+      </div>
+    `;
+  }
+
+  // Morning Band (School Mon-Fri)
+  desktop += `
+    <div class="wg-cell wg-time">
+      <span class="wg-time-main">8:30–5:00</span>
+      <span class="wg-time-sub">Daytime</span>
+    </div>
+  `;
+  for (const d of DAYS_OF_WEEK) {
+    if (d.key === state.timetable.dayOff) {
+      desktop += `<div class="wg-cell wg-band band-rest">Rest &amp; Recharge</div>`;
+    } else if (!d.isWeekend) {
+      desktop += `<div class="wg-cell wg-band band-school">School &amp; Rest</div>`;
+    } else {
+      desktop += `<div class="wg-cell wg-band band-weekend">Free Morning</div>`;
+    }
+  }
+
+  // Ten 25-Min Pomodoro Slots (5:00 PM – 10:00 PM)
+  for (const slotDef of EVENING_SLOTS) {
+    desktop += `
+      <div class="wg-cell wg-time">
+        <span class="wg-time-main">${formatSlotRange(slotDef)}</span>
+        <span class="wg-time-sub">${slotDef.breakLabel}</span>
+      </div>
+    `;
+    for (const d of DAYS_OF_WEEK) {
+      desktop += `<div class="wg-cell">${renderSessionButton(d.key, slotDef)}</div>`;
+    }
+  }
+
+  // 10:00 PM Bedtime Band
+  desktop += `
+    <div class="wg-cell wg-time">
+      <span class="wg-time-main">10:00 PM</span>
+      <span class="wg-time-sub">Sleep</span>
+    </div>
+  `;
+  for (let i = 0; i < 7; i++) {
+    desktop += `<div class="wg-cell wg-band band-bedtime">Bedtime</div>`;
+  }
+  desktop += `</div>`;
+
+  // Mobile / Tablet Single-Day Timeline
+  const activeDay = DAYS_OF_WEEK.find(d => d.key === ui.mobileDayKey) || DAYS_OF_WEEK[0];
+  let mobile = `<div class="day-timeline">`;
+  if (activeDay.key === state.timetable.dayOff) {
+    mobile += `
+      <div class="empty-box" style="background:var(--brand-soft);border-radius:var(--r-md);">
+        <h4 style="color:var(--brand);">${activeDay.label} — Mandatory Day Off</h4>
+        <p style="margin-bottom:0;">No revision today! Rest, recharge, and let your brain consolidate everything you've learnt.</p>
+      </div>
+    `;
+  } else {
+    mobile += `
+      <div class="timeline-band ${activeDay.isWeekend ? 'band-weekend' : 'band-school'}">
+        <span>8:30 AM – 5:00 PM</span>
+        <span>${activeDay.isWeekend ? 'Weekend Free Time' : 'School & After-school Rest'}</span>
+      </div>
+    `;
+    for (const slotDef of EVENING_SLOTS) {
+      mobile += `
+        <div class="timeline-row">
+          <div class="timeline-time">
+            <span class="wg-time-main">${format12h(slotDef.time)}</span>
+            <span class="wg-time-sub">25m · ${slotDef.breakLabel}</span>
+          </div>
+          ${renderSessionButton(activeDay.key, slotDef)}
+        </div>
+      `;
+    }
+    mobile += `
+      <div class="timeline-band band-bedtime">
+        <span>10:00 PM</span>
+        <span>Bedtime — Lights Out</span>
+      </div>
+    `;
+  }
+  mobile += `</div>`;
+
+  container.innerHTML = desktop + mobile;
+}
+
+// ============================================================================
+// MODALS: Profile/Share, Slot Detail & Editor, GCSE Subjects, Pomodoro Timer
+// ============================================================================
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('hidden');
+}
+
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('hidden');
+  if (id === 'modal-timer') pauseTimer();
+}
+
+function openProfileModal() {
+  syncProfileHeader();
+  document.getElementById('input-share-url').value = encodeTutorShareUrl(state);
+  openModal('modal-profile');
+}
+
+function openSlotModal(dayKey, time) {
+  if (dayKey === state.timetable.dayOff) return;
+  ui.editingSlot = { dayKey, time };
+  const day = DAYS_OF_WEEK.find(d => d.key === dayKey);
+  const slotDef = EVENING_SLOTS.find(s => s.time === time);
+  const existing = state.timetable.slots?.[dayKey]?.[time] || null;
+  const slotKey = `${dayKey}_${time}`;
+  const isDone = !!state.timetable.completed?.[slotKey];
+
+  document.getElementById('modal-slot-subtitle').textContent = `${day.label} · ${formatSlotRange(slotDef)} (25m Pomodoro)`;
+
+  const quickBar = document.getElementById('slot-quick-actions');
+  const completeBtn = document.getElementById('btn-slot-toggle-complete');
+  if (existing && existing.type === 'study') {
+    quickBar.classList.remove('hidden');
+    completeBtn.textContent = isDone ? 'Completed ✓ (Undo)' : 'Mark Complete ✓';
+  } else {
+    quickBar.classList.add('hidden');
+  }
+
+  const typeSelect = document.getElementById('slot-type-select');
+  const subjSelect = document.getElementById('slot-subject-select');
+  const customNote = document.getElementById('slot-custom-note');
+  const breakLabel = document.getElementById('slot-break-label');
+
+  subjSelect.innerHTML = state.gcseSubjects.map(s =>
+    `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`
+  ).join('');
+
+  if (!existing || existing.type === 'free') {
+    typeSelect.value = 'study';
+    subjSelect.value = state.gcseSubjects[0]?.id || 'biology';
+    customNote.value = '';
+    breakLabel.value = 'Dinner & Rest';
+  } else if (existing.type === 'break') {
+    typeSelect.value = 'break';
+    breakLabel.value = existing.label || 'Dinner & Rest';
+    customNote.value = '';
+  } else {
+    typeSelect.value = 'study';
+    subjSelect.value = existing.subjectId || state.gcseSubjects[0]?.id || 'biology';
+    customNote.value = existing.customNote || '';
+    breakLabel.value = 'Dinner & Rest';
+  }
+
+  syncSlotEditorFields(existing ? existing.topicId : '');
+  openModal('modal-slot');
+}
+
+function syncSlotEditorFields(selectedTopicId = '') {
+  const typeVal = document.getElementById('slot-type-select').value;
+  const subjId = document.getElementById('slot-subject-select').value;
+  document.getElementById('slot-study-fields').classList.toggle('hidden', typeVal !== 'study');
+  document.getElementById('slot-break-fields').classList.toggle('hidden', typeVal !== 'break');
+
+  const isScience = ['biology', 'chemistry', 'physics'].includes(subjId);
+  const topicGroup = document.getElementById('slot-science-topic-group');
+  topicGroup.classList.toggle('hidden', !isScience);
+
+  if (isScience) {
+    const report = buildPriorityReport(state);
+    const prioritized = report.ratedItems
+      .filter(i => i.topic.subject === subjId)
+      .map(i => ({ topic: i.topic, tag: `${i.rating}★` }));
+    const unrated = report.unratedItems
+      .filter(t => t.subject === subjId)
+      .map(t => ({ topic: t, tag: 'Unrated' }));
+
+    const select = document.getElementById('slot-topic-select');
+    select.innerHTML = `<option value="">— General ${SCIENCE_SUBJECTS[subjId].name} revision —</option>` +
+      [...prioritized, ...unrated].map(({ topic, tag }) =>
+        `<option value="${escapeHtml(topic.id)}" ${topic.id === selectedTopicId ? 'selected' : ''}>[${tag}] ${escapeHtml(topic.id)} ${escapeHtml(topic.title)}</option>`
+      ).join('');
+  }
+}
+
+function renderSubjectsModal() {
+  const activeList = document.getElementById('active-subjects-list');
+  const suggestedList = document.getElementById('suggested-subjects-list');
+  const activeIds = new Set(state.gcseSubjects.map(s => s.id));
+
+  activeList.innerHTML = state.gcseSubjects.map(s => `
+    <span class="subj-chip">
+      <span class="swatch" style="background:${escapeHtml(s.color)}"></span>
+      <span>${escapeHtml(s.name)}</span>
+      ${s.isScience ? '' : `<button type="button" class="chip-del" data-remove-subject="${escapeHtml(s.id)}" aria-label="Remove ${escapeHtml(s.name)}">&times;</button>`}
+    </span>
+  `).join('');
+
+  const remaining = SUGGESTED_GCSE_SUBJECTS.filter(s => !activeIds.has(s.id));
+  suggestedList.innerHTML = remaining.length
+    ? remaining.map(s => `<button type="button" class="sug-chip" data-add-suggested="${escapeHtml(s.id)}">+ ${escapeHtml(s.name)}</button>`).join('')
+    : `<span style="font-size:13px;color:var(--ink-muted);">All common GCSE subjects added.</span>`;
+}
+
+// ============================================================================
+// POMODORO TIMER
+// ============================================================================
+const RING_C = 2 * Math.PI * 80;
+
+function openTimerForSlot(dayKey, time) {
+  const day = DAYS_OF_WEEK.find(d => d.key === dayKey);
+  const entry = state.timetable.slots?.[dayKey]?.[time];
+  const subj = entry ? getSubjectById(entry.subjectId) : null;
+
+  timer.slotKey = `${dayKey}_${time}`;
+  timer.label = subj ? `${subj.name}${entry.topicTitle ? ' · ' + entry.topicTitle : ''}` : 'Pomodoro Session';
+  document.getElementById('timer-session-meta').textContent = `${day.label} ${format12h(time)} · ${timer.label}`;
+  setTimerMode('focus');
+  openModal('modal-timer');
+}
+
+function setTimerMode(mode) {
+  pauseTimer();
+  timer.mode = mode;
+  timer.totalSeconds = mode === 'focus' ? 25 * 60 : 5 * 60;
+  timer.remainingSeconds = timer.totalSeconds;
+  document.getElementById('btn-timer-focus').classList.toggle('active', mode === 'focus');
+  document.getElementById('btn-timer-break').classList.toggle('active', mode === 'break');
+  document.getElementById('timer-phase-label').textContent = mode === 'focus' ? '25-Min Focus' : '5-Min Break';
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timer.remainingSeconds / 60)).padStart(2, '0');
+  const s = String(timer.remainingSeconds % 60).padStart(2, '0');
+  document.getElementById('timer-clock').textContent = `${m}:${s}`;
+  const ring = document.getElementById('timer-ring-progress');
+  ring.style.strokeDashoffset = String(RING_C * (1 - timer.remainingSeconds / timer.totalSeconds));
+  ring.style.stroke = timer.mode === 'focus' ? 'var(--brand)' : 'var(--chem)';
+  document.getElementById('btn-timer-toggle').textContent = timer.running
+    ? 'Pause'
+    : (timer.remainingSeconds < timer.totalSeconds ? 'Resume' : (timer.mode === 'focus' ? 'Start Focus' : 'Start Break'));
+}
+
+function playChime() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.16 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.16);
+      osc.stop(ctx.currentTime + i * 0.16 + 0.48);
+    });
+  } catch (_) {}
+}
+
+function toggleTimer() {
+  if (timer.running) {
+    pauseTimer();
+  } else {
+    timer.running = true;
+    updateTimerDisplay();
+    timer.intervalId = setInterval(() => {
+      if (timer.remainingSeconds > 0) {
+        timer.remainingSeconds--;
+        updateTimerDisplay();
+      } else {
+        pauseTimer();
+        playChime();
+        if (timer.mode === 'focus') {
+          if (timer.slotKey) {
+            state.timetable.completed[timer.slotKey] = true;
+            persistAndRender();
+          }
+          showToast('25 minutes done! Take a 5-minute break.');
+          setTimerMode('break');
+        } else {
+          showToast('Break over — ready for your next Pomodoro!');
+          setTimerMode('focus');
+        }
+      }
+    }, 1000);
+  }
+}
+
+function pauseTimer() {
+  timer.running = false;
+  if (timer.intervalId) {
+    clearInterval(timer.intervalId);
+    timer.intervalId = null;
+  }
+  updateTimerDisplay();
+}
+
+// ============================================================================
+// Event Wiring
+// ============================================================================
+function bindEvents() {
+  // Navigation
+  document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => setActiveView(btn.dataset.view));
+  });
+
+  // Profile / Settings & Share Modal
+  document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
+  document.getElementById('btn-share-from-priorities').addEventListener('click', openProfileModal);
+
+  document.getElementById('input-student-name').addEventListener('input', e => {
+    state.studentName = e.target.value;
+    syncProfileHeader();
+    document.getElementById('input-share-url').value = encodeTutorShareUrl(state);
+    persistAndRender(false);
+  });
+
+  document.querySelectorAll('[data-tier]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tier = btn.dataset.tier;
+      document.getElementById('input-share-url').value = encodeTutorShareUrl(state);
+      persistAndRender();
+      showToast(`Switched to ${state.tier === 'foundation' ? 'Foundation' : 'Higher'} Tier`);
+    });
+  });
+
+  // Snapshot Banner
+  document.getElementById('btn-import-snapshot').addEventListener('click', () => {
+    isTutorSnapshotMode = false;
+    personalBackupState = null;
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    document.getElementById('tutor-snapshot-banner').classList.add('hidden');
+    persistAndRender();
+    showToast('Saved snapshot to this device.');
+  });
+
+  document.getElementById('btn-exit-snapshot').addEventListener('click', () => {
+    state = personalBackupState || loadState();
+    isTutorSnapshotMode = false;
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    document.getElementById('tutor-snapshot-banner').classList.add('hidden');
+    renderApp();
+    showToast('Returned to your plan.');
+  });
+
+  // Checklist Search & Quick Filter Pills
+  document.getElementById('input-topic-search').addEventListener('input', e => {
+    ui.searchQuery = e.target.value;
+    renderChecklist();
+  });
+
+  document.querySelectorAll('[data-filter-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.filterMode = btn.dataset.filterMode;
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b === btn));
+      renderChecklist();
+    });
+  });
+
+  // Priorities Filter Pills & Actions
+  document.querySelectorAll('[data-psubj]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.prioritySubject = btn.dataset.psubj;
+      document.querySelectorAll('[data-psubj]').forEach(b => b.classList.toggle('active', b === btn));
+      renderPrioritiesView();
+    });
+  });
+
+  document.querySelectorAll('[data-pband]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.priorityBand = btn.dataset.pband;
+      document.querySelectorAll('[data-pband]').forEach(b => b.classList.toggle('active', b === btn));
+      renderPrioritiesView();
+    });
+  });
+
+  document.getElementById('btn-print-report').addEventListener('click', () => window.print());
+
+  document.getElementById('btn-sync-to-timetable').addEventListener('click', () => {
+    if (!state.timetable.dayOff) {
+      setActiveView('timetable');
+      showToast('Pick Saturday or Sunday off first to generate your timetable.');
+      return;
+    }
+    state.timetable.slots = generateSmartTimetable(state);
+    persistAndRender();
+    setActiveView('timetable');
+    showToast('Timetable filled with your top-priority Science topics!');
+  });
+
+  // Timetable Mandatory Day Off & Settings
+  document.querySelectorAll('[data-dayoff]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.dataset.dayoff;
+      const had = !!state.timetable.dayOff;
+      state.timetable.dayOff = chosen;
+      if (state.timetable.slots[chosen]) state.timetable.slots[chosen] = {};
+      const stats = getWeeklyTimetableStats(state);
+      if (!had || stats.totalSessions === 0) {
+        state.timetable.slots = generateSmartTimetable(state);
+      }
+      persistAndRender();
+      showToast(`${chosen === 'sat' ? 'Saturday' : 'Sunday'} locked as your weekly day off.`);
+    });
+  });
+
+  document.getElementById('select-pomodoros-per-day').addEventListener('change', e => {
+    state.timetable.pomodorosPerDay = Number(e.target.value);
+    persistAndRender(false);
+  });
+
+  document.getElementById('select-dinner-slot').addEventListener('change', e => {
+    state.timetable.dinnerSlot = e.target.value;
+    persistAndRender(false);
+  });
+
+  document.getElementById('btn-auto-generate').addEventListener('click', () => {
+    if (!state.timetable.dayOff) return;
+    state.timetable.slots = generateSmartTimetable(state);
+    persistAndRender();
+    showToast('Timetable built for all your GCSE subjects!');
+  });
+
+  document.getElementById('btn-reset-completed').addEventListener('click', () => {
+    state.timetable.completed = {};
+    persistAndRender();
+    showToast('Completed ticks reset.');
+  });
+
+  document.getElementById('btn-clear-timetable').addEventListener('click', () => {
+    state.timetable.slots = {};
+    state.timetable.completed = {};
+    persistAndRender();
+    showToast('Schedule cleared.');
+  });
+
+  // GCSE Subjects Modal
+  document.getElementById('btn-manage-subjects').addEventListener('click', () => {
+    renderSubjectsModal();
+    openModal('modal-subjects');
+  });
+
+  document.getElementById('form-add-custom-subject').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = document.getElementById('input-custom-subject');
+    const name = input.value.trim();
+    if (!name) return;
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3);
+    state.gcseSubjects.push({ id, name, color: pickSubjectColor(state.gcseSubjects.length), isScience: false });
+    input.value = '';
+    persistAndRender();
+    renderSubjectsModal();
+    showToast(`Added ${name}.`);
+  });
+
+  // Slot Modal Quick Actions & Editor Form
+  document.getElementById('btn-slot-launch-timer').addEventListener('click', () => {
+    if (!ui.editingSlot) return;
+    const { dayKey, time } = ui.editingSlot;
+    closeModal('modal-slot');
+    openTimerForSlot(dayKey, time);
+  });
+
+  document.getElementById('btn-slot-toggle-complete').addEventListener('click', () => {
+    if (!ui.editingSlot) return;
+    const key = `${ui.editingSlot.dayKey}_${ui.editingSlot.time}`;
+    state.timetable.completed[key] = !state.timetable.completed[key];
+    persistAndRender();
+    closeModal('modal-slot');
+    showToast(state.timetable.completed[key] ? 'Pomodoro marked complete!' : 'Marked incomplete.');
+  });
+
+  document.getElementById('slot-type-select').addEventListener('change', () => syncSlotEditorFields());
+  document.getElementById('slot-subject-select').addEventListener('change', () => syncSlotEditorFields());
+
+  document.getElementById('form-slot-editor').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!ui.editingSlot) return;
+    const { dayKey, time } = ui.editingSlot;
+    const typeVal = document.getElementById('slot-type-select').value;
+    if (!state.timetable.slots[dayKey]) state.timetable.slots[dayKey] = {};
+
+    if (typeVal === 'free') {
+      delete state.timetable.slots[dayKey][time];
+    } else if (typeVal === 'break') {
+      state.timetable.slots[dayKey][time] = {
+        type: 'break',
+        label: document.getElementById('slot-break-label').value.trim() || 'Dinner & Rest'
+      };
+    } else {
+      const subjectId = document.getElementById('slot-subject-select').value;
+      const topicId = document.getElementById('slot-topic-select').value;
+      const customNote = document.getElementById('slot-custom-note').value.trim();
+      const topic = topicId ? ALL_TOPICS.find(t => t.id === topicId) : null;
+      state.timetable.slots[dayKey][time] = {
+        type: 'study',
+        subjectId,
+        topicId: topic ? topic.id : '',
+        topicTitle: topic ? `${topic.id} ${topic.title}` : '',
+        customNote
+      };
+    }
+
+    closeModal('modal-slot');
+    persistAndRender();
+    showToast('Session updated.');
+  });
+
+  // Pomodoro Timer Controls
+  document.getElementById('btn-timer-focus').addEventListener('click', () => setTimerMode('focus'));
+  document.getElementById('btn-timer-break').addEventListener('click', () => setTimerMode('break'));
+  document.getElementById('btn-timer-toggle').addEventListener('click', toggleTimer);
+  document.getElementById('btn-timer-reset').addEventListener('click', () => setTimerMode(timer.mode));
+  document.getElementById('btn-timer-complete').addEventListener('click', () => {
+    if (timer.slotKey) {
+      state.timetable.completed[timer.slotKey] = true;
+      persistAndRender();
+    }
+    closeModal('modal-timer');
+    showToast('Pomodoro completed!');
+  });
+
+  // Copy Tutor Share Link & Backup Import/Export
+  document.getElementById('btn-copy-share-url').addEventListener('click', async () => {
+    const input = document.getElementById('input-share-url');
+    try {
+      await navigator.clipboard.writeText(input.value);
+      showToast('Tutor link copied!');
+    } catch (_) {
+      input.select();
+      document.execCommand('copy');
+      showToast('Tutor link copied!');
+    }
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    exportStateJson(state);
+    showToast('Backup downloaded.');
+  });
+
+  document.getElementById('input-import-json').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        if (!imported || typeof imported !== 'object') throw new Error('Invalid');
+        state = {
+          ...state,
+          ...imported,
+          ratings: imported.ratings || {},
+          pinned: imported.pinned || {},
+          gcseSubjects: Array.isArray(imported.gcseSubjects) && imported.gcseSubjects.length ? imported.gcseSubjects : state.gcseSubjects,
+          timetable: { ...state.timetable, ...(imported.timetable || {}) }
+        };
+        persistAndRender();
+        closeModal('modal-profile');
+        showToast('Backup restored!');
+      } catch (_) {
+        showToast('Invalid backup file.');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  // Modal Close Handlers
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(b => {
+    b.addEventListener('click', e => { if (e.target === b) closeModal(b.id); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(m => closeModal(m.id));
+    }
+  });
+
+  // Delegated Dynamic Interactions
+  document.addEventListener('click', e => {
+    // 1. Switch Subject Tab (Biology / Chemistry / Physics)
+    const subjTab = e.target.closest('[data-select-subject]');
+    if (subjTab) {
+      ui.activeSubject = subjTab.dataset.selectSubject;
+      renderSubjectTabs();
+      renderChecklist();
+      return;
+    }
+
+    // 2. Rate Topic (0★ – 3★)
+    const rateBtn = e.target.closest('[data-rate-topic]');
+    if (rateBtn) {
+      const id = rateBtn.dataset.rateTopic;
+      state.ratings[id] = Number(rateBtn.dataset.rateValue);
+      persistAndRender();
+      return;
+    }
+
+    // 3. Expand / Collapse Unit Card
+    const unitBtn = e.target.closest('[data-toggle-unit]');
+    if (unitBtn) {
+      const uid = unitBtn.dataset.toggleUnit;
+      if (ui.expandedUnits.has(uid)) ui.expandedUnits.delete(uid);
+      else ui.expandedUnits.add(uid);
+      renderChecklist();
+      return;
+    }
+
+    // 4. Pin Topic to #1
+    const pinBtn = e.target.closest('[data-pin-topic]');
+    if (pinBtn) {
+      const tid = pinBtn.dataset.pinTopic;
+      state.pinned[tid] = !state.pinned[tid];
+      persistAndRender();
+      showToast(state.pinned[tid] ? 'Pinned to #1 priority' : 'Unpinned');
+      return;
+    }
+
+    // 5. Jump from Weakest Chapters straight to that Unit
+    const jumpUnit = e.target.closest('[data-jump-unit]');
+    if (jumpUnit) {
+      const [subj, uid] = jumpUnit.dataset.jumpUnit.split('|');
+      ui.activeSubject = subj;
+      ui.filterMode = 'all';
+      ui.searchQuery = '';
+      document.getElementById('input-topic-search').value = '';
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b.dataset.filterMode === 'all'));
+      ui.expandedUnits.add(uid);
+      setActiveView('checklist');
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`unit-${uid.replace(/\./g, '-')}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+
+    // 6. Helper Reset / Jump Buttons
+    if (e.target.closest('#btn-reset-checklist-filters')) {
+      ui.filterMode = 'all';
+      ui.searchQuery = '';
+      document.getElementById('input-topic-search').value = '';
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b.dataset.filterMode === 'all'));
+      renderChecklist();
+      return;
+    }
+
+    if (e.target.closest('#btn-jump-unrated')) {
+      ui.filterMode = 'unrated';
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b.dataset.filterMode === 'unrated'));
+      setActiveView('checklist');
+      return;
+    }
+
+    if (e.target.closest('#btn-go-checklist')) {
+      setActiveView('checklist');
+      return;
+    }
+
+    // 7. Mobile Timetable Day Tab
+    const dayTab = e.target.closest('[data-mobile-day]');
+    if (dayTab) {
+      ui.mobileDayKey = dayTab.dataset.mobileDay;
+      renderTimetableView();
+      return;
+    }
+
+    // 8. Open Timetable Session Modal (Timer + Tick + Edit)
+    const slotBtn = e.target.closest('[data-open-slot]');
+    if (slotBtn) {
+      const [dayKey, time] = slotBtn.dataset.openSlot.split('|');
+      openSlotModal(dayKey, time);
+      return;
+    }
+
+    // 9. Remove / Add GCSE Subject
+    const delSubj = e.target.closest('[data-remove-subject]');
+    if (delSubj) {
+      const id = delSubj.dataset.removeSubject;
+      state.gcseSubjects = state.gcseSubjects.filter(s => s.id !== id);
+      persistAndRender();
+      renderSubjectsModal();
+      return;
+    }
+
+    const addSug = e.target.closest('[data-add-suggested]');
+    if (addSug) {
+      const found = SUGGESTED_GCSE_SUBJECTS.find(s => s.id === addSug.dataset.addSuggested);
+      if (found && !state.gcseSubjects.some(s => s.id === found.id)) {
+        state.gcseSubjects.push({ ...found, isScience: false });
+        persistAndRender();
+        renderSubjectsModal();
+      }
+    }
+  });
+}
+
+init();
+})();
+
+  </script>
 </body>
 </html>
