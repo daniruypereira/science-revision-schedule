@@ -1,4 +1,4 @@
-// Persistent Storage, Auto-Save & Tutor Share Link Encoding for Science Revision Schedule
+// Persistent Storage, Auto-Save, Rating Date History & Tutor Share Link Encoding
 
 const STORAGE_KEY = 'science_revision_schedule_v1';
 
@@ -30,12 +30,13 @@ export const SUGGESTED_GCSE_SUBJECTS = [
 
 export function createDefaultState() {
   return {
-    version: 1,
+    version: 2,
     studentName: '',
     tier: 'higher', // 'higher' | 'foundation'
-    ratings: {},    // { [topicId]: 0 | 1 | 2 | 3 }
-    pinned: {},     // { [topicId]: true } — tutor/student priority pin
-    notes: {},      // { [topicId]: string }
+    ratings: {},       // { [topicId]: 0 | 1 | 2 | 3 }
+    ratingHistory: {}, // { [topicId]: [ { rating: 0..3, date: ISOString }, ... ] }
+    pinned: {},        // { [topicId]: true }
+    notes: {},         // { [topicId]: string }
     gcseSubjects: DEFAULT_GCSE_SUBJECTS.map(s => ({ ...s })),
     timetable: {
       dayOff: null,          // null until chosen, then 'sat' | 'sun'
@@ -48,16 +49,84 @@ export function createDefaultState() {
   };
 }
 
+function getLocalDayKey(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Records a student's confidence click with the exact timestamp.
+ * - If the student already clicked this topic earlier TODAY, updates today's entry
+ *   so accidental misclicks don't create noisy duplicate entries.
+ * - If the last click was on a previous day, appends a new entry so progress over time
+ *   (e.g., 1★ -> 3★) and 15-day self-assessments are cleanly tracked!
+ */
+export function recordTopicRating(state, topicId, rating, now = new Date()) {
+  if (!state.ratings) state.ratings = {};
+  if (!state.ratingHistory) state.ratingHistory = {};
+
+  state.ratings[topicId] = rating;
+  const iso = now.toISOString();
+  const todayKey = getLocalDayKey(now);
+
+  const hist = Array.isArray(state.ratingHistory[topicId]) ? state.ratingHistory[topicId] : [];
+  if (hist.length > 0) {
+    const last = hist[hist.length - 1];
+    const lastDate = new Date(last.date);
+    if (!Number.isNaN(lastDate.getTime()) && getLocalDayKey(lastDate) === todayKey) {
+      last.rating = rating;
+      last.date = iso;
+      state.ratingHistory[topicId] = hist;
+      return { isReassessment: hist.length > 1, prevRating: hist.length > 1 ? hist[hist.length - 2].rating : null };
+    }
+    const prevRating = last.rating;
+    hist.push({ rating, date: iso });
+    // Keep up to 24 historical assessments per topic
+    if (hist.length > 24) hist.splice(0, hist.length - 24);
+    state.ratingHistory[topicId] = hist;
+    return { isReassessment: true, prevRating };
+  }
+
+  state.ratingHistory[topicId] = [{ rating, date: iso }];
+  return { isReassessment: false, prevRating: null };
+}
+
+function normalizeRatingHistory(ratings, rawHistory, fallbackIso) {
+  const history = {};
+  const src = rawHistory && typeof rawHistory === 'object' ? rawHistory : {};
+  for (const [tid, list] of Object.entries(src)) {
+    if (Array.isArray(list) && list.length > 0) {
+      const cleaned = list
+        .filter(e => e && (e.rating === 0 || e.rating === 1 || e.rating === 2 || e.rating === 3) && e.date)
+        .map(e => ({ rating: e.rating, date: e.date }));
+      if (cleaned.length > 0) history[tid] = cleaned;
+    }
+  }
+  // Backfill any existing rated topic that pre-dated history tracking
+  const fb = fallbackIso || new Date().toISOString();
+  for (const [tid, r] of Object.entries(ratings || {})) {
+    if ((r === 0 || r === 1 || r === 2 || r === 3) && !history[tid]) {
+      history[tid] = [{ rating: r, date: fb }];
+    }
+  }
+  return history;
+}
+
 export function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
     const base = createDefaultState();
+    const ratings = parsed.ratings || {};
+    const ratingHistory = normalizeRatingHistory(ratings, parsed.ratingHistory, parsed.updatedAt);
     return {
       ...base,
       ...parsed,
-      ratings: parsed.ratings || {},
+      ratings,
+      ratingHistory,
       pinned: parsed.pinned || {},
       notes: parsed.notes || {},
       gcseSubjects: Array.isArray(parsed.gcseSubjects) && parsed.gcseSubjects.length
@@ -111,12 +180,27 @@ function fromBase64Url(b64) {
 }
 
 export function encodeTutorShareUrl(state) {
-  // Compact payload with short keys so links stay clean and reliable
+  // Compact history: store [firstRating, firstDateYYYYMMDD, lastDateYYYYMMDD] per topic when available
+  const compactHistory = {};
+  for (const [tid, list] of Object.entries(state.ratingHistory || {})) {
+    if (Array.isArray(list) && list.length > 0) {
+      const first = list[0];
+      const last = list[list.length - 1];
+      compactHistory[tid] = [
+        first.rating,
+        String(first.date).slice(0, 10),
+        String(last.date).slice(0, 10),
+        list.length
+      ];
+    }
+  }
+
   const payload = {
-    v: 1,
+    v: 2,
     n: state.studentName || '',
     t: state.tier === 'foundation' ? 'f' : 'h',
     r: state.ratings || {},
+    h: compactHistory,
     p: Object.keys(state.pinned || {}).filter(k => state.pinned[k]),
     s: (state.gcseSubjects || []).map(s => [s.id, s.name, s.color, s.isScience ? 1 : 0]),
     tt: {
@@ -146,11 +230,33 @@ export function decodeTutorShareFromHash() {
     const subjects = Array.isArray(payload.s) && payload.s.length
       ? payload.s.map(arr => ({ id: arr[0], name: arr[1], color: arr[2], isScience: !!arr[3] }))
       : base.gcseSubjects;
+
+    const ratings = payload.r || {};
+    const rawHistory = {};
+    if (payload.h && typeof payload.h === 'object') {
+      for (const [tid, arr] of Object.entries(payload.h)) {
+        if (Array.isArray(arr) && arr.length >= 3) {
+          const [firstR, firstD, lastD] = arr;
+          const lastR = ratings[tid] ?? firstR;
+          if (firstD === lastD && firstR === lastR) {
+            rawHistory[tid] = [{ rating: lastR, date: `${lastD}T12:00:00.000Z` }];
+          } else {
+            rawHistory[tid] = [
+              { rating: firstR, date: `${firstD}T12:00:00.000Z` },
+              { rating: lastR, date: `${lastD}T12:00:00.000Z` }
+            ];
+          }
+        }
+      }
+    }
+
+    const ratingHistory = normalizeRatingHistory(ratings, rawHistory, payload.u);
     return {
       ...base,
       studentName: payload.n || 'Student Snapshot',
       tier: payload.t === 'f' ? 'foundation' : 'higher',
-      ratings: payload.r || {},
+      ratings,
+      ratingHistory,
       pinned,
       gcseSubjects: subjects,
       timetable: {

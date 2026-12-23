@@ -99,7 +99,7 @@
         </button>
         <button id="nav-priorities" class="nav-tab" data-view="priorities" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-          <span>Priorities</span>
+          <span>Progress &amp; Priorities</span>
           <span id="nav-urgent-count" class="nav-badge hidden">0</span>
         </button>
         <button id="nav-timetable" class="nav-tab" data-view="timetable" type="button">
@@ -128,6 +128,9 @@
          VIEW 1: SCIENCE REVISION CHECKLIST
     ========================================================== -->
     <section id="view-checklist" class="view-section active" aria-label="Science Revision Checklist">
+      <!-- 15-Day Self-Assessment Due Banner (shown automatically when topics reach 15+ days) -->
+      <div id="checklist-review-banner" class="review-due-banner hidden" role="status"></div>
+
       <!-- Friendly 3-Subject Selector Cards (Biology / Chemistry / Physics) -->
       <div id="subject-tabs-grid" class="subject-switcher" role="tablist" aria-label="Choose a science subject"></div>
 
@@ -143,13 +146,14 @@
           <button class="filter-pill active" data-filter-mode="all" type="button">All</button>
           <button class="filter-pill" data-filter-mode="unrated" type="button">Unrated</button>
           <button class="filter-pill" data-filter-mode="urgent" type="button">Needs Work (0–1★)</button>
+          <button class="filter-pill" data-filter-mode="due" id="btn-filter-due" type="button">15d Review</button>
           <button class="filter-pill" data-filter-mode="practicals" type="button">Practicals</button>
         </div>
       </div>
 
       <!-- Subtle Guide Strip -->
       <div class="rating-guide-bar">
-        <span class="guide-prompt">Rate how confident you feel on each topic:</span>
+        <span class="guide-prompt">Every click saves today's date &amp; schedules a 15-day self-assessment:</span>
         <div class="guide-scale">
           <span class="scale-chip chip-0">0★ Not confident</span>
           <span class="scale-chip chip-1">1★ Needs work</span>
@@ -163,13 +167,13 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
+         VIEW 2: PROGRESS, 15-DAY SELF-ASSESSMENT & PRIORITIES
     ========================================================== -->
-    <section id="view-priorities" class="view-section" aria-label="Revision Priorities and Tutor Overview">
+    <section id="view-priorities" class="view-section" aria-label="Progress, 15-Day Self-Assessment and Tutor Priorities">
       <div class="page-intro">
         <div>
-          <h2 class="page-heading">Revision Priorities</h2>
-          <p class="page-lead">Automatically ranked from your star ratings so you and your tutor know what to tackle first.</p>
+          <h2 class="page-heading">My Progress &amp; Priorities</h2>
+          <p class="page-lead">Track when each topic was assessed, check 15-day self-assessments, and focus on your highest priorities.</p>
         </div>
         <div class="page-actions">
           <button id="btn-sync-to-timetable" class="btn btn-primary" type="button">Fill Timetable with Priorities</button>
@@ -177,6 +181,12 @@
           <button id="btn-print-report" class="btn btn-subtle" type="button">Print / PDF</button>
         </div>
       </div>
+
+      <!-- Student Progress KPI Summary Strip -->
+      <div id="student-progress-strip" class="progress-kpi-grid"></div>
+
+      <!-- 15-Day Self-Assessment & Recent Progress Log -->
+      <div id="review-checkin-panel" class="card-panel review-panel"></div>
 
       <!-- Tutor At-a-Glance: 3 Subject Health Cards with Visual Stacked Bar -->
       <div id="tutor-subject-grid" class="readiness-grid"></div>
@@ -190,11 +200,11 @@
           <div class="card-panel-head">
             <div>
               <h3 class="card-panel-title">Priority Topic List</h3>
-              <p class="card-panel-sub">Lowest confidence &amp; earliest Paper 1 exams appear first</p>
+              <p class="card-panel-sub">Lowest confidence, overdue 15-day check-ins &amp; earliest Paper 1 exams appear first</p>
             </div>
           </div>
 
-          <!-- Clean Pill Filters (no clunky dropdowns!) -->
+          <!-- Clean Pill Filters -->
           <div class="priority-pills-bar">
             <div class="pill-group" id="priority-subject-pills" role="group" aria-label="Filter by subject">
               <button class="filter-pill active" data-psubj="all" type="button">All Science</button>
@@ -204,8 +214,8 @@
             </div>
             <div class="pill-group" id="priority-band-pills" role="group" aria-label="Filter by priority">
               <button class="filter-pill active" data-pband="needs-work" type="button">Urgent (0–1★)</button>
+              <button class="filter-pill" data-pband="due" type="button">Due 15d Review</button>
               <button class="filter-pill" data-pband="0" type="button">0★ Only</button>
-              <button class="filter-pill" data-pband="2" type="button">2★ Medium</button>
               <button class="filter-pill" data-pband="all" type="button">All Rated</button>
             </div>
           </div>
@@ -322,7 +332,7 @@
     </button>
     <button class="mobile-nav-btn" data-view="priorities" type="button">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-      <span>Priorities</span>
+      <span>Progress</span>
       <span id="mobile-urgent-dot" class="mobile-dot hidden"></span>
     </button>
     <button class="mobile-nav-btn" data-view="timetable" type="button">

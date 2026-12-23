@@ -2146,10 +2146,172 @@ button { cursor: pointer; }
 }
 
 /* ==========================================================================
+   Student Progress & 15-Day Self-Assessment UI
+   ========================================================================== */
+.review-due-banner {
+  background: linear-gradient(90deg, #E8F7F2 0%, #EEF6FC 100%);
+  border: 1px solid rgba(22, 121, 83, 0.25);
+  border-radius: var(--r-md);
+  padding: 13px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.review-due-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-due-text strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  color: var(--ink-strong);
+}
+
+.review-due-text span {
+  font-size: 13px;
+  color: var(--ink-body);
+}
+
+.topic-history-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.tag-due {
+  background: #FFF1D6;
+  color: #8F4F00;
+  font-weight: 700;
+}
+
+.tag-improved {
+  background: var(--c3-bg);
+  color: var(--c3);
+  font-weight: 700;
+}
+
+.progress-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.kpi-card.kpi-alert {
+  background: #FFF9EB;
+  border-color: #F2D082;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-strong);
+  line-height: 1.2;
+}
+
+.kpi-card.kpi-alert .kpi-value {
+  color: #9A5500;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.review-panel {
+  margin-bottom: 18px;
+}
+
+.review-panel-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.review-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-muted);
+  color: var(--ink-body);
+}
+
+.review-badge.is-due {
+  background: #FFF1D6;
+  color: #8F4F00;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-row:last-child { border-bottom: 0; }
+
+.review-row-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.review-date-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-body);
+  background: var(--bg-muted);
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Tablet & Smartphone)
    ========================================================================== */
 @media (max-width: 960px) {
   .priorities-layout { grid-template-columns: 1fr; }
+  .progress-kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .week-grid { display: none; }
   .day-tabs { display: flex; }
   .day-timeline { display: flex; }
@@ -2164,7 +2326,8 @@ button { cursor: pointer; }
   }
 
   .topic-row,
-  .priority-row {
+  .priority-row,
+  .review-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
@@ -2341,7 +2504,7 @@ button { cursor: pointer; }
         </button>
         <button id="nav-priorities" class="nav-tab" data-view="priorities" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-          <span>Priorities</span>
+          <span>Progress &amp; Priorities</span>
           <span id="nav-urgent-count" class="nav-badge hidden">0</span>
         </button>
         <button id="nav-timetable" class="nav-tab" data-view="timetable" type="button">
@@ -2370,6 +2533,9 @@ button { cursor: pointer; }
          VIEW 1: SCIENCE REVISION CHECKLIST
     ========================================================== -->
     <section id="view-checklist" class="view-section active" aria-label="Science Revision Checklist">
+      <!-- 15-Day Self-Assessment Due Banner (shown automatically when topics reach 15+ days) -->
+      <div id="checklist-review-banner" class="review-due-banner hidden" role="status"></div>
+
       <!-- Friendly 3-Subject Selector Cards (Biology / Chemistry / Physics) -->
       <div id="subject-tabs-grid" class="subject-switcher" role="tablist" aria-label="Choose a science subject"></div>
 
@@ -2385,13 +2551,14 @@ button { cursor: pointer; }
           <button class="filter-pill active" data-filter-mode="all" type="button">All</button>
           <button class="filter-pill" data-filter-mode="unrated" type="button">Unrated</button>
           <button class="filter-pill" data-filter-mode="urgent" type="button">Needs Work (0–1★)</button>
+          <button class="filter-pill" data-filter-mode="due" id="btn-filter-due" type="button">15d Review</button>
           <button class="filter-pill" data-filter-mode="practicals" type="button">Practicals</button>
         </div>
       </div>
 
       <!-- Subtle Guide Strip -->
       <div class="rating-guide-bar">
-        <span class="guide-prompt">Rate how confident you feel on each topic:</span>
+        <span class="guide-prompt">Every click saves today's date &amp; schedules a 15-day self-assessment:</span>
         <div class="guide-scale">
           <span class="scale-chip chip-0">0★ Not confident</span>
           <span class="scale-chip chip-1">1★ Needs work</span>
@@ -2405,13 +2572,13 @@ button { cursor: pointer; }
     </section>
 
     <!-- =========================================================
-         VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
+         VIEW 2: PROGRESS, 15-DAY SELF-ASSESSMENT & PRIORITIES
     ========================================================== -->
-    <section id="view-priorities" class="view-section" aria-label="Revision Priorities and Tutor Overview">
+    <section id="view-priorities" class="view-section" aria-label="Progress, 15-Day Self-Assessment and Tutor Priorities">
       <div class="page-intro">
         <div>
-          <h2 class="page-heading">Revision Priorities</h2>
-          <p class="page-lead">Automatically ranked from your star ratings so you and your tutor know what to tackle first.</p>
+          <h2 class="page-heading">My Progress &amp; Priorities</h2>
+          <p class="page-lead">Track when each topic was assessed, check 15-day self-assessments, and focus on your highest priorities.</p>
         </div>
         <div class="page-actions">
           <button id="btn-sync-to-timetable" class="btn btn-primary" type="button">Fill Timetable with Priorities</button>
@@ -2419,6 +2586,12 @@ button { cursor: pointer; }
           <button id="btn-print-report" class="btn btn-subtle" type="button">Print / PDF</button>
         </div>
       </div>
+
+      <!-- Student Progress KPI Summary Strip -->
+      <div id="student-progress-strip" class="progress-kpi-grid"></div>
+
+      <!-- 15-Day Self-Assessment & Recent Progress Log -->
+      <div id="review-checkin-panel" class="card-panel review-panel"></div>
 
       <!-- Tutor At-a-Glance: 3 Subject Health Cards with Visual Stacked Bar -->
       <div id="tutor-subject-grid" class="readiness-grid"></div>
@@ -2432,11 +2605,11 @@ button { cursor: pointer; }
           <div class="card-panel-head">
             <div>
               <h3 class="card-panel-title">Priority Topic List</h3>
-              <p class="card-panel-sub">Lowest confidence &amp; earliest Paper 1 exams appear first</p>
+              <p class="card-panel-sub">Lowest confidence, overdue 15-day check-ins &amp; earliest Paper 1 exams appear first</p>
             </div>
           </div>
 
-          <!-- Clean Pill Filters (no clunky dropdowns!) -->
+          <!-- Clean Pill Filters -->
           <div class="priority-pills-bar">
             <div class="pill-group" id="priority-subject-pills" role="group" aria-label="Filter by subject">
               <button class="filter-pill active" data-psubj="all" type="button">All Science</button>
@@ -2446,8 +2619,8 @@ button { cursor: pointer; }
             </div>
             <div class="pill-group" id="priority-band-pills" role="group" aria-label="Filter by priority">
               <button class="filter-pill active" data-pband="needs-work" type="button">Urgent (0–1★)</button>
+              <button class="filter-pill" data-pband="due" type="button">Due 15d Review</button>
               <button class="filter-pill" data-pband="0" type="button">0★ Only</button>
-              <button class="filter-pill" data-pband="2" type="button">2★ Medium</button>
               <button class="filter-pill" data-pband="all" type="button">All Rated</button>
             </div>
           </div>
@@ -2564,7 +2737,7 @@ button { cursor: pointer; }
     </button>
     <button class="mobile-nav-btn" data-view="priorities" type="button">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-      <span>Priorities</span>
+      <span>Progress</span>
       <span id="mobile-urgent-dot" class="mobile-dot hidden"></span>
     </button>
     <button class="mobile-nav-btn" data-view="timetable" type="button">
@@ -5295,7 +5468,7 @@ const SYLLABUS_UNITS = [
 const ALL_TOPICS = SYLLABUS_UNITS.flatMap(u => u.topics.map(t => ({ ...t, unitTitle: u.title })));
 
 // --- storage.js ---
-// Persistent Storage, Auto-Save & Tutor Share Link Encoding for Science Revision Schedule
+// Persistent Storage, Auto-Save, Rating Date History & Tutor Share Link Encoding
 
 const STORAGE_KEY = 'science_revision_schedule_v1';
 
@@ -5327,12 +5500,13 @@ const SUGGESTED_GCSE_SUBJECTS = [
 
 function createDefaultState() {
   return {
-    version: 1,
+    version: 2,
     studentName: '',
     tier: 'higher', // 'higher' | 'foundation'
-    ratings: {},    // { [topicId]: 0 | 1 | 2 | 3 }
-    pinned: {},     // { [topicId]: true } — tutor/student priority pin
-    notes: {},      // { [topicId]: string }
+    ratings: {},       // { [topicId]: 0 | 1 | 2 | 3 }
+    ratingHistory: {}, // { [topicId]: [ { rating: 0..3, date: ISOString }, ... ] }
+    pinned: {},        // { [topicId]: true }
+    notes: {},         // { [topicId]: string }
     gcseSubjects: DEFAULT_GCSE_SUBJECTS.map(s => ({ ...s })),
     timetable: {
       dayOff: null,          // null until chosen, then 'sat' | 'sun'
@@ -5345,16 +5519,84 @@ function createDefaultState() {
   };
 }
 
+function getLocalDayKey(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Records a student's confidence click with the exact timestamp.
+ * - If the student already clicked this topic earlier TODAY, updates today's entry
+ *   so accidental misclicks don't create noisy duplicate entries.
+ * - If the last click was on a previous day, appends a new entry so progress over time
+ *   (e.g., 1★ -> 3★) and 15-day self-assessments are cleanly tracked!
+ */
+function recordTopicRating(state, topicId, rating, now = new Date()) {
+  if (!state.ratings) state.ratings = {};
+  if (!state.ratingHistory) state.ratingHistory = {};
+
+  state.ratings[topicId] = rating;
+  const iso = now.toISOString();
+  const todayKey = getLocalDayKey(now);
+
+  const hist = Array.isArray(state.ratingHistory[topicId]) ? state.ratingHistory[topicId] : [];
+  if (hist.length > 0) {
+    const last = hist[hist.length - 1];
+    const lastDate = new Date(last.date);
+    if (!Number.isNaN(lastDate.getTime()) && getLocalDayKey(lastDate) === todayKey) {
+      last.rating = rating;
+      last.date = iso;
+      state.ratingHistory[topicId] = hist;
+      return { isReassessment: hist.length > 1, prevRating: hist.length > 1 ? hist[hist.length - 2].rating : null };
+    }
+    const prevRating = last.rating;
+    hist.push({ rating, date: iso });
+    // Keep up to 24 historical assessments per topic
+    if (hist.length > 24) hist.splice(0, hist.length - 24);
+    state.ratingHistory[topicId] = hist;
+    return { isReassessment: true, prevRating };
+  }
+
+  state.ratingHistory[topicId] = [{ rating, date: iso }];
+  return { isReassessment: false, prevRating: null };
+}
+
+function normalizeRatingHistory(ratings, rawHistory, fallbackIso) {
+  const history = {};
+  const src = rawHistory && typeof rawHistory === 'object' ? rawHistory : {};
+  for (const [tid, list] of Object.entries(src)) {
+    if (Array.isArray(list) && list.length > 0) {
+      const cleaned = list
+        .filter(e => e && (e.rating === 0 || e.rating === 1 || e.rating === 2 || e.rating === 3) && e.date)
+        .map(e => ({ rating: e.rating, date: e.date }));
+      if (cleaned.length > 0) history[tid] = cleaned;
+    }
+  }
+  // Backfill any existing rated topic that pre-dated history tracking
+  const fb = fallbackIso || new Date().toISOString();
+  for (const [tid, r] of Object.entries(ratings || {})) {
+    if ((r === 0 || r === 1 || r === 2 || r === 3) && !history[tid]) {
+      history[tid] = [{ rating: r, date: fb }];
+    }
+  }
+  return history;
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
     const base = createDefaultState();
+    const ratings = parsed.ratings || {};
+    const ratingHistory = normalizeRatingHistory(ratings, parsed.ratingHistory, parsed.updatedAt);
     return {
       ...base,
       ...parsed,
-      ratings: parsed.ratings || {},
+      ratings,
+      ratingHistory,
       pinned: parsed.pinned || {},
       notes: parsed.notes || {},
       gcseSubjects: Array.isArray(parsed.gcseSubjects) && parsed.gcseSubjects.length
@@ -5408,12 +5650,27 @@ function fromBase64Url(b64) {
 }
 
 function encodeTutorShareUrl(state) {
-  // Compact payload with short keys so links stay clean and reliable
+  // Compact history: store [firstRating, firstDateYYYYMMDD, lastDateYYYYMMDD] per topic when available
+  const compactHistory = {};
+  for (const [tid, list] of Object.entries(state.ratingHistory || {})) {
+    if (Array.isArray(list) && list.length > 0) {
+      const first = list[0];
+      const last = list[list.length - 1];
+      compactHistory[tid] = [
+        first.rating,
+        String(first.date).slice(0, 10),
+        String(last.date).slice(0, 10),
+        list.length
+      ];
+    }
+  }
+
   const payload = {
-    v: 1,
+    v: 2,
     n: state.studentName || '',
     t: state.tier === 'foundation' ? 'f' : 'h',
     r: state.ratings || {},
+    h: compactHistory,
     p: Object.keys(state.pinned || {}).filter(k => state.pinned[k]),
     s: (state.gcseSubjects || []).map(s => [s.id, s.name, s.color, s.isScience ? 1 : 0]),
     tt: {
@@ -5443,11 +5700,33 @@ function decodeTutorShareFromHash() {
     const subjects = Array.isArray(payload.s) && payload.s.length
       ? payload.s.map(arr => ({ id: arr[0], name: arr[1], color: arr[2], isScience: !!arr[3] }))
       : base.gcseSubjects;
+
+    const ratings = payload.r || {};
+    const rawHistory = {};
+    if (payload.h && typeof payload.h === 'object') {
+      for (const [tid, arr] of Object.entries(payload.h)) {
+        if (Array.isArray(arr) && arr.length >= 3) {
+          const [firstR, firstD, lastD] = arr;
+          const lastR = ratings[tid] ?? firstR;
+          if (firstD === lastD && firstR === lastR) {
+            rawHistory[tid] = [{ rating: lastR, date: `${lastD}T12:00:00.000Z` }];
+          } else {
+            rawHistory[tid] = [
+              { rating: firstR, date: `${firstD}T12:00:00.000Z` },
+              { rating: lastR, date: `${lastD}T12:00:00.000Z` }
+            ];
+          }
+        }
+      }
+    }
+
+    const ratingHistory = normalizeRatingHistory(ratings, rawHistory, payload.u);
     return {
       ...base,
       studentName: payload.n || 'Student Snapshot',
       tier: payload.t === 'f' ? 'foundation' : 'higher',
-      ratings: payload.r || {},
+      ratings,
+      ratingHistory,
       pinned,
       gcseSubjects: subjects,
       timetable: {
@@ -5480,7 +5759,10 @@ function exportStateJson(state) {
 }
 
 // --- priority.js ---
-// Priority Calculation & Tutor At-a-Glance Analytics Engine
+// Priority Calculation, 15-Day Self-Assessment Spaced Repetition & Tutor Analytics Engine
+
+const REVIEW_INTERVAL_DAYS = 15;
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 const PRIORITY_BANDS = {
   0: {
@@ -5527,60 +5809,163 @@ function getActiveUnits(tier) {
   })).filter(u => u.topics.length > 0);
 }
 
+function startOfLocalDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
 /**
- * Calculates a transparent numeric urgency score (0..120+) for every rated topic:
+ * Returns full progress and 15-day self-assessment metadata for a topic.
+ */
+function getTopicReviewMeta(topicId, state, now = new Date()) {
+  const hist = state.ratingHistory && Array.isArray(state.ratingHistory[topicId])
+    ? state.ratingHistory[topicId]
+    : [];
+  const currentRating = state.ratings ? state.ratings[topicId] : undefined;
+  const isRated = currentRating === 0 || currentRating === 1 || currentRating === 2 || currentRating === 3;
+
+  if (!isRated) {
+    return {
+      isRated: false,
+      lastRatedAt: null,
+      firstRatedAt: null,
+      firstRating: null,
+      latestRating: null,
+      delta: 0,
+      reviewCount: 0,
+      daysSinceRated: null,
+      nextReviewDate: null,
+      daysUntilReview: null,
+      isDueForReview: false,
+      isDueSoon: false
+    };
+  }
+
+  const firstEntry = hist.length > 0 ? hist[0] : { rating: currentRating, date: state.updatedAt || now.toISOString() };
+  const lastEntry = hist.length > 0 ? hist[hist.length - 1] : firstEntry;
+
+  const firstRatedAt = new Date(firstEntry.date);
+  const lastRatedAt = new Date(lastEntry.date);
+  const todayStart = startOfLocalDay(now);
+  const lastDayStart = startOfLocalDay(Number.isNaN(lastRatedAt.getTime()) ? now : lastRatedAt);
+
+  const daysSinceRated = Math.max(0, Math.round((todayStart.getTime() - lastDayStart.getTime()) / MS_PER_DAY));
+  const nextReviewDate = new Date(lastDayStart.getTime() + REVIEW_INTERVAL_DAYS * MS_PER_DAY);
+  const daysUntilReview = Math.max(0, REVIEW_INTERVAL_DAYS - daysSinceRated);
+  const isDueForReview = daysSinceRated >= REVIEW_INTERVAL_DAYS;
+  const isDueSoon = !isDueForReview && daysUntilReview <= 3;
+
+  const firstRating = firstEntry.rating;
+  const latestRating = currentRating;
+  const delta = latestRating - firstRating;
+
+  return {
+    isRated: true,
+    lastRatedAt,
+    firstRatedAt,
+    firstRating,
+    latestRating,
+    delta,
+    reviewCount: Math.max(1, hist.length),
+    daysSinceRated,
+    nextReviewDate,
+    daysUntilReview,
+    isDueForReview,
+    isDueSoon
+  };
+}
+
+/**
+ * Calculates a transparent numeric urgency score (0..135+) for every rated topic:
  * - Confidence rating drives the primary tier:
  *     0 stars = 100 base points (Critical)
  *     1 star  = 70 base points  (High)
  *     2 stars = 40 base points  (Medium)
  *     3 stars = 10 base points  (Maintain)
+ * - 15-day self-assessment due (+14 pts — prompts spaced recall)
  * - Paper 1 exams come first in May 2027 (+12 pts)
- * - Subject exam proximity order: Biology 11 May (+4), Chemistry 17 May (+2), Physics 25 May (+0)
+ * - Subject exam proximity order: Biology 11 May (+6), Chemistry 17 May (+4), Physics 25 May (+2)
  * - Required Practical included (+6 pts — high exam mark value)
- * - Pinned by Tutor or Student (+20 pts)
+ * - Pinned by Tutor or Student (+20 pts + top sort override)
  */
-function computeTopicPriority(topic, rating, isPinned = false) {
+function computeTopicPriority(topic, rating, isPinned = false, isDueForReview = false) {
   const baseByStar = { 0: 100, 1: 70, 2: 40, 3: 10 };
   const base = baseByStar[rating] ?? 0;
+  const reviewBoost = isDueForReview ? 14 : 0;
   const paperBoost = topic.paper === 1 ? 12 : 0;
   const subjMeta = SCIENCE_SUBJECTS[topic.subject];
-  const examOrderBoost = subjMeta ? (4 - subjMeta.examOrder) * 2 : 0; // Bio +6, Chem +4, Phys +2
+  const examOrderBoost = subjMeta ? (4 - subjMeta.examOrder) * 2 : 0;
   const rpBoost = topic.practicals && topic.practicals.length > 0 ? 6 : 0;
   const pinBoost = isPinned ? 20 : 0;
 
-  return base + paperBoost + examOrderBoost + rpBoost + pinBoost;
+  return base + reviewBoost + paperBoost + examOrderBoost + rpBoost + pinBoost;
 }
 
-function buildPriorityReport(state) {
+function buildPriorityReport(state, now = new Date()) {
   const activeTopics = getActiveTopics(state.tier);
   const ratings = state.ratings || {};
   const pinned = state.pinned || {};
 
   const ratedItems = [];
   const unratedItems = [];
+  const dueForReviewItems = [];
+  const upcomingReviewItems = [];
+  const improvedItems = [];
+  let totalCheckIns = 0;
 
   for (const topic of activeTopics) {
     const rating = ratings[topic.id];
     const isPinned = !!pinned[topic.id];
     if (rating === 0 || rating === 1 || rating === 2 || rating === 3) {
-      const score = computeTopicPriority(topic, rating, isPinned);
-      ratedItems.push({
+      const review = getTopicReviewMeta(topic.id, state, now);
+      const score = computeTopicPriority(topic, rating, isPinned, review.isDueForReview);
+      const item = {
         topic,
         rating,
         isPinned,
         score,
-        band: PRIORITY_BANDS[rating]
-      });
+        band: PRIORITY_BANDS[rating],
+        review
+      };
+      ratedItems.push(item);
+      totalCheckIns += review.reviewCount;
+
+      if (review.isDueForReview) {
+        dueForReviewItems.push(item);
+      } else {
+        upcomingReviewItems.push(item);
+      }
+
+      if (review.delta > 0) {
+        improvedItems.push(item);
+      }
     } else {
       unratedItems.push(topic);
     }
   }
 
-  // Sort strictly by: tutor-pinned first, then priority score desc, then spec code asc
+  // Sort priority queue: tutor-pinned first, then urgency score desc, then spec code asc
   ratedItems.sort((a, b) => {
     if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
     if (b.score !== a.score) return b.score - a.score;
     return a.topic.id.localeCompare(b.topic.id, undefined, { numeric: true });
+  });
+
+  // Sort due reviews: most overdue first, then lowest confidence first
+  dueForReviewItems.sort((a, b) => {
+    if (b.review.daysSinceRated !== a.review.daysSinceRated) {
+      return b.review.daysSinceRated - a.review.daysSinceRated;
+    }
+    return a.rating - b.rating;
+  });
+
+  // Sort upcoming reviews: soonest due first
+  upcomingReviewItems.sort((a, b) => a.review.daysUntilReview - b.review.daysUntilReview);
+
+  // Recent activity sorted by most recently clicked date first
+  const recentActivity = [...ratedItems].sort((a, b) => {
+    const tA = a.review.lastRatedAt ? a.review.lastRatedAt.getTime() : 0;
+    const tB = b.review.lastRatedAt ? b.review.lastRatedAt.getTime() : 0;
+    return tB - tA;
   });
 
   // Subject summaries
@@ -5590,6 +5975,7 @@ function buildPriorityReport(state) {
     const counts = { 0: 0, 1: 0, 2: 0, 3: 0, unrated: 0 };
     let sum = 0;
     let ratedCount = 0;
+    let dueCount = 0;
 
     for (const t of subjTopics) {
       const r = ratings[t.id];
@@ -5597,6 +5983,8 @@ function buildPriorityReport(state) {
         counts[r]++;
         sum += r;
         ratedCount++;
+        const meta = getTopicReviewMeta(t.id, state, now);
+        if (meta.isDueForReview) dueCount++;
       } else {
         counts.unrated++;
       }
@@ -5612,22 +6000,25 @@ function buildPriorityReport(state) {
       counts,
       avg,
       readinessPct,
-      urgentCount: counts[0] + counts[1]
+      urgentCount: counts[0] + counts[1],
+      dueCount
     };
   }
 
-  // Unit breakdown sorted weakest first (for Tutor At-a-Glance heatmap)
+  // Unit breakdown sorted weakest first (for Tutor At-a-Glance)
   const activeUnits = getActiveUnits(state.tier);
   const unitStats = activeUnits.map(unit => {
     const counts = { 0: 0, 1: 0, 2: 0, 3: 0, unrated: 0 };
     let sum = 0;
     let ratedCount = 0;
+    let dueCount = 0;
     for (const t of unit.topics) {
       const r = ratings[t.id];
       if (r === 0 || r === 1 || r === 2 || r === 3) {
         counts[r]++;
         sum += r;
         ratedCount++;
+        if (getTopicReviewMeta(t.id, state, now).isDueForReview) dueCount++;
       } else {
         counts.unrated++;
       }
@@ -5639,7 +6030,8 @@ function buildPriorityReport(state) {
       ratedCount,
       counts,
       avg,
-      urgentCount: counts[0] + counts[1]
+      urgentCount: counts[0] + counts[1],
+      dueCount
     };
   });
 
@@ -5667,8 +6059,16 @@ function buildPriorityReport(state) {
     highCount: ratedItems.filter(i => i.rating === 1).length,
     mediumCount: ratedItems.filter(i => i.rating === 2).length,
     confidentCount: ratedItems.filter(i => i.rating === 3).length,
+    dueCount: dueForReviewItems.length,
+    improvedCount: improvedItems.length,
+    totalCheckIns,
+    nextUpcomingReviewDate: upcomingReviewItems.length ? upcomingReviewItems[0].review.nextReviewDate : null,
     ratedItems,
     unratedItems,
+    dueForReviewItems,
+    upcomingReviewItems,
+    improvedItems,
+    recentActivity,
     subjectStats,
     unitStats,
     weakestUnits
@@ -5679,7 +6079,7 @@ function getDaysUntil(dateStr) {
   const target = new Date(dateStr + 'T09:00:00');
   const now = new Date();
   const diffMs = target.getTime() - now.getTime();
-  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  return Math.ceil(diffMs / MS_PER_DAY);
 }
 
 // --- timetable.js ---
@@ -6213,14 +6613,65 @@ function renderSubjectTabs() {
   }).join('');
 }
 
+function formatShortDate(dateObj) {
+  if (!dateObj || Number.isNaN(dateObj.getTime())) return '';
+  return dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function formatDayMonth(dateObj) {
+  if (!dateObj || Number.isNaN(dateObj.getTime())) return '';
+  return dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+
+function renderTopicHistoryLine(meta) {
+  if (!meta || !meta.isRated) return '';
+  const ratedStr = formatShortDate(meta.lastRatedAt);
+  const nextStr = formatDayMonth(meta.nextReviewDate);
+  const parts = [];
+
+  if (meta.isDueForReview) {
+    parts.push(`<span class="mini-tag tag-due">15-Day Self-Assessment Due (${meta.daysSinceRated}d ago)</span>`);
+  }
+  if (meta.delta > 0) {
+    parts.push(`<span class="mini-tag tag-improved">↑ Improved ${meta.firstRating}★ → ${meta.latestRating}★</span>`);
+  }
+  const dateInfo = meta.isDueForReview
+    ? `Last checked ${ratedStr} · Tap any star to re-assess today`
+    : `Checked ${ratedStr} · Next 15-day check-in: ${nextStr} (in ${meta.daysUntilReview}d)`;
+
+  return `<div class="topic-history-line">${parts.join('')}<span>${dateInfo}</span></div>`;
+}
+
 function renderChecklist() {
   const container = document.getElementById('checklist-container');
   if (!container) return;
 
+  const report = buildPriorityReport(state);
+
+  // Update 15d Review filter pill count & checklist due banner
+  const duePill = document.getElementById('btn-filter-due');
+  if (duePill) {
+    duePill.textContent = report.dueCount > 0 ? `15d Review (${report.dueCount})` : '15d Review';
+  }
+  const reviewBanner = document.getElementById('checklist-review-banner');
+  if (reviewBanner) {
+    if (report.dueCount > 0) {
+      reviewBanner.classList.remove('hidden');
+      reviewBanner.innerHTML = `
+        <div class="review-due-text">
+          <strong>${report.dueCount} topic${report.dueCount === 1 ? ' is' : 's are'} ready for a ${REVIEW_INTERVAL_DAYS}-day self-assessment</strong>
+          <span>Re-rate your confidence to track how much you've improved over the last ${REVIEW_INTERVAL_DAYS} days.</span>
+        </div>
+        <button id="btn-review-due-now" class="btn btn-primary btn-sm" type="button">Self-Assess Due Topics</button>
+      `;
+    } else {
+      reviewBanner.classList.add('hidden');
+    }
+  }
+
   const q = ui.searchQuery.trim().toLowerCase();
   const isFiltering = q.length > 0 || ui.filterMode !== 'all';
 
-  // When searching, search across the selected subject (or if empty, show clear option)
   const units = getActiveUnits(state.tier)
     .filter(u => u.subject === ui.activeSubject)
     .map(u => {
@@ -6230,6 +6681,7 @@ function renderChecklist() {
 
         if (ui.filterMode === 'unrated' && isRated) return false;
         if (ui.filterMode === 'urgent' && !(r === 0 || r === 1)) return false;
+        if (ui.filterMode === 'due' && !getTopicReviewMeta(t.id, state).isDueForReview) return false;
         if (ui.filterMode === 'practicals' && (!t.practicals || t.practicals.length === 0)) return false;
 
         if (q) {
@@ -6243,12 +6695,15 @@ function renderChecklist() {
     .filter(u => u.topics.length > 0);
 
   if (units.length === 0) {
+    const emptyMsg = ui.filterMode === 'due'
+      ? `No ${SCIENCE_SUBJECTS[ui.activeSubject].name} topics are due for a 15-day self-assessment right now. Check the Progress tab to see upcoming check-in dates.`
+      : ui.filterMode === 'urgent'
+        ? 'No 0★ or 1★ topics yet in this subject. Switch back to All to rate topics.'
+        : 'Try clearing your search or switching back to All topics.';
     container.innerHTML = `
       <div class="card-panel empty-box">
         <h4>No ${SCIENCE_SUBJECTS[ui.activeSubject].name} topics match this filter</h4>
-        <p>${ui.filterMode === 'urgent'
-          ? 'No 0★ or 1★ topics yet in this subject. Switch back to All to rate topics.'
-          : 'Try clearing your search or switching back to All topics.'}</p>
+        <p>${emptyMsg}</p>
         <button id="btn-reset-checklist-filters" class="btn btn-outline btn-sm" type="button">Show All ${SCIENCE_SUBJECTS[ui.activeSubject].name} Topics</button>
       </div>
     `;
@@ -6269,20 +6724,24 @@ function renderChecklist() {
     let sum = 0;
     let rated = 0;
     let urgent = 0;
+    let dueCnt = 0;
     for (const t of unit.topics) {
       const r = state.ratings[t.id];
       if (r === 0 || r === 1 || r === 2 || r === 3) {
         sum += r;
         rated++;
         if (r <= 1) urgent++;
+        if (getTopicReviewMeta(t.id, state).isDueForReview) dueCnt++;
       }
     }
 
-    const statusPill = urgent > 0
-      ? `<span class="unit-pill urgent-pill">${urgent} needs work</span>`
-      : rated > 0
-        ? `<span class="unit-pill">${(sum / rated).toFixed(1)}★ avg</span>`
-        : `<span class="unit-pill">${unit.topics.length} topics</span>`;
+    const statusPill = dueCnt > 0
+      ? `<span class="unit-pill" style="background:#FFF1D6;color:#8F4F00;">${dueCnt} review due</span>`
+      : urgent > 0
+        ? `<span class="unit-pill urgent-pill">${urgent} needs work</span>`
+        : rated > 0
+          ? `<span class="unit-pill">${(sum / rated).toFixed(1)}★ avg</span>`
+          : `<span class="unit-pill">${unit.topics.length} topics</span>`;
 
     let lastSub = null;
     const rowsHtml = unit.topics.map(t => {
@@ -6296,6 +6755,7 @@ function renderChecklist() {
       if (t.practicals && t.practicals.length) {
         t.practicals.forEach(rp => badges.push(`<span class="mini-tag tag-rp">${escapeHtml(rp)}</span>`));
       }
+      const reviewMeta = getTopicReviewMeta(t.id, state);
 
       return `
         ${subBanner}
@@ -6305,6 +6765,7 @@ function renderChecklist() {
             <div>
               <div class="topic-title">${escapeHtml(t.title)}</div>
               ${badges.length ? `<div class="topic-badges">${badges.join('')}</div>` : ''}
+              ${renderTopicHistoryLine(reviewMeta)}
             </div>
           </div>
           ${renderConfidencePicker(t.id, state.ratings[t.id])}
@@ -6364,10 +6825,131 @@ function renderChecklist() {
 }
 
 // ============================================================================
-// VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
+// VIEW 2: PROGRESS, 15-DAY SELF-ASSESSMENT & PRIORITIES
 // ============================================================================
 function renderPrioritiesView() {
   const report = buildPriorityReport(state);
+
+  // 0. Student Progress KPI Summary Strip
+  const kpiStrip = document.getElementById('student-progress-strip');
+  if (kpiStrip) {
+    const pct = report.totalTopics ? Math.round((report.totalRated / report.totalTopics) * 100) : 0;
+    const avgLabel = report.overallAvg !== null ? `${report.overallAvg.toFixed(1)}★ / 3.0` : '—';
+    const nextReviewText = report.dueCount > 0
+      ? `${report.dueCount} due now`
+      : report.nextUpcomingReviewDate
+        ? formatDayMonth(report.nextUpcomingReviewDate)
+        : 'None scheduled';
+    const nextReviewSub = report.dueCount > 0
+      ? `Last checked ${REVIEW_INTERVAL_DAYS}+ days ago`
+      : report.nextUpcomingReviewDate
+        ? `Next ${REVIEW_INTERVAL_DAYS}-day check-in`
+        : 'Rate a topic to start';
+
+    kpiStrip.innerHTML = `
+      <div class="kpi-card">
+        <span class="kpi-label">Topics Checked</span>
+        <span class="kpi-value">${report.totalRated} / ${report.totalTopics}</span>
+        <span class="kpi-sub">${pct}% of syllabus rated</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Average Confidence</span>
+        <span class="kpi-value">${avgLabel}</span>
+        <span class="kpi-sub">${report.confidentCount} mastered at 3★</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Topics Improved</span>
+        <span class="kpi-value">${report.improvedCount} ↑</span>
+        <span class="kpi-sub">${report.totalCheckIns} dated check-in${report.totalCheckIns === 1 ? '' : 's'}</span>
+      </div>
+      <div class="kpi-card ${report.dueCount > 0 ? 'kpi-alert' : ''}">
+        <span class="kpi-label">15-Day Self-Assessment</span>
+        <span class="kpi-value">${nextReviewText}</span>
+        <span class="kpi-sub">${nextReviewSub}</span>
+      </div>
+    `;
+  }
+
+  // 0.5. 15-Day Self-Assessment & Recent Progress Log Panel
+  const reviewPanel = document.getElementById('review-checkin-panel');
+  if (reviewPanel) {
+    if (report.dueForReviewItems.length > 0) {
+      reviewPanel.innerHTML = `
+        <div class="review-panel-head">
+          <div>
+            <h3 class="card-panel-title">15-Day Self-Assessment Check-In</h3>
+            <p class="card-panel-sub">It's been ${REVIEW_INTERVAL_DAYS}+ days since these topics were assessed — tap a star to record your updated confidence today.</p>
+          </div>
+          <span class="review-badge is-due">${report.dueForReviewItems.length} due now</span>
+        </div>
+        <div class="review-list">
+          ${report.dueForReviewItems.slice(0, 8).map(item => {
+            const t = item.topic;
+            const subjClass = t.subject === 'biology' ? 'tag-bio' : t.subject === 'chemistry' ? 'tag-chem' : 'tag-phys';
+            return `
+              <div class="review-row">
+                <div class="review-row-info">
+                  <div class="topic-title">
+                    <strong style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);margin-right:6px;">${escapeHtml(t.id)}</strong>
+                    ${escapeHtml(t.title)}
+                  </div>
+                  <div class="topic-badges">
+                    <span class="mini-tag ${subjClass}">${SCIENCE_SUBJECTS[t.subject].name}</span>
+                    <span class="mini-tag tag-due">Checked ${formatShortDate(item.review.lastRatedAt)} (${item.review.daysSinceRated}d ago)</span>
+                    ${item.review.delta > 0 ? `<span class="mini-tag tag-improved">↑ ${item.review.firstRating}★ → ${item.rating}★</span>` : ''}
+                  </div>
+                </div>
+                ${renderConfidencePicker(t.id, item.rating)}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else if (report.recentActivity.length > 0) {
+      reviewPanel.innerHTML = `
+        <div class="review-panel-head">
+          <div>
+            <h3 class="card-panel-title">Progress Log &amp; Upcoming 15-Day Self-Assessments</h3>
+            <p class="card-panel-sub">Every topic click is date-stamped automatically. You'll be prompted to self-assess again 15 days later.</p>
+          </div>
+          <span class="review-badge">All caught up ✓</span>
+        </div>
+        <div class="review-list">
+          ${report.recentActivity.slice(0, 6).map(item => {
+            const t = item.topic;
+            const subjClass = t.subject === 'biology' ? 'tag-bio' : t.subject === 'chemistry' ? 'tag-chem' : 'tag-phys';
+            return `
+              <div class="review-row">
+                <div class="review-row-info">
+                  <div class="topic-title">
+                    <strong style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);margin-right:6px;">${escapeHtml(t.id)}</strong>
+                    ${escapeHtml(t.title)}
+                  </div>
+                  <div class="topic-badges">
+                    <span class="mini-tag ${subjClass}">${SCIENCE_SUBJECTS[t.subject].name}</span>
+                    <span class="mini-tag chip-${item.rating}">${item.rating}★</span>
+                    ${item.review.delta > 0 ? `<span class="mini-tag tag-improved">↑ Improved ${item.review.firstRating}★ → ${item.rating}★</span>` : ''}
+                    <span class="mini-tag tag-paper">Checked ${formatShortDate(item.review.lastRatedAt)}</span>
+                  </div>
+                </div>
+                <span class="review-date-pill">15d review: ${formatDayMonth(item.review.nextReviewDate)} (in ${item.review.daysUntilReview}d)</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else {
+      reviewPanel.innerHTML = `
+        <div class="review-panel-head">
+          <div>
+            <h3 class="card-panel-title">Progress Log &amp; 15-Day Self-Assessments</h3>
+            <p class="card-panel-sub">Click any topic in the Checklist to record today's date — we'll automatically remind you to self-assess again every 15 days.</p>
+          </div>
+          <span class="review-badge">15-day cycle ready</span>
+        </div>
+      `;
+    }
+  }
 
   // 1. Subject Readiness Cards with 4-Colour Stacked Bar
   const grid = document.getElementById('tutor-subject-grid');
@@ -6426,6 +7008,7 @@ function renderPrioritiesView() {
     const filtered = report.ratedItems.filter(item => {
       if (ui.prioritySubject !== 'all' && item.topic.subject !== ui.prioritySubject) return false;
       if (ui.priorityBand === 'needs-work') return item.rating <= 1 || item.isPinned;
+      if (ui.priorityBand === 'due') return item.review.isDueForReview;
       if (['0', '1', '2', '3'].includes(ui.priorityBand)) return String(item.rating) === ui.priorityBand;
       return true;
     });
@@ -6442,9 +7025,11 @@ function renderPrioritiesView() {
       list.innerHTML = `
         <div class="empty-box">
           <h4>No topics in this filter</h4>
-          <p>${ui.priorityBand === 'needs-work'
-            ? 'No 0★ or 1★ topics here! Tap "All Rated" above to review 2★ and 3★ topics.'
-            : 'Try selecting another subject or priority pill above.'}</p>
+          <p>${ui.priorityBand === 'due'
+            ? 'No topics are overdue for their 15-day self-assessment right now!'
+            : ui.priorityBand === 'needs-work'
+              ? 'No 0★ or 1★ topics here! Tap "All Rated" above to review 2★ and 3★ topics.'
+              : 'Try selecting another subject or priority pill above.'}</p>
         </div>
       `;
     } else {
@@ -6468,6 +7053,7 @@ function renderPrioritiesView() {
                   ${t.practicals && t.practicals.length ? `<span class="mini-tag tag-rp">${escapeHtml(t.practicals[0])}</span>` : ''}
                   ${item.isPinned ? `<span class="mini-tag tag-phys">Tutor Pinned</span>` : ''}
                 </div>
+                ${renderTopicHistoryLine(item.review)}
               </div>
             </div>
             <div class="priority-right">
@@ -7243,12 +7829,19 @@ function bindEvents() {
       return;
     }
 
-    // 2. Rate Topic (0★ – 3★)
+    // 2. Rate Topic (0★ – 3★) with automatic date recording & 15-day self-assessment tracking
     const rateBtn = e.target.closest('[data-rate-topic]');
     if (rateBtn) {
       const id = rateBtn.dataset.rateTopic;
-      state.ratings[id] = Number(rateBtn.dataset.rateValue);
+      const val = Number(rateBtn.dataset.rateValue);
+      const wasDue = getTopicReviewMeta(id, state).isDueForReview;
+      const result = recordTopicRating(state, id, val);
       persistAndRender();
+      if (wasDue && result.prevRating !== null && val > result.prevRating) {
+        showToast(`Great progress! Improved ${result.prevRating}★ → ${val}★ · Next check-in in ${REVIEW_INTERVAL_DAYS} days.`);
+      } else if (wasDue) {
+        showToast(`Self-assessment logged for today · Next check-in in ${REVIEW_INTERVAL_DAYS} days.`);
+      }
       return;
     }
 
@@ -7291,6 +7884,11 @@ function bindEvents() {
     }
 
     // 6. Helper Reset / Jump Buttons
+    if (e.target.closest('#btn-review-due-now')) {
+      setActiveView('priorities');
+      return;
+    }
+
     if (e.target.closest('#btn-reset-checklist-filters')) {
       ui.filterMode = 'all';
       ui.searchQuery = '';

@@ -4,12 +4,15 @@ import {
   SUGGESTED_GCSE_SUBJECTS,
   loadState,
   saveState,
+  recordTopicRating,
   encodeTutorShareUrl,
   decodeTutorShareFromHash,
   exportStateJson
 } from './storage.js';
 import {
+  REVIEW_INTERVAL_DAYS,
   getActiveUnits,
+  getTopicReviewMeta,
   buildPriorityReport,
   getDaysUntil
 } from './priority.js';
@@ -323,14 +326,65 @@ function renderSubjectTabs() {
   }).join('');
 }
 
+function formatShortDate(dateObj) {
+  if (!dateObj || Number.isNaN(dateObj.getTime())) return '';
+  return dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function formatDayMonth(dateObj) {
+  if (!dateObj || Number.isNaN(dateObj.getTime())) return '';
+  return dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+
+function renderTopicHistoryLine(meta) {
+  if (!meta || !meta.isRated) return '';
+  const ratedStr = formatShortDate(meta.lastRatedAt);
+  const nextStr = formatDayMonth(meta.nextReviewDate);
+  const parts = [];
+
+  if (meta.isDueForReview) {
+    parts.push(`<span class="mini-tag tag-due">15-Day Self-Assessment Due (${meta.daysSinceRated}d ago)</span>`);
+  }
+  if (meta.delta > 0) {
+    parts.push(`<span class="mini-tag tag-improved">↑ Improved ${meta.firstRating}★ → ${meta.latestRating}★</span>`);
+  }
+  const dateInfo = meta.isDueForReview
+    ? `Last checked ${ratedStr} · Tap any star to re-assess today`
+    : `Checked ${ratedStr} · Next 15-day check-in: ${nextStr} (in ${meta.daysUntilReview}d)`;
+
+  return `<div class="topic-history-line">${parts.join('')}<span>${dateInfo}</span></div>`;
+}
+
 function renderChecklist() {
   const container = document.getElementById('checklist-container');
   if (!container) return;
 
+  const report = buildPriorityReport(state);
+
+  // Update 15d Review filter pill count & checklist due banner
+  const duePill = document.getElementById('btn-filter-due');
+  if (duePill) {
+    duePill.textContent = report.dueCount > 0 ? `15d Review (${report.dueCount})` : '15d Review';
+  }
+  const reviewBanner = document.getElementById('checklist-review-banner');
+  if (reviewBanner) {
+    if (report.dueCount > 0) {
+      reviewBanner.classList.remove('hidden');
+      reviewBanner.innerHTML = `
+        <div class="review-due-text">
+          <strong>${report.dueCount} topic${report.dueCount === 1 ? ' is' : 's are'} ready for a ${REVIEW_INTERVAL_DAYS}-day self-assessment</strong>
+          <span>Re-rate your confidence to track how much you've improved over the last ${REVIEW_INTERVAL_DAYS} days.</span>
+        </div>
+        <button id="btn-review-due-now" class="btn btn-primary btn-sm" type="button">Self-Assess Due Topics</button>
+      `;
+    } else {
+      reviewBanner.classList.add('hidden');
+    }
+  }
+
   const q = ui.searchQuery.trim().toLowerCase();
   const isFiltering = q.length > 0 || ui.filterMode !== 'all';
 
-  // When searching, search across the selected subject (or if empty, show clear option)
   const units = getActiveUnits(state.tier)
     .filter(u => u.subject === ui.activeSubject)
     .map(u => {
@@ -340,6 +394,7 @@ function renderChecklist() {
 
         if (ui.filterMode === 'unrated' && isRated) return false;
         if (ui.filterMode === 'urgent' && !(r === 0 || r === 1)) return false;
+        if (ui.filterMode === 'due' && !getTopicReviewMeta(t.id, state).isDueForReview) return false;
         if (ui.filterMode === 'practicals' && (!t.practicals || t.practicals.length === 0)) return false;
 
         if (q) {
@@ -353,12 +408,15 @@ function renderChecklist() {
     .filter(u => u.topics.length > 0);
 
   if (units.length === 0) {
+    const emptyMsg = ui.filterMode === 'due'
+      ? `No ${SCIENCE_SUBJECTS[ui.activeSubject].name} topics are due for a 15-day self-assessment right now. Check the Progress tab to see upcoming check-in dates.`
+      : ui.filterMode === 'urgent'
+        ? 'No 0★ or 1★ topics yet in this subject. Switch back to All to rate topics.'
+        : 'Try clearing your search or switching back to All topics.';
     container.innerHTML = `
       <div class="card-panel empty-box">
         <h4>No ${SCIENCE_SUBJECTS[ui.activeSubject].name} topics match this filter</h4>
-        <p>${ui.filterMode === 'urgent'
-          ? 'No 0★ or 1★ topics yet in this subject. Switch back to All to rate topics.'
-          : 'Try clearing your search or switching back to All topics.'}</p>
+        <p>${emptyMsg}</p>
         <button id="btn-reset-checklist-filters" class="btn btn-outline btn-sm" type="button">Show All ${SCIENCE_SUBJECTS[ui.activeSubject].name} Topics</button>
       </div>
     `;
@@ -379,20 +437,24 @@ function renderChecklist() {
     let sum = 0;
     let rated = 0;
     let urgent = 0;
+    let dueCnt = 0;
     for (const t of unit.topics) {
       const r = state.ratings[t.id];
       if (r === 0 || r === 1 || r === 2 || r === 3) {
         sum += r;
         rated++;
         if (r <= 1) urgent++;
+        if (getTopicReviewMeta(t.id, state).isDueForReview) dueCnt++;
       }
     }
 
-    const statusPill = urgent > 0
-      ? `<span class="unit-pill urgent-pill">${urgent} needs work</span>`
-      : rated > 0
-        ? `<span class="unit-pill">${(sum / rated).toFixed(1)}★ avg</span>`
-        : `<span class="unit-pill">${unit.topics.length} topics</span>`;
+    const statusPill = dueCnt > 0
+      ? `<span class="unit-pill" style="background:#FFF1D6;color:#8F4F00;">${dueCnt} review due</span>`
+      : urgent > 0
+        ? `<span class="unit-pill urgent-pill">${urgent} needs work</span>`
+        : rated > 0
+          ? `<span class="unit-pill">${(sum / rated).toFixed(1)}★ avg</span>`
+          : `<span class="unit-pill">${unit.topics.length} topics</span>`;
 
     let lastSub = null;
     const rowsHtml = unit.topics.map(t => {
@@ -406,6 +468,7 @@ function renderChecklist() {
       if (t.practicals && t.practicals.length) {
         t.practicals.forEach(rp => badges.push(`<span class="mini-tag tag-rp">${escapeHtml(rp)}</span>`));
       }
+      const reviewMeta = getTopicReviewMeta(t.id, state);
 
       return `
         ${subBanner}
@@ -415,6 +478,7 @@ function renderChecklist() {
             <div>
               <div class="topic-title">${escapeHtml(t.title)}</div>
               ${badges.length ? `<div class="topic-badges">${badges.join('')}</div>` : ''}
+              ${renderTopicHistoryLine(reviewMeta)}
             </div>
           </div>
           ${renderConfidencePicker(t.id, state.ratings[t.id])}
@@ -474,10 +538,131 @@ function renderChecklist() {
 }
 
 // ============================================================================
-// VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
+// VIEW 2: PROGRESS, 15-DAY SELF-ASSESSMENT & PRIORITIES
 // ============================================================================
 function renderPrioritiesView() {
   const report = buildPriorityReport(state);
+
+  // 0. Student Progress KPI Summary Strip
+  const kpiStrip = document.getElementById('student-progress-strip');
+  if (kpiStrip) {
+    const pct = report.totalTopics ? Math.round((report.totalRated / report.totalTopics) * 100) : 0;
+    const avgLabel = report.overallAvg !== null ? `${report.overallAvg.toFixed(1)}★ / 3.0` : '—';
+    const nextReviewText = report.dueCount > 0
+      ? `${report.dueCount} due now`
+      : report.nextUpcomingReviewDate
+        ? formatDayMonth(report.nextUpcomingReviewDate)
+        : 'None scheduled';
+    const nextReviewSub = report.dueCount > 0
+      ? `Last checked ${REVIEW_INTERVAL_DAYS}+ days ago`
+      : report.nextUpcomingReviewDate
+        ? `Next ${REVIEW_INTERVAL_DAYS}-day check-in`
+        : 'Rate a topic to start';
+
+    kpiStrip.innerHTML = `
+      <div class="kpi-card">
+        <span class="kpi-label">Topics Checked</span>
+        <span class="kpi-value">${report.totalRated} / ${report.totalTopics}</span>
+        <span class="kpi-sub">${pct}% of syllabus rated</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Average Confidence</span>
+        <span class="kpi-value">${avgLabel}</span>
+        <span class="kpi-sub">${report.confidentCount} mastered at 3★</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Topics Improved</span>
+        <span class="kpi-value">${report.improvedCount} ↑</span>
+        <span class="kpi-sub">${report.totalCheckIns} dated check-in${report.totalCheckIns === 1 ? '' : 's'}</span>
+      </div>
+      <div class="kpi-card ${report.dueCount > 0 ? 'kpi-alert' : ''}">
+        <span class="kpi-label">15-Day Self-Assessment</span>
+        <span class="kpi-value">${nextReviewText}</span>
+        <span class="kpi-sub">${nextReviewSub}</span>
+      </div>
+    `;
+  }
+
+  // 0.5. 15-Day Self-Assessment & Recent Progress Log Panel
+  const reviewPanel = document.getElementById('review-checkin-panel');
+  if (reviewPanel) {
+    if (report.dueForReviewItems.length > 0) {
+      reviewPanel.innerHTML = `
+        <div class="review-panel-head">
+          <div>
+            <h3 class="card-panel-title">15-Day Self-Assessment Check-In</h3>
+            <p class="card-panel-sub">It's been ${REVIEW_INTERVAL_DAYS}+ days since these topics were assessed — tap a star to record your updated confidence today.</p>
+          </div>
+          <span class="review-badge is-due">${report.dueForReviewItems.length} due now</span>
+        </div>
+        <div class="review-list">
+          ${report.dueForReviewItems.slice(0, 8).map(item => {
+            const t = item.topic;
+            const subjClass = t.subject === 'biology' ? 'tag-bio' : t.subject === 'chemistry' ? 'tag-chem' : 'tag-phys';
+            return `
+              <div class="review-row">
+                <div class="review-row-info">
+                  <div class="topic-title">
+                    <strong style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);margin-right:6px;">${escapeHtml(t.id)}</strong>
+                    ${escapeHtml(t.title)}
+                  </div>
+                  <div class="topic-badges">
+                    <span class="mini-tag ${subjClass}">${SCIENCE_SUBJECTS[t.subject].name}</span>
+                    <span class="mini-tag tag-due">Checked ${formatShortDate(item.review.lastRatedAt)} (${item.review.daysSinceRated}d ago)</span>
+                    ${item.review.delta > 0 ? `<span class="mini-tag tag-improved">↑ ${item.review.firstRating}★ → ${item.rating}★</span>` : ''}
+                  </div>
+                </div>
+                ${renderConfidencePicker(t.id, item.rating)}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else if (report.recentActivity.length > 0) {
+      reviewPanel.innerHTML = `
+        <div class="review-panel-head">
+          <div>
+            <h3 class="card-panel-title">Progress Log &amp; Upcoming 15-Day Self-Assessments</h3>
+            <p class="card-panel-sub">Every topic click is date-stamped automatically. You'll be prompted to self-assess again 15 days later.</p>
+          </div>
+          <span class="review-badge">All caught up ✓</span>
+        </div>
+        <div class="review-list">
+          ${report.recentActivity.slice(0, 6).map(item => {
+            const t = item.topic;
+            const subjClass = t.subject === 'biology' ? 'tag-bio' : t.subject === 'chemistry' ? 'tag-chem' : 'tag-phys';
+            return `
+              <div class="review-row">
+                <div class="review-row-info">
+                  <div class="topic-title">
+                    <strong style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);margin-right:6px;">${escapeHtml(t.id)}</strong>
+                    ${escapeHtml(t.title)}
+                  </div>
+                  <div class="topic-badges">
+                    <span class="mini-tag ${subjClass}">${SCIENCE_SUBJECTS[t.subject].name}</span>
+                    <span class="mini-tag chip-${item.rating}">${item.rating}★</span>
+                    ${item.review.delta > 0 ? `<span class="mini-tag tag-improved">↑ Improved ${item.review.firstRating}★ → ${item.rating}★</span>` : ''}
+                    <span class="mini-tag tag-paper">Checked ${formatShortDate(item.review.lastRatedAt)}</span>
+                  </div>
+                </div>
+                <span class="review-date-pill">15d review: ${formatDayMonth(item.review.nextReviewDate)} (in ${item.review.daysUntilReview}d)</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else {
+      reviewPanel.innerHTML = `
+        <div class="review-panel-head">
+          <div>
+            <h3 class="card-panel-title">Progress Log &amp; 15-Day Self-Assessments</h3>
+            <p class="card-panel-sub">Click any topic in the Checklist to record today's date — we'll automatically remind you to self-assess again every 15 days.</p>
+          </div>
+          <span class="review-badge">15-day cycle ready</span>
+        </div>
+      `;
+    }
+  }
 
   // 1. Subject Readiness Cards with 4-Colour Stacked Bar
   const grid = document.getElementById('tutor-subject-grid');
@@ -536,6 +721,7 @@ function renderPrioritiesView() {
     const filtered = report.ratedItems.filter(item => {
       if (ui.prioritySubject !== 'all' && item.topic.subject !== ui.prioritySubject) return false;
       if (ui.priorityBand === 'needs-work') return item.rating <= 1 || item.isPinned;
+      if (ui.priorityBand === 'due') return item.review.isDueForReview;
       if (['0', '1', '2', '3'].includes(ui.priorityBand)) return String(item.rating) === ui.priorityBand;
       return true;
     });
@@ -552,9 +738,11 @@ function renderPrioritiesView() {
       list.innerHTML = `
         <div class="empty-box">
           <h4>No topics in this filter</h4>
-          <p>${ui.priorityBand === 'needs-work'
-            ? 'No 0★ or 1★ topics here! Tap "All Rated" above to review 2★ and 3★ topics.'
-            : 'Try selecting another subject or priority pill above.'}</p>
+          <p>${ui.priorityBand === 'due'
+            ? 'No topics are overdue for their 15-day self-assessment right now!'
+            : ui.priorityBand === 'needs-work'
+              ? 'No 0★ or 1★ topics here! Tap "All Rated" above to review 2★ and 3★ topics.'
+              : 'Try selecting another subject or priority pill above.'}</p>
         </div>
       `;
     } else {
@@ -578,6 +766,7 @@ function renderPrioritiesView() {
                   ${t.practicals && t.practicals.length ? `<span class="mini-tag tag-rp">${escapeHtml(t.practicals[0])}</span>` : ''}
                   ${item.isPinned ? `<span class="mini-tag tag-phys">Tutor Pinned</span>` : ''}
                 </div>
+                ${renderTopicHistoryLine(item.review)}
               </div>
             </div>
             <div class="priority-right">
@@ -1353,12 +1542,19 @@ function bindEvents() {
       return;
     }
 
-    // 2. Rate Topic (0★ – 3★)
+    // 2. Rate Topic (0★ – 3★) with automatic date recording & 15-day self-assessment tracking
     const rateBtn = e.target.closest('[data-rate-topic]');
     if (rateBtn) {
       const id = rateBtn.dataset.rateTopic;
-      state.ratings[id] = Number(rateBtn.dataset.rateValue);
+      const val = Number(rateBtn.dataset.rateValue);
+      const wasDue = getTopicReviewMeta(id, state).isDueForReview;
+      const result = recordTopicRating(state, id, val);
       persistAndRender();
+      if (wasDue && result.prevRating !== null && val > result.prevRating) {
+        showToast(`Great progress! Improved ${result.prevRating}★ → ${val}★ · Next check-in in ${REVIEW_INTERVAL_DAYS} days.`);
+      } else if (wasDue) {
+        showToast(`Self-assessment logged for today · Next check-in in ${REVIEW_INTERVAL_DAYS} days.`);
+      }
       return;
     }
 
@@ -1401,6 +1597,11 @@ function bindEvents() {
     }
 
     // 6. Helper Reset / Jump Buttons
+    if (e.target.closest('#btn-review-due-now')) {
+      setActiveView('priorities');
+      return;
+    }
+
     if (e.target.closest('#btn-reset-checklist-filters')) {
       ui.filterMode = 'all';
       ui.searchQuery = '';
