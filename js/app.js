@@ -1,4 +1,4 @@
-// Science Revision Schedule — Main Application Controller
+// Science Revision Schedule — Streamlined, Student- & Tutor-Friendly Controller
 import { SCIENCE_SUBJECTS, ALL_TOPICS } from './syllabus.js';
 import {
   SUGGESTED_GCSE_SUBJECTS,
@@ -9,7 +9,6 @@ import {
   exportStateJson
 } from './storage.js';
 import {
-  getActiveTopics,
   getActiveUnits,
   buildPriorityReport,
   getDaysUntil
@@ -23,34 +22,31 @@ import {
 } from './timetable.js';
 
 // ============================================================================
-// Application State & UI Filter State
+// State & Calm Default UI Settings
 // ============================================================================
 let state = loadState();
 let isTutorSnapshotMode = false;
 let personalBackupState = null;
 
 const ui = {
-  activeView: 'checklist', // 'checklist' | 'priorities' | 'timetable'
-  subjectFilter: 'all',
-  paperFilter: 'all',
-  ratingFilter: 'all',
-  rpOnly: false,
+  activeView: 'checklist',       // 'checklist' | 'priorities' | 'timetable'
+  activeSubject: 'biology',      // 'biology' | 'chemistry' | 'physics'
+  filterMode: 'all',             // 'all' | 'unrated' | 'urgent' | 'practicals'
   searchQuery: '',
-  collapsedUnits: new Set(),
-  prioritySubjectFilter: 'all',
-  priorityBandFilter: 'needs-work',
+  expandedUnits: new Set(['4.1', '5.1', '6.1']), // Only 1st unit open per subject by default!
+  prioritySubject: 'all',
+  priorityBand: 'needs-work',
   mobileDayKey: getTodayDayKey(),
-  editingSlot: null // { dayKey, time }
+  editingSlot: null
 };
 
-// Pomodoro Timer State
 const timer = {
-  mode: 'focus', // 'focus' (25m) | 'break' (5m)
+  mode: 'focus',
   totalSeconds: 25 * 60,
   remainingSeconds: 25 * 60,
   running: false,
   intervalId: null,
-  slotKey: null, // `${dayKey}_${time}`
+  slotKey: null,
   label: ''
 };
 
@@ -68,100 +64,100 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function format12h(hhmm) {
+  const [hStr, mStr] = hhmm.split(':');
+  const h = Number(hStr);
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${mStr} ${suffix}`;
+}
+
+function formatSlotRange(slotDef) {
+  const startShort = format12h(slotDef.time).replace(' PM', '');
+  const endFull = format12h(slotDef.end);
+  return `${startShort}–${endFull}`;
+}
+
 // ============================================================================
-// Toast & Save Status
+// Toast & Auto-Save Indicator
 // ============================================================================
-let toastTimeout = null;
-function showToast(message) {
+let toastTimer = null;
+function showToast(msg) {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.textContent = message;
+  el.textContent = msg;
   el.classList.remove('hidden');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    el.classList.add('hidden');
-  }, 2600);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
 }
 
-let saveFlashTimeout = null;
-function persistAndRender(options = { renderAll: true }) {
+let saveTimer = null;
+function persistAndRender(render = true) {
   if (!isTutorSnapshotMode) {
     saveState(state);
-    const indText = document.getElementById('save-indicator-text');
-    if (indText) {
-      indText.textContent = 'Saving…';
-      clearTimeout(saveFlashTimeout);
-      saveFlashTimeout = setTimeout(() => {
-        indText.textContent = 'Saved';
-      }, 320);
+    const label = document.getElementById('save-indicator-text');
+    if (label) {
+      label.textContent = 'Saving…';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { label.textContent = 'Saved'; }, 300);
     }
   }
-  if (options.renderAll) {
-    renderApp();
-  }
+  if (render) renderApp();
 }
 
 // ============================================================================
-// Initialization & Share-Link Detection
+// Init & View Switching
 // ============================================================================
 function init() {
-  const sharedState = decodeTutorShareFromHash();
-  if (sharedState) {
+  const shared = decodeTutorShareFromHash();
+  if (shared) {
     personalBackupState = state;
-    state = sharedState;
+    state = shared;
     isTutorSnapshotMode = true;
-    ui.activeView = 'priorities'; // Open directly on Tutor / Priorities view!
+    ui.activeView = 'priorities';
     const banner = document.getElementById('tutor-snapshot-banner');
     const details = document.getElementById('snapshot-banner-details');
     banner.classList.remove('hidden');
-    const dateLabel = sharedState.updatedAt
-      ? new Date(sharedState.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-      : '';
-    details.textContent = `${sharedState.studentName || 'Student'} · ${sharedState.tier === 'foundation' ? 'Foundation' : 'Higher'} Tier${dateLabel ? ` · Snapshot from ${dateLabel}` : ''}`;
+    details.textContent = `${shared.studentName || 'Student'} · ${shared.tier === 'foundation' ? 'Foundation' : 'Higher'} Tier`;
   }
 
-  bindStaticEvents();
-  syncHeaderControls();
+  bindEvents();
   renderApp();
 }
 
-function syncHeaderControls() {
-  const nameInput = document.getElementById('input-student-name');
-  if (nameInput && nameInput.value !== (state.studentName || '')) {
-    nameInput.value = state.studentName || '';
-  }
-  document.querySelectorAll('.tier-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tier === state.tier);
+function setActiveView(view) {
+  ui.activeView = view;
+  document.querySelectorAll('.view-section').forEach(s => {
+    s.classList.toggle('active', s.id === `view-${view}`);
   });
-}
-
-function setActiveView(viewName) {
-  ui.activeView = viewName;
-  document.querySelectorAll('.view-section').forEach(sec => {
-    sec.classList.toggle('active', sec.id === `view-${viewName}`);
-  });
-  document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.view === viewName);
+  document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
   });
   renderActiveView();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function renderApp() {
-  syncHeaderControls();
+  syncProfileHeader();
   updateUrgentBadges();
   renderActiveView();
 }
 
-function renderActiveView() {
-  if (ui.activeView === 'checklist') {
-    renderExamStrip();
-    renderChecklist();
-  } else if (ui.activeView === 'priorities') {
-    renderPrioritiesView();
-  } else if (ui.activeView === 'timetable') {
-    renderTimetableView();
+function syncProfileHeader() {
+  const label = document.getElementById('header-profile-label');
+  if (label) {
+    const tierShort = state.tier === 'foundation' ? 'Foundation' : 'Higher';
+    label.textContent = state.studentName?.trim()
+      ? `${state.studentName.trim()} · ${tierShort}`
+      : `${tierShort} Tier`;
   }
+  const nameInput = document.getElementById('input-student-name');
+  if (nameInput && nameInput.value !== (state.studentName || '')) {
+    nameInput.value = state.studentName || '';
+  }
+  document.querySelectorAll('[data-tier]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tier === state.tier);
+  });
 }
 
 function updateUrgentBadges() {
@@ -178,49 +174,41 @@ function updateUrgentBadges() {
   }
 }
 
-// ============================================================================
-// Reusable 0–3 Star Confidence Control Markup
-// ============================================================================
-const STAR_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-
-function ratingLabelText(rating) {
-  if (rating === 0) return 'Not confident';
-  if (rating === 1) return 'Needs work';
-  if (rating === 2) return 'Getting there';
-  if (rating === 3) return 'Very confident';
-  return 'Unrated';
+function renderActiveView() {
+  if (ui.activeView === 'checklist') {
+    renderSubjectTabs();
+    renderChecklist();
+  } else if (ui.activeView === 'priorities') {
+    renderPrioritiesView();
+  } else if (ui.activeView === 'timetable') {
+    renderTimetableView();
+  }
 }
 
-function renderStarControl(topicId, currentRating) {
-  const isRated = currentRating === 0 || currentRating === 1 || currentRating === 2 || currentRating === 3;
-  const stateClass = isRated ? `state-${currentRating}` : 'state-unrated';
-
-  let starsHtml = '';
-  for (let s = 1; s <= 3; s++) {
-    const filled = isRated && currentRating >= s;
-    starsHtml += `
-      <button type="button"
-        class="star-btn ${filled ? 'filled' : ''}"
-        data-rate-topic="${escapeHtml(topicId)}"
-        data-rate-value="${s}"
-        aria-label="Rate ${s} star${s > 1 ? 's' : ''} (${ratingLabelText(s)})"
-        aria-pressed="${currentRating === s ? 'true' : 'false'}"
-        title="${s}★ — ${ratingLabelText(s)}">
-        ${STAR_SVG}
-      </button>`;
-  }
+// ============================================================================
+// Unified 4-Step Confidence Control (0★ | 1★ | 2★ | 3★)
+// ============================================================================
+function renderConfidencePicker(topicId, currentRating) {
+  const options = [
+    { val: 0, label: '0★', title: '0★ — Not confident at all' },
+    { val: 1, label: '1★', title: '1★ — Needs work' },
+    { val: 2, label: '2★', title: '2★ — Getting there' },
+    { val: 3, label: '3★', title: '3★ — Very confident' }
+  ];
 
   return `
-    <div class="star-rating-control" role="group" aria-label="Confidence rating for ${escapeHtml(topicId)}">
-      <button type="button"
-        class="zero-star-btn ${currentRating === 0 ? 'selected' : ''}"
-        data-rate-topic="${escapeHtml(topicId)}"
-        data-rate-value="0"
-        aria-label="Rate 0 stars (Not confident at all)"
-        aria-pressed="${currentRating === 0 ? 'true' : 'false'}"
-        title="0★ — Not confident at all">0★</button>
-      <div class="stars-group">${starsHtml}</div>
-      <span class="rating-state-pill ${stateClass}">${ratingLabelText(currentRating)}</span>
+    <div class="confidence-picker" role="group" aria-label="Confidence rating for topic ${escapeHtml(topicId)}">
+      ${options.map(o => `
+        <button type="button"
+          class="conf-opt opt-${o.val} ${currentRating === o.val ? 'selected' : ''}"
+          data-rate-topic="${escapeHtml(topicId)}"
+          data-rate-value="${o.val}"
+          title="${o.title}"
+          aria-label="${o.title}"
+          aria-pressed="${currentRating === o.val ? 'true' : 'false'}">
+          ${o.label}
+        </button>
+      `).join('')}
     </div>
   `;
 }
@@ -228,63 +216,58 @@ function renderStarControl(topicId, currentRating) {
 // ============================================================================
 // VIEW 1: SCIENCE REVISION CHECKLIST
 // ============================================================================
-function renderExamStrip() {
-  const container = document.getElementById('exam-strip');
+function renderSubjectTabs() {
+  const container = document.getElementById('subject-tabs-grid');
   if (!container) return;
-  const tierSuffix = state.tier === 'foundation' ? 'F' : 'H';
+  const report = buildPriorityReport(state);
 
-  const cards = ['biology', 'chemistry', 'physics'].map(subjId => {
-    const meta = SCIENCE_SUBJECTS[subjId];
-    const days = getDaysUntil(meta.paper1Date);
-    const countdownLabel = days > 0 ? `${days}` : days === 0 ? 'Today' : 'Done';
-    const subLabel = days > 0 ? 'days left' : 'June 2027';
+  container.innerHTML = ['biology', 'chemistry', 'physics'].map(subjId => {
+    const s = report.subjectStats[subjId];
+    const pct = s.total ? Math.round((s.ratedCount / s.total) * 100) : 0;
+    const days = getDaysUntil(s.subject.paper1Date);
+    const isActive = ui.activeSubject === subjId;
+    const examShort = s.subject.paper1Label.split('(')[0].trim().replace(' 2027', '');
+
     return `
-      <div class="exam-card subj-${subjId}">
-        <div class="exam-meta">
-          <div class="exam-title">
-            <span>${meta.name} Paper 1</span>
-            <span class="exam-code">${meta.paper1Code}${tierSuffix}</span>
-          </div>
-          <div class="exam-date">${meta.paper1Label}</div>
+      <button type="button"
+        class="subject-tab-card subj-${subjId} ${isActive ? 'active' : ''}"
+        data-select-subject="${subjId}"
+        role="tab"
+        aria-selected="${isActive}">
+        <div class="subject-tab-top">
+          <span class="subject-tab-name">${s.subject.name}</span>
+          <span class="subject-exam-chip">P1 · ${examShort}${days > 0 ? ` (${days}d)` : ''}</span>
         </div>
-        <div class="exam-countdown">
-          <span class="exam-days">${countdownLabel}</span>
-          <span class="exam-days-label">${subLabel}</span>
+        <div class="subject-tab-bar" aria-hidden="true">
+          <div class="subject-tab-fill" style="width:${pct}%"></div>
         </div>
-      </div>
+        <div class="subject-tab-meta">
+          <span>${s.ratedCount}/${s.total} rated</span>
+          <span>${s.urgentCount > 0 ? `${s.urgentCount} urgent` : (s.avg !== null ? `${s.avg.toFixed(1)}★ avg` : 'Start rating')}</span>
+        </div>
+      </button>
     `;
   }).join('');
-
-  container.innerHTML = cards;
 }
 
 function renderChecklist() {
-  const activeTopics = getActiveTopics(state.tier);
-  const ratedCount = activeTopics.filter(t => {
-    const r = state.ratings[t.id];
-    return r === 0 || r === 1 || r === 2 || r === 3;
-  }).length;
-  const pct = activeTopics.length ? Math.round((ratedCount / activeTopics.length) * 100) : 0;
+  const container = document.getElementById('checklist-container');
+  if (!container) return;
 
-  const metaEl = document.getElementById('checklist-progress-meta');
-  const fillEl = document.getElementById('checklist-progress-fill');
-  if (metaEl) metaEl.textContent = `${ratedCount} / ${activeTopics.length} topics rated (${pct}%)`;
-  if (fillEl) fillEl.style.width = `${pct}%`;
-
-  const units = getActiveUnits(state.tier);
   const q = ui.searchQuery.trim().toLowerCase();
+  const isFiltering = q.length > 0 || ui.filterMode !== 'all';
 
-  const filteredUnits = units
-    .filter(u => ui.subjectFilter === 'all' || u.subject === ui.subjectFilter)
-    .filter(u => ui.paperFilter === 'all' || String(u.paper) === ui.paperFilter)
+  // When searching, search across the selected subject (or if empty, show clear option)
+  const units = getActiveUnits(state.tier)
+    .filter(u => u.subject === ui.activeSubject)
     .map(u => {
       const topics = u.topics.filter(t => {
-        if (ui.rpOnly && (!t.practicals || t.practicals.length === 0)) return false;
-
         const r = state.ratings[t.id];
         const isRated = r === 0 || r === 1 || r === 2 || r === 3;
-        if (ui.ratingFilter === 'unrated' && isRated) return false;
-        if (['0', '1', '2', '3'].includes(ui.ratingFilter) && String(r) !== ui.ratingFilter) return false;
+
+        if (ui.filterMode === 'unrated' && isRated) return false;
+        if (ui.filterMode === 'urgent' && !(r === 0 || r === 1)) return false;
+        if (ui.filterMode === 'practicals' && (!t.practicals || t.practicals.length === 0)) return false;
 
         if (q) {
           const hay = `${t.id} ${t.title} ${t.section} ${u.title} ${(t.practicals || []).join(' ')}`.toLowerCase();
@@ -296,132 +279,163 @@ function renderChecklist() {
     })
     .filter(u => u.topics.length > 0);
 
-  const container = document.getElementById('checklist-container');
-  if (!container) return;
-
-  if (filteredUnits.length === 0) {
+  if (units.length === 0) {
     container.innerHTML = `
-      <div class="unit-card empty-state">
-        <h4>No syllabus topics match these filters</h4>
-        <p>Try clearing the search box or resetting your Paper / Confidence filters to view all AQA 8464 topics.</p>
-        <button id="btn-reset-checklist-filters" class="btn btn-outline btn-sm" type="button">Reset Filters</button>
+      <div class="card-panel empty-box">
+        <h4>No ${SCIENCE_SUBJECTS[ui.activeSubject].name} topics match this filter</h4>
+        <p>${ui.filterMode === 'urgent'
+          ? 'No 0★ or 1★ topics yet in this subject. Switch back to All to rate topics.'
+          : 'Try clearing your search or switching back to All topics.'}</p>
+        <button id="btn-reset-checklist-filters" class="btn btn-outline btn-sm" type="button">Show All ${SCIENCE_SUBJECTS[ui.activeSubject].name} Topics</button>
       </div>
     `;
     return;
   }
 
-  // Update expand/collapse button label
-  const expandBtn = document.getElementById('btn-toggle-expand-all');
-  if (expandBtn) {
-    const allCollapsed = filteredUnits.every(u => ui.collapsedUnits.has(u.id));
-    expandBtn.textContent = allCollapsed ? 'Expand All' : 'Collapse All';
-  }
+  const subjMeta = SCIENCE_SUBJECTS[ui.activeSubject];
+  const tierSuffix = state.tier === 'foundation' ? 'F' : 'H';
+  const days = getDaysUntil(subjMeta.paper1Date);
 
-  const chevronSvg = `<svg class="unit-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+  const paper1Units = units.filter(u => u.paper === 1);
+  const paper2Units = units.filter(u => u.paper === 2);
 
-  container.innerHTML = filteredUnits.map(unit => {
-    const isCollapsed = ui.collapsedUnits.has(unit.id);
-    const subjMeta = SCIENCE_SUBJECTS[unit.subject];
+  const chevronSvg = `<svg class="unit-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
 
+  function renderUnitCard(unit) {
+    const isExpanded = isFiltering || ui.expandedUnits.has(unit.id);
     let sum = 0;
-    let unitRated = 0;
+    let rated = 0;
     let urgent = 0;
     for (const t of unit.topics) {
       const r = state.ratings[t.id];
       if (r === 0 || r === 1 || r === 2 || r === 3) {
         sum += r;
-        unitRated++;
+        rated++;
         if (r <= 1) urgent++;
       }
     }
-    const avgText = unitRated > 0 ? `${(sum / unitRated).toFixed(1)}★ avg` : 'Not rated';
 
-    // Group topics under their AQA subsection heading
-    let lastSection = null;
+    const statusPill = urgent > 0
+      ? `<span class="unit-pill urgent-pill">${urgent} needs work</span>`
+      : rated > 0
+        ? `<span class="unit-pill">${(sum / rated).toFixed(1)}★ avg</span>`
+        : `<span class="unit-pill">${unit.topics.length} topics</span>`;
+
+    let lastSub = null;
     const rowsHtml = unit.topics.map(t => {
-      let sectionBanner = '';
-      if (t.section && t.section !== unit.title && t.section !== lastSection) {
-        lastSection = t.section;
-        sectionBanner = `<div class="section-subhead">${escapeHtml(t.section)}</div>`;
+      let subBanner = '';
+      if (t.section && t.section !== unit.title && t.section !== lastSub) {
+        lastSub = t.section;
+        subBanner = `<div class="subhead-row">${escapeHtml(t.section)}</div>`;
       }
-      const tags = [];
-      if (t.htOnly) tags.push(`<span class="tag tag-ht">HT only</span>`);
+      const badges = [];
+      if (t.htOnly) badges.push(`<span class="mini-tag tag-ht">Higher Tier</span>`);
       if (t.practicals && t.practicals.length) {
-        t.practicals.forEach(rp => {
-          tags.push(`<span class="tag tag-rp">${escapeHtml(rp)}</span>`);
-        });
+        t.practicals.forEach(rp => badges.push(`<span class="mini-tag tag-rp">${escapeHtml(rp)}</span>`));
       }
 
       return `
-        ${sectionBanner}
-        <div class="topic-row" data-topic-id="${escapeHtml(t.id)}">
-          <div class="topic-info">
+        ${subBanner}
+        <div class="topic-row">
+          <div class="topic-main">
             <span class="topic-code">${escapeHtml(t.id)}</span>
-            <div class="topic-text">
-              <div class="topic-name">${escapeHtml(t.title)}</div>
-              ${tags.length ? `<div class="topic-tags">${tags.join('')}</div>` : ''}
+            <div>
+              <div class="topic-title">${escapeHtml(t.title)}</div>
+              ${badges.length ? `<div class="topic-badges">${badges.join('')}</div>` : ''}
             </div>
           </div>
-          ${renderStarControl(t.id, state.ratings[t.id])}
+          ${renderConfidencePicker(t.id, state.ratings[t.id])}
         </div>
       `;
     }).join('');
 
     return `
-      <article class="unit-card subj-${unit.subject} ${isCollapsed ? 'collapsed' : ''}" data-unit-id="${escapeHtml(unit.id)}">
-        <button class="unit-header" type="button" data-toggle-unit="${escapeHtml(unit.id)}" aria-expanded="${!isCollapsed}">
-          <div class="unit-header-left">
-            <span class="unit-code-badge">${escapeHtml(unit.id)}</span>
-            <div class="unit-title-wrap">
+      <article class="unit-card subj-${unit.subject} ${isExpanded ? '' : 'collapsed'}" id="unit-${unit.id.replace(/\./g, '-')}">
+        <button class="unit-toggle" type="button" data-toggle-unit="${escapeHtml(unit.id)}" aria-expanded="${isExpanded}">
+          <div class="unit-left">
+            <span class="unit-code">${escapeHtml(unit.id)}</span>
+            <div>
               <div class="unit-title">${escapeHtml(unit.title)}</div>
-              <div class="unit-meta-line">
-                <span>${subjMeta.name}</span>
-                <span>·</span>
-                <span>Paper ${unit.paper}</span>
-                <span>·</span>
-                <span>${unitRated}/${unit.topics.length} rated${urgent ? ` · ${urgent} urgent` : ''}</span>
-              </div>
+              <div class="unit-sub">${rated} of ${unit.topics.length} topics rated</div>
             </div>
           </div>
-          <div class="unit-header-right">
-            <span class="unit-avg-chip">${avgText}</span>
+          <div class="unit-right">
+            ${statusPill}
             ${chevronSvg}
           </div>
         </button>
-        <div class="unit-topics">${rowsHtml}</div>
+        <div class="unit-body">${rowsHtml}</div>
       </article>
     `;
-  }).join('');
+  }
+
+  let html = '';
+  if (paper1Units.length) {
+    html += `
+      <div>
+        <div class="paper-group-header">
+          <h2 class="paper-group-title">
+            <span>${subjMeta.name} Paper 1</span>
+            <span class="paper-exam-tag">${subjMeta.paper1Code}${tierSuffix} · ${subjMeta.paper1Label}${days > 0 ? ` · ${days} days` : ''}</span>
+          </h2>
+        </div>
+        <div class="units-stack">${paper1Units.map(renderUnitCard).join('')}</div>
+      </div>
+    `;
+  }
+  if (paper2Units.length) {
+    html += `
+      <div>
+        <div class="paper-group-header">
+          <h2 class="paper-group-title">
+            <span>${subjMeta.name} Paper 2</span>
+            <span class="paper-exam-tag">${subjMeta.paper2Code}${tierSuffix} · 1h 15m</span>
+          </h2>
+        </div>
+        <div class="units-stack">${paper2Units.map(renderUnitCard).join('')}</div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
 }
 
 // ============================================================================
-// VIEW 2: REVISION PRIORITIES & TUTOR AT-A-GLANCE
+// VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
 // ============================================================================
 function renderPrioritiesView() {
   const report = buildPriorityReport(state);
 
-  // 1. Subject Readiness Cards
-  const subjectGrid = document.getElementById('tutor-subject-grid');
-  if (subjectGrid) {
-    subjectGrid.innerHTML = ['biology', 'chemistry', 'physics'].map(subjId => {
+  // 1. Subject Readiness Cards with 4-Colour Stacked Bar
+  const grid = document.getElementById('tutor-subject-grid');
+  if (grid) {
+    grid.innerHTML = ['biology', 'chemistry', 'physics'].map(subjId => {
       const s = report.subjectStats[subjId];
-      const avgLabel = s.avg !== null ? `${s.avg.toFixed(2)}★ / 3.0` : 'Not rated yet';
+      const denom = s.total || 1;
+      const w0 = (s.counts[0] / denom) * 100;
+      const w1 = (s.counts[1] / denom) * 100;
+      const w2 = (s.counts[2] / denom) * 100;
+      const w3 = (s.counts[3] / denom) * 100;
+
       return `
         <div class="readiness-card subj-${subjId}">
-          <div class="readiness-top">
-            <span class="readiness-name">${s.subject.name}</span>
-            <span class="readiness-avg">${avgLabel}</span>
+          <div class="readiness-head">
+            <span class="readiness-subj">${s.subject.name}</span>
+            <span class="readiness-score">${s.avg !== null ? `${s.avg.toFixed(1)}★ / 3.0` : 'Unrated'}</span>
           </div>
-          <div class="readiness-bar" aria-hidden="true">
-            <div class="readiness-bar-fill" style="width: ${s.readinessPct}%"></div>
+          <div class="stacked-bar" title="0★ Red · 1★ Orange · 2★ Amber · 3★ Green">
+            ${w0 > 0 ? `<div class="seg-0" style="width:${w0}%"></div>` : ''}
+            ${w1 > 0 ? `<div class="seg-1" style="width:${w1}%"></div>` : ''}
+            ${w2 > 0 ? `<div class="seg-2" style="width:${w2}%"></div>` : ''}
+            ${w3 > 0 ? `<div class="seg-3" style="width:${w3}%"></div>` : ''}
           </div>
-          <div class="readiness-counts">
+          <div class="readiness-foot">
             <span>${s.ratedCount}/${s.total} rated</span>
-            <div>
-              <span class="count-pill dot-0">${s.counts[0]}× 0★</span>
-              <span class="count-pill dot-1">${s.counts[1]}× 1★</span>
-              <span class="count-pill dot-2">${s.counts[2]}× 2★</span>
-              <span class="count-pill dot-3">${s.counts[3]}× 3★</span>
+            <div class="mini-counts">
+              <span class="chip-0">${s.counts[0]}× 0★</span>
+              <span class="chip-1">${s.counts[1]}× 1★</span>
+              <span class="chip-2">${s.counts[2]}× 2★</span>
+              <span class="chip-3">${s.counts[3]}× 3★</span>
             </div>
           </div>
         </div>
@@ -429,78 +443,76 @@ function renderPrioritiesView() {
     }).join('');
   }
 
-  // 2. Unrated Topics Callout
+  // 2. Gentle Unrated Reminder
   const callout = document.getElementById('unrated-callout');
   if (callout) {
-    if (report.unratedCount > 0) {
+    if (report.totalRated > 0 && report.unratedCount > 0) {
       callout.classList.remove('hidden');
       callout.innerHTML = `
-        <span><strong>${report.unratedCount}</strong> syllabus topic${report.unratedCount === 1 ? '' : 's'} still need a confidence rating before your priority list is complete.</span>
-        <button id="btn-jump-unrated" class="btn btn-outline btn-sm" type="button">Rate Unrated Topics</button>
+        <span><strong>${report.unratedCount}</strong> topics still haven't been rated yet.</span>
+        <button id="btn-jump-unrated" class="btn btn-outline btn-sm" type="button">Rate Remaining Topics</button>
       `;
     } else {
       callout.classList.add('hidden');
     }
   }
 
-  // 3. Ranked Priority Queue
-  const listContainer = document.getElementById('priority-list-container');
-  if (listContainer) {
+  // 3. Ranked Priority List
+  const list = document.getElementById('priority-list-container');
+  if (list) {
     const filtered = report.ratedItems.filter(item => {
-      if (ui.prioritySubjectFilter !== 'all' && item.topic.subject !== ui.prioritySubjectFilter) return false;
-      if (ui.priorityBandFilter === 'needs-work') return item.rating <= 1 || item.isPinned;
-      if (['0', '1', '2', '3'].includes(ui.priorityBandFilter)) return String(item.rating) === ui.priorityBandFilter;
+      if (ui.prioritySubject !== 'all' && item.topic.subject !== ui.prioritySubject) return false;
+      if (ui.priorityBand === 'needs-work') return item.rating <= 1 || item.isPinned;
+      if (['0', '1', '2', '3'].includes(ui.priorityBand)) return String(item.rating) === ui.priorityBand;
       return true;
     });
 
     if (report.totalRated === 0) {
-      listContainer.innerHTML = `
-        <div class="empty-state">
-          <h4>No topics rated yet</h4>
-          <p>Head to the Science Checklist and rate your confidence from <strong>0★ (Not confident)</strong> to <strong>3★ (Very confident)</strong>. Your tutor priority queue will calculate automatically.</p>
-          <button id="btn-go-checklist" class="btn btn-primary btn-sm" type="button">Open Revision Checklist</button>
+      list.innerHTML = `
+        <div class="empty-box">
+          <h4>No priority list yet</h4>
+          <p>Rate your confidence from <strong>0★ to 3★</strong> in the Science Checklist and your revision priorities will appear here automatically.</p>
+          <button id="btn-go-checklist" class="btn btn-primary" type="button">Go to Checklist</button>
         </div>
       `;
     } else if (filtered.length === 0) {
-      listContainer.innerHTML = `
-        <div class="empty-state">
-          <h4>No topics in this priority filter</h4>
-          <p>${ui.priorityBandFilter === 'needs-work'
-            ? 'Great work — no 0★ or 1★ urgent topics found for this selection. Switch the filter to "All Rated Topics" to review 2★ and 3★ topics.'
-            : 'Try selecting another subject or priority band.'}</p>
+      list.innerHTML = `
+        <div class="empty-box">
+          <h4>No topics in this filter</h4>
+          <p>${ui.priorityBand === 'needs-work'
+            ? 'No 0★ or 1★ topics here! Tap "All Rated" above to review 2★ and 3★ topics.'
+            : 'Try selecting another subject or priority pill above.'}</p>
         </div>
       `;
     } else {
-      const pinSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>`;
+      const pinSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>`;
 
-      listContainer.innerHTML = filtered.map((item, idx) => {
+      list.innerHTML = filtered.map((item, idx) => {
         const t = item.topic;
-        const subjMeta = SCIENCE_SUBJECTS[t.subject];
+        const subjClass = t.subject === 'biology' ? 'tag-bio' : t.subject === 'chemistry' ? 'tag-chem' : 'tag-phys';
         return `
-          <div class="priority-item">
+          <div class="priority-row">
             <div class="priority-left">
-              <span class="priority-rank">#${idx + 1}</span>
-              <div class="topic-text">
-                <div class="topic-name">
-                  <span class="topic-code" style="min-width:auto;margin-right:6px;">${escapeHtml(t.id)}</span>
+              <span class="rank-num">#${idx + 1}</span>
+              <div>
+                <div class="topic-title">
+                  <strong style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);margin-right:6px;">${escapeHtml(t.id)}</strong>
                   ${escapeHtml(t.title)}
                 </div>
-                <div class="topic-tags">
-                  <span class="priority-band-badge ${item.band.badgeClass}">${item.band.shortLabel}</span>
-                  <span class="tag tag-subj-${t.subject}">${subjMeta.name}</span>
-                  <span class="tag tag-paper">Paper ${t.paper}</span>
-                  ${t.htOnly ? '<span class="tag tag-ht">HT</span>' : ''}
-                  ${t.practicals && t.practicals.length ? `<span class="tag tag-rp">${escapeHtml(t.practicals[0])}</span>` : ''}
-                  ${item.isPinned ? '<span class="tag" style="background:hsl(23,78%,94%);color:var(--phys);">Tutor Pinned</span>' : ''}
+                <div class="topic-badges">
+                  <span class="mini-tag ${subjClass}">${SCIENCE_SUBJECTS[t.subject].name}</span>
+                  <span class="mini-tag tag-paper">Paper ${t.paper}</span>
+                  ${t.practicals && t.practicals.length ? `<span class="mini-tag tag-rp">${escapeHtml(t.practicals[0])}</span>` : ''}
+                  ${item.isPinned ? `<span class="mini-tag tag-phys">Tutor Pinned</span>` : ''}
                 </div>
               </div>
             </div>
             <div class="priority-right">
-              ${renderStarControl(t.id, item.rating)}
+              ${renderConfidencePicker(t.id, item.rating)}
               <button type="button"
                 class="pin-btn ${item.isPinned ? 'pinned' : ''}"
                 data-pin-topic="${escapeHtml(t.id)}"
-                title="${item.isPinned ? 'Unpin from top of tutor list' : 'Pin topic to top of priority list'}"
+                title="${item.isPinned ? 'Unpin from #1' : 'Pin topic to #1 for tutoring'}"
                 aria-label="${item.isPinned ? 'Unpin topic' : 'Pin topic to top'}"
                 aria-pressed="${item.isPinned ? 'true' : 'false'}">
                 ${pinSvg}
@@ -512,33 +524,33 @@ function renderPrioritiesView() {
     }
   }
 
-  // 4. Weakest Units Sidebar (Tutor Glance)
-  const weakContainer = document.getElementById('weakest-units-container');
-  if (weakContainer) {
+  // 4. Weakest Chapters Sidebar (clickable to jump straight to that unit!)
+  const weakEl = document.getElementById('weakest-units-container');
+  if (weakEl) {
     if (report.weakestUnits.length === 0) {
-      weakContainer.innerHTML = `
-        <div class="empty-state">
-          <p>Rate topics in the Checklist to see a chapter-by-chapter confidence breakdown ranked weakest first.</p>
+      weakEl.innerHTML = `
+        <div class="empty-box">
+          <p>Rate topics in any chapter to see your weakest chapters ranked here.</p>
         </div>
       `;
     } else {
-      weakContainer.innerHTML = report.weakestUnits.map(u => {
+      weakEl.innerHTML = report.weakestUnits.map(u => {
         const pct = Math.round((u.avg / 3) * 100);
-        const barColor = u.avg < 1 ? 'var(--band-0)' : u.avg < 1.8 ? 'var(--band-1)' : u.avg < 2.5 ? 'var(--band-2)' : 'var(--band-3)';
+        const col = u.avg < 1 ? 'var(--c0)' : u.avg < 1.8 ? 'var(--c1)' : u.avg < 2.5 ? '#D99B00' : 'var(--c3)';
         return `
-          <div class="weak-unit-row">
-            <div class="weak-unit-top">
-              <span class="weak-unit-name">${escapeHtml(u.unit.id)} ${escapeHtml(u.unit.title)}</span>
-              <span class="weak-unit-score" style="color:${barColor}">${u.avg.toFixed(1)}★</span>
+          <button type="button" class="weak-row" data-jump-unit="${escapeHtml(u.unit.subject)}|${escapeHtml(u.unit.id)}">
+            <div class="weak-top">
+              <span class="weak-name">${escapeHtml(u.unit.id)} ${escapeHtml(u.unit.title)}</span>
+              <span class="weak-avg" style="color:${col}">${u.avg.toFixed(1)}★</span>
             </div>
-            <div class="weak-unit-bar">
-              <div class="weak-unit-bar-fill" style="width:${pct}%;background:${barColor}"></div>
+            <div class="weak-bar">
+              <div class="weak-bar-fill" style="width:${pct}%;background:${col}"></div>
             </div>
-            <div class="weak-unit-meta">
+            <div class="weak-meta">
               <span>${SCIENCE_SUBJECTS[u.unit.subject].name} · Paper ${u.unit.paper}</span>
-              <span>${u.counts[0]} critical · ${u.counts[1]} high · ${u.ratedCount}/${u.total} rated</span>
+              <span>${u.counts[0]} critical · ${u.counts[1]} high</span>
             </div>
-          </div>
+          </button>
         `;
       }).join('');
     }
@@ -546,22 +558,24 @@ function renderPrioritiesView() {
 }
 
 // ============================================================================
-// VIEW 3: POMODORO REVISION TIMETABLE
+// VIEW 3: POMODORO REVISION TIMETABLE (5:00 PM – 10:00 PM BEDTIME)
 // ============================================================================
 function renderTimetableView() {
   const gate = document.getElementById('day-off-gate');
   const workspace = document.getElementById('timetable-workspace');
+  const headerActions = document.getElementById('tt-header-actions');
 
   if (!state.timetable.dayOff) {
     gate.classList.remove('hidden');
     workspace.classList.add('hidden');
+    headerActions.classList.add('hidden');
     return;
   }
 
   gate.classList.add('hidden');
   workspace.classList.remove('hidden');
+  headerActions.classList.remove('hidden');
 
-  // Sync control values
   document.getElementById('btn-dayoff-sat').classList.toggle('active', state.timetable.dayOff === 'sat');
   document.getElementById('btn-dayoff-sun').classList.toggle('active', state.timetable.dayOff === 'sun');
   document.getElementById('select-pomodoros-per-day').value = String(state.timetable.pomodorosPerDay || 4);
@@ -572,225 +586,194 @@ function renderTimetableView() {
   if (summaryEl) {
     const hrs = Math.floor(stats.totalMinutes / 60);
     const mins = stats.totalMinutes % 60;
-    const durStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
-    summaryEl.textContent = `${stats.completedSessions}/${stats.totalSessions} Pomodoros done · ${durStr}/wk`;
+    summaryEl.textContent = `${stats.completedSessions}/${stats.totalSessions} done · ${hrs}h ${mins}m/wk`;
   }
 
-  // Render GCSE Subject Coverage Bar
   const covBar = document.getElementById('gcse-coverage-bar');
   if (covBar) {
     covBar.innerHTML = state.gcseSubjects.map(subj => {
       const cnt = stats.subjectCounts[subj.id] || 0;
-      const isMissing = stats.totalSessions > 0 && cnt === 0;
+      const missing = stats.totalSessions > 0 && cnt === 0;
       return `
-        <span class="coverage-chip ${isMissing ? 'missing' : ''}" title="${isMissing ? 'Not scheduled yet this week — click Auto-Generate or assign a slot' : `${cnt} Pomodoro slot${cnt === 1 ? '' : 's'} (${cnt * 25} min/wk)`}">
-          <span class="subject-swatch" style="background:${escapeHtml(subj.color)}"></span>
+        <span class="cov-pill ${missing ? 'missing' : ''}">
+          <span class="swatch" style="background:${escapeHtml(subj.color)}"></span>
           <span>${escapeHtml(subj.name)}</span>
-          <span class="coverage-count">${cnt}×25m</span>
+          <span class="cov-count">${cnt}×25m</span>
         </span>
       `;
     }).join('');
   }
 
-  // Render Mobile Day Switcher
-  const mobileTabs = document.getElementById('mobile-day-tabs');
-  if (mobileTabs) {
-    mobileTabs.innerHTML = DAYS_OF_WEEK.map(day => {
+  const dayTabs = document.getElementById('mobile-day-tabs');
+  if (dayTabs) {
+    dayTabs.innerHTML = DAYS_OF_WEEK.map(day => {
       const isOff = day.key === state.timetable.dayOff;
-      const isActive = ui.mobileDayKey === day.key;
+      const active = ui.mobileDayKey === day.key;
       return `
         <button type="button"
-          class="mobile-day-tab ${isActive ? 'active' : ''}"
+          class="day-tab ${active ? 'active' : ''}"
           data-mobile-day="${day.key}"
           role="tab"
-          aria-selected="${isActive}">
+          aria-selected="${active}">
           <span>${day.short}</span>
-          ${isOff ? '<span class="off-tag">OFF</span>' : ''}
+          ${isOff ? '<span class="off-dot">OFF</span>' : ''}
         </button>
       `;
     }).join('');
   }
 
-  renderTimetableGrid();
+  renderScheduleGrid();
 }
 
 function getSubjectById(id) {
   return state.gcseSubjects.find(s => s.id === id) || null;
 }
 
-function renderSlotCardHtml(dayKey, slotDef) {
-  const isOff = dayKey === state.timetable.dayOff;
-  if (isOff) {
-    return `<div class="slot-card slot-rest-locked" title="Protected mandatory rest day">Rest Day</div>`;
+function renderSessionButton(dayKey, slotDef) {
+  if (dayKey === state.timetable.dayOff) {
+    return `<div class="session-card type-rest">Rest Day</div>`;
   }
 
-  const daySlots = (state.timetable.slots && state.timetable.slots[dayKey]) || {};
-  const entry = daySlots[slotDef.time];
+  const entry = state.timetable.slots?.[dayKey]?.[slotDef.time];
   const slotKey = `${dayKey}_${slotDef.time}`;
-  const isDone = !!(state.timetable.completed && state.timetable.completed[slotKey]);
+  const isDone = !!state.timetable.completed?.[slotKey];
 
   if (!entry || entry.type === 'free') {
     return `
-      <div class="slot-card slot-empty" data-edit-slot="${dayKey}|${slotDef.time}" role="button" tabindex="0" aria-label="Add revision slot on ${dayKey} at ${slotDef.label}">
-        <span>+ Add 25m</span>
-      </div>
+      <button type="button" class="session-card type-empty" data-open-slot="${dayKey}|${slotDef.time}">
+        + Add 25m
+      </button>
     `;
   }
 
   if (entry.type === 'break') {
     return `
-      <div class="slot-card slot-break" data-edit-slot="${dayKey}|${slotDef.time}" role="button" tabindex="0" title="Click to edit">
-        <span>${escapeHtml(entry.label || 'Dinner & Rest')}</span>
-      </div>
+      <button type="button" class="session-card type-break" data-open-slot="${dayKey}|${slotDef.time}">
+        ${escapeHtml(entry.label || 'Dinner & Rest')}
+      </button>
     `;
   }
 
   const subj = getSubjectById(entry.subjectId);
-  const subjName = subj ? subj.name : entry.subjectId;
-  const color = subj ? subj.color : '#1E7A56';
-  const noteText = entry.customNote || entry.topicTitle || '25m focused revision';
-
-  const playSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
-  const checkSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
+  const name = subj ? subj.name : entry.subjectId;
+  const color = subj ? subj.color : '#167953';
+  const note = entry.customNote || entry.topicTitle || '25m focused study';
 
   return `
-    <div class="slot-card slot-study ${isDone ? 'completed' : ''}"
+    <button type="button"
+      class="session-card type-study ${isDone ? 'is-done' : ''}"
       style="--slot-color:${escapeHtml(color)}"
-      data-edit-slot="${dayKey}|${slotDef.time}"
-      role="button"
-      tabindex="0"
-      title="Click to edit slot">
-      <div class="slot-top">
-        <span class="slot-subject-name">${escapeHtml(subjName)}</span>
-        <div class="slot-mini-actions">
-          <button type="button"
-            class="slot-mini-btn"
-            data-start-timer="${dayKey}|${slotDef.time}"
-            title="Start 25-min Pomodoro timer"
-            aria-label="Start 25-minute timer for ${escapeHtml(subjName)}">
-            ${playSvg}
-          </button>
-          <button type="button"
-            class="slot-mini-btn ${isDone ? 'done-active' : ''}"
-            data-toggle-done="${slotKey}"
-            title="${isDone ? 'Mark incomplete' : 'Mark Pomodoro complete'}"
-            aria-label="Toggle completed">
-            ${checkSvg}
-          </button>
-        </div>
+      data-open-slot="${dayKey}|${slotDef.time}">
+      <div class="session-top-row">
+        <span class="session-subj">${escapeHtml(name)}</span>
+        ${isDone ? '<span class="session-done-badge">✓</span>' : ''}
       </div>
-      <div class="slot-topic-note">${escapeHtml(noteText)}</div>
-    </div>
+      <span class="session-note">${escapeHtml(note)}</span>
+    </button>
   `;
 }
 
-function renderTimetableGrid() {
+function renderScheduleGrid() {
   const container = document.getElementById('timetable-grid-container');
   if (!container) return;
 
-  // 1. Desktop 7-Day Grid
-  let desktopHtml = `<div class="tt-grid">`;
-
-  // Header Row
-  desktopHtml += `<div class="tt-cell tt-head-cell">Time<span class="tt-head-sub">25m Pomodoro</span></div>`;
-  for (const day of DAYS_OF_WEEK) {
-    const isOff = day.key === state.timetable.dayOff;
-    desktopHtml += `
-      <div class="tt-cell tt-head-cell ${isOff ? 'is-day-off' : ''}">
-        <span>${day.label}</span>
-        <span class="tt-head-sub">${isOff ? 'Day Off (Rest)' : day.isWeekend ? 'Weekend Study' : 'School Day'}</span>
+  // Desktop 7-Day Week Grid
+  let desktop = `<div class="week-grid">`;
+  desktop += `<div class="wg-cell wg-head">Time<span class="wg-head-sub">25m slots</span></div>`;
+  for (const d of DAYS_OF_WEEK) {
+    const isOff = d.key === state.timetable.dayOff;
+    desktop += `
+      <div class="wg-cell wg-head ${isOff ? 'is-off' : ''}">
+        <span>${d.label}</span>
+        <span class="wg-head-sub">${isOff ? 'Mandatory Day Off' : d.isWeekend ? 'Weekend Study' : 'School Day'}</span>
       </div>
     `;
   }
 
-  // Morning Band (School Mon-Fri / Free Weekend / Rest Day)
-  desktopHtml += `
-    <div class="tt-cell tt-time-cell">
-      <span class="tt-time-main">08:30–17:00</span>
-      <span class="tt-time-sub">Daytime</span>
+  // Morning Band (School Mon-Fri)
+  desktop += `
+    <div class="wg-cell wg-time">
+      <span class="wg-time-main">8:30–5:00</span>
+      <span class="wg-time-sub">Daytime</span>
     </div>
   `;
-  for (const day of DAYS_OF_WEEK) {
-    const isOff = day.key === state.timetable.dayOff;
-    if (isOff) {
-      desktopHtml += `<div class="tt-cell tt-band-cell tt-rest-day-band">Mandatory Day Off</div>`;
-    } else if (!day.isWeekend) {
-      desktopHtml += `<div class="tt-cell tt-band-cell tt-school-band">School &amp; After-school Rest</div>`;
+  for (const d of DAYS_OF_WEEK) {
+    if (d.key === state.timetable.dayOff) {
+      desktop += `<div class="wg-cell wg-band band-rest">Rest &amp; Recharge</div>`;
+    } else if (!d.isWeekend) {
+      desktop += `<div class="wg-cell wg-band band-school">School &amp; Rest</div>`;
     } else {
-      desktopHtml += `<div class="tt-cell tt-band-cell tt-weekend-free-band">Free Morning / Activities</div>`;
+      desktop += `<div class="wg-cell wg-band band-weekend">Free Morning</div>`;
     }
   }
 
-  // Ten 25-minute Evening Pomodoro Slots (17:00 – 22:00)
+  // Ten 25-Min Pomodoro Slots (5:00 PM – 10:00 PM)
   for (const slotDef of EVENING_SLOTS) {
-    desktopHtml += `
-      <div class="tt-cell tt-time-cell">
-        <span class="tt-time-main">${slotDef.time}–${slotDef.end}</span>
-        <span class="tt-time-sub">${slotDef.breakLabel}</span>
+    desktop += `
+      <div class="wg-cell wg-time">
+        <span class="wg-time-main">${formatSlotRange(slotDef)}</span>
+        <span class="wg-time-sub">${slotDef.breakLabel}</span>
       </div>
     `;
-    for (const day of DAYS_OF_WEEK) {
-      desktopHtml += `<div class="tt-cell">${renderSlotCardHtml(day.key, slotDef)}</div>`;
+    for (const d of DAYS_OF_WEEK) {
+      desktop += `<div class="wg-cell">${renderSessionButton(d.key, slotDef)}</div>`;
     }
   }
 
-  // Bedtime Row (22:00)
-  desktopHtml += `
-    <div class="tt-cell tt-time-cell">
-      <span class="tt-time-main">22:00</span>
-      <span class="tt-time-sub">Sleep</span>
+  // 10:00 PM Bedtime Band
+  desktop += `
+    <div class="wg-cell wg-time">
+      <span class="wg-time-main">10:00 PM</span>
+      <span class="wg-time-sub">Sleep</span>
     </div>
   `;
   for (let i = 0; i < 7; i++) {
-    desktopHtml += `<div class="tt-cell tt-band-cell tt-bedtime-band">Bedtime (10:00 PM)</div>`;
+    desktop += `<div class="wg-cell wg-band band-bedtime">Bedtime</div>`;
   }
+  desktop += `</div>`;
 
-  desktopHtml += `</div>`;
-
-  // 2. Mobile / Tablet Single-Day Vertical Timeline
+  // Mobile / Tablet Single-Day Timeline
   const activeDay = DAYS_OF_WEEK.find(d => d.key === ui.mobileDayKey) || DAYS_OF_WEEK[0];
-  const isMobileDayOff = activeDay.key === state.timetable.dayOff;
-
-  let mobileHtml = `<div class="mobile-day-schedule">`;
-  if (isMobileDayOff) {
-    mobileHtml += `
-      <div class="empty-state" style="background:var(--accent-soft);border-radius:var(--radius-md);color:var(--accent);">
-        <h4>${activeDay.label} — Mandatory Day Off</h4>
-        <p style="color:var(--ink-secondary);margin-bottom:0;">No revision slots are scheduled today. Recharge, rest, and enjoy your weekend!</p>
+  let mobile = `<div class="day-timeline">`;
+  if (activeDay.key === state.timetable.dayOff) {
+    mobile += `
+      <div class="empty-box" style="background:var(--brand-soft);border-radius:var(--r-md);">
+        <h4 style="color:var(--brand);">${activeDay.label} — Mandatory Day Off</h4>
+        <p style="margin-bottom:0;">No revision today! Rest, recharge, and let your brain consolidate everything you've learnt.</p>
       </div>
     `;
   } else {
-    mobileHtml += `
-      <div class="mobile-band-card ${activeDay.isWeekend ? 'tt-weekend-free-band' : 'tt-school-band'}">
-        <span>08:30 – 17:00</span>
-        <span>${activeDay.isWeekend ? 'Weekend Free Daytime' : 'School & After-school Rest'}</span>
+    mobile += `
+      <div class="timeline-band ${activeDay.isWeekend ? 'band-weekend' : 'band-school'}">
+        <span>8:30 AM – 5:00 PM</span>
+        <span>${activeDay.isWeekend ? 'Weekend Free Time' : 'School & After-school Rest'}</span>
       </div>
     `;
     for (const slotDef of EVENING_SLOTS) {
-      mobileHtml += `
-        <div class="mobile-slot-row">
-          <div class="mobile-slot-time">
-            <span class="tt-time-main">${slotDef.time}–${slotDef.end}</span>
-            <span class="tt-time-sub">${slotDef.breakLabel}</span>
+      mobile += `
+        <div class="timeline-row">
+          <div class="timeline-time">
+            <span class="wg-time-main">${format12h(slotDef.time)}</span>
+            <span class="wg-time-sub">25m · ${slotDef.breakLabel}</span>
           </div>
-          <div>${renderSlotCardHtml(activeDay.key, slotDef)}</div>
+          ${renderSessionButton(activeDay.key, slotDef)}
         </div>
       `;
     }
-    mobileHtml += `
-      <div class="mobile-band-card tt-bedtime-band">
-        <span>22:00</span>
+    mobile += `
+      <div class="timeline-band band-bedtime">
+        <span>10:00 PM</span>
         <span>Bedtime — Lights Out</span>
       </div>
     `;
   }
-  mobileHtml += `</div>`;
+  mobile += `</div>`;
 
-  container.innerHTML = desktopHtml + mobileHtml;
+  container.innerHTML = desktop + mobile;
 }
 
 // ============================================================================
-// MODALS: Slot Editor, Manage GCSE Subjects, Pomodoro Timer, Share
+// MODALS: Profile/Share, Slot Detail & Editor, GCSE Subjects, Pomodoro Timer
 // ============================================================================
 function openModal(id) {
   const el = document.getElementById(id);
@@ -800,26 +783,40 @@ function openModal(id) {
 function closeModal(id) {
   const el = document.getElementById(id);
   if (el) el.classList.add('hidden');
-  if (id === 'modal-timer') {
-    pauseTimer();
-  }
+  if (id === 'modal-timer') pauseTimer();
 }
 
-function openSlotEditor(dayKey, time) {
+function openProfileModal() {
+  syncProfileHeader();
+  document.getElementById('input-share-url').value = encodeTutorShareUrl(state);
+  openModal('modal-profile');
+}
+
+function openSlotModal(dayKey, time) {
   if (dayKey === state.timetable.dayOff) return;
   ui.editingSlot = { dayKey, time };
   const day = DAYS_OF_WEEK.find(d => d.key === dayKey);
   const slotDef = EVENING_SLOTS.find(s => s.time === time);
-  const existing = (state.timetable.slots[dayKey] && state.timetable.slots[dayKey][time]) || null;
+  const existing = state.timetable.slots?.[dayKey]?.[time] || null;
+  const slotKey = `${dayKey}_${time}`;
+  const isDone = !!state.timetable.completed?.[slotKey];
 
-  document.getElementById('modal-slot-subtitle').textContent = `${day.label} · ${slotDef.label} (25 min Pomodoro)`;
+  document.getElementById('modal-slot-subtitle').textContent = `${day.label} · ${formatSlotRange(slotDef)} (25m Pomodoro)`;
+
+  const quickBar = document.getElementById('slot-quick-actions');
+  const completeBtn = document.getElementById('btn-slot-toggle-complete');
+  if (existing && existing.type === 'study') {
+    quickBar.classList.remove('hidden');
+    completeBtn.textContent = isDone ? 'Completed ✓ (Undo)' : 'Mark Complete ✓';
+  } else {
+    quickBar.classList.add('hidden');
+  }
 
   const typeSelect = document.getElementById('slot-type-select');
   const subjSelect = document.getElementById('slot-subject-select');
   const customNote = document.getElementById('slot-custom-note');
   const breakLabel = document.getElementById('slot-break-label');
 
-  // Populate GCSE subject options
   subjSelect.innerHTML = state.gcseSubjects.map(s =>
     `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`
   ).join('');
@@ -846,16 +843,12 @@ function openSlotEditor(dayKey, time) {
 
 function syncSlotEditorFields(selectedTopicId = '') {
   const typeVal = document.getElementById('slot-type-select').value;
-  const studyFields = document.getElementById('slot-study-fields');
-  const breakFields = document.getElementById('slot-break-fields');
-  const topicGroup = document.getElementById('slot-science-topic-group');
-  const topicSelect = document.getElementById('slot-topic-select');
   const subjId = document.getElementById('slot-subject-select').value;
-
-  studyFields.classList.toggle('hidden', typeVal !== 'study');
-  breakFields.classList.toggle('hidden', typeVal !== 'break');
+  document.getElementById('slot-study-fields').classList.toggle('hidden', typeVal !== 'study');
+  document.getElementById('slot-break-fields').classList.toggle('hidden', typeVal !== 'break');
 
   const isScience = ['biology', 'chemistry', 'physics'].includes(subjId);
+  const topicGroup = document.getElementById('slot-science-topic-group');
   topicGroup.classList.toggle('hidden', !isScience);
 
   if (isScience) {
@@ -867,9 +860,9 @@ function syncSlotEditorFields(selectedTopicId = '') {
       .filter(t => t.subject === subjId)
       .map(t => ({ topic: t, tag: 'Unrated' }));
 
-    const allOptions = [...prioritized, ...unrated];
-    topicSelect.innerHTML = `<option value="">— General ${SCIENCE_SUBJECTS[subjId].name} revision —</option>` +
-      allOptions.map(({ topic, tag }) =>
+    const select = document.getElementById('slot-topic-select');
+    select.innerHTML = `<option value="">— General ${SCIENCE_SUBJECTS[subjId].name} revision —</option>` +
+      [...prioritized, ...unrated].map(({ topic, tag }) =>
         `<option value="${escapeHtml(topic.id)}" ${topic.id === selectedTopicId ? 'selected' : ''}>[${tag}] ${escapeHtml(topic.id)} ${escapeHtml(topic.title)}</option>`
       ).join('');
   }
@@ -881,37 +874,32 @@ function renderSubjectsModal() {
   const activeIds = new Set(state.gcseSubjects.map(s => s.id));
 
   activeList.innerHTML = state.gcseSubjects.map(s => `
-    <span class="active-subj-chip">
-      <span class="subject-swatch" style="background:${escapeHtml(s.color)}"></span>
+    <span class="subj-chip">
+      <span class="swatch" style="background:${escapeHtml(s.color)}"></span>
       <span>${escapeHtml(s.name)}</span>
-      ${s.isScience ? '' : `<button type="button" class="chip-remove" data-remove-subject="${escapeHtml(s.id)}" aria-label="Remove ${escapeHtml(s.name)}">&times;</button>`}
+      ${s.isScience ? '' : `<button type="button" class="chip-del" data-remove-subject="${escapeHtml(s.id)}" aria-label="Remove ${escapeHtml(s.name)}">&times;</button>`}
     </span>
   `).join('');
 
-  const remainingSuggestions = SUGGESTED_GCSE_SUBJECTS.filter(s => !activeIds.has(s.id));
-  suggestedList.innerHTML = remainingSuggestions.length
-    ? remainingSuggestions.map(s => `
-        <button type="button" class="suggested-subj-btn" data-add-suggested="${escapeHtml(s.id)}">
-          <span>+ ${escapeHtml(s.name)}</span>
-        </button>
-      `).join('')
-    : `<span style="font-size:12.5px;color:var(--ink-muted);">All suggested GCSE subjects have been added.</span>`;
+  const remaining = SUGGESTED_GCSE_SUBJECTS.filter(s => !activeIds.has(s.id));
+  suggestedList.innerHTML = remaining.length
+    ? remaining.map(s => `<button type="button" class="sug-chip" data-add-suggested="${escapeHtml(s.id)}">+ ${escapeHtml(s.name)}</button>`).join('')
+    : `<span style="font-size:13px;color:var(--ink-muted);">All common GCSE subjects added.</span>`;
 }
 
 // ============================================================================
-// POMODORO 25-MINUTE TIMER LOGIC
+// POMODORO TIMER
 // ============================================================================
-const RING_CIRCUMFERENCE = 2 * Math.PI * 80; // r = 80 => ~502.65
+const RING_C = 2 * Math.PI * 80;
 
 function openTimerForSlot(dayKey, time) {
   const day = DAYS_OF_WEEK.find(d => d.key === dayKey);
-  const entry = state.timetable.slots[dayKey]?.[time];
+  const entry = state.timetable.slots?.[dayKey]?.[time];
   const subj = entry ? getSubjectById(entry.subjectId) : null;
 
   timer.slotKey = `${dayKey}_${time}`;
-  timer.label = subj ? `${subj.name}${entry.topicTitle ? ' · ' + entry.topicTitle : ''}` : 'Pomodoro Focus Session';
-
-  document.getElementById('timer-session-meta').textContent = `${day.label} ${time} · ${timer.label}`;
+  timer.label = subj ? `${subj.name}${entry.topicTitle ? ' · ' + entry.topicTitle : ''}` : 'Pomodoro Session';
+  document.getElementById('timer-session-meta').textContent = `${day.label} ${format12h(time)} · ${timer.label}`;
   setTimerMode('focus');
   openModal('modal-timer');
 }
@@ -923,42 +911,39 @@ function setTimerMode(mode) {
   timer.remainingSeconds = timer.totalSeconds;
   document.getElementById('btn-timer-focus').classList.toggle('active', mode === 'focus');
   document.getElementById('btn-timer-break').classList.toggle('active', mode === 'break');
-  document.getElementById('timer-phase-label').textContent = mode === 'focus' ? '25-Min Focus' : '5-Min Short Break';
+  document.getElementById('timer-phase-label').textContent = mode === 'focus' ? '25-Min Focus' : '5-Min Break';
   updateTimerDisplay();
 }
 
 function updateTimerDisplay() {
-  const mins = String(Math.floor(timer.remainingSeconds / 60)).padStart(2, '0');
-  const secs = String(timer.remainingSeconds % 60).padStart(2, '0');
-  document.getElementById('timer-clock').textContent = `${mins}:${secs}`;
-
-  const progress = 1 - timer.remainingSeconds / timer.totalSeconds;
-  const offset = RING_CIRCUMFERENCE * progress;
+  const m = String(Math.floor(timer.remainingSeconds / 60)).padStart(2, '0');
+  const s = String(timer.remainingSeconds % 60).padStart(2, '0');
+  document.getElementById('timer-clock').textContent = `${m}:${s}`;
   const ring = document.getElementById('timer-ring-progress');
-  ring.style.strokeDashoffset = String(offset);
-  ring.style.stroke = timer.mode === 'focus' ? 'var(--accent)' : 'var(--chem)';
-
-  const toggleBtn = document.getElementById('btn-timer-toggle');
-  toggleBtn.textContent = timer.running ? 'Pause' : (timer.remainingSeconds < timer.totalSeconds ? 'Resume' : (timer.mode === 'focus' ? 'Start Focus' : 'Start Break'));
+  ring.style.strokeDashoffset = String(RING_C * (1 - timer.remainingSeconds / timer.totalSeconds));
+  ring.style.stroke = timer.mode === 'focus' ? 'var(--brand)' : 'var(--chem)';
+  document.getElementById('btn-timer-toggle').textContent = timer.running
+    ? 'Pause'
+    : (timer.remainingSeconds < timer.totalSeconds ? 'Resume' : (timer.mode === 'focus' ? 'Start Focus' : 'Start Break'));
 }
 
-function playGentleChime() {
+function playChime() {
   try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.16);
-      gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + idx * 0.16 + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.45);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.16 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + idx * 0.16);
-      osc.stop(ctx.currentTime + idx * 0.16 + 0.48);
+      osc.start(ctx.currentTime + i * 0.16);
+      osc.stop(ctx.currentTime + i * 0.16 + 0.48);
     });
   } catch (_) {}
 }
@@ -975,16 +960,16 @@ function toggleTimer() {
         updateTimerDisplay();
       } else {
         pauseTimer();
-        playGentleChime();
+        playChime();
         if (timer.mode === 'focus') {
           if (timer.slotKey) {
             state.timetable.completed[timer.slotKey] = true;
             persistAndRender();
           }
-          showToast('Pomodoro complete! Take your 5-minute break.');
+          showToast('25 minutes done! Take a 5-minute break.');
           setTimerMode('break');
         } else {
-          showToast('Break finished — ready for your next 25-min Pomodoro!');
+          showToast('Break over — ready for your next Pomodoro!');
           setTimerMode('focus');
         }
       }
@@ -1002,175 +987,145 @@ function pauseTimer() {
 }
 
 // ============================================================================
-// EVENT BINDINGS
+// Event Wiring
 // ============================================================================
-function bindStaticEvents() {
-  // Primary Navigation (Desktop & Mobile)
+function bindEvents() {
+  // Navigation
   document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(btn => {
     btn.addEventListener('click', () => setActiveView(btn.dataset.view));
   });
 
-  // Student Name input
-  const nameInput = document.getElementById('input-student-name');
-  nameInput.addEventListener('input', e => {
+  // Profile / Settings & Share Modal
+  document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
+  document.getElementById('btn-share-from-priorities').addEventListener('click', openProfileModal);
+
+  document.getElementById('input-student-name').addEventListener('input', e => {
     state.studentName = e.target.value;
-    persistAndRender({ renderAll: false });
+    syncProfileHeader();
+    document.getElementById('input-share-url').value = encodeTutorShareUrl(state);
+    persistAndRender(false);
   });
 
-  // Higher / Foundation Tier Switch
-  document.querySelectorAll('.tier-btn').forEach(btn => {
+  document.querySelectorAll('[data-tier]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.tier = btn.dataset.tier;
+      document.getElementById('input-share-url').value = encodeTutorShareUrl(state);
       persistAndRender();
       showToast(`Switched to ${state.tier === 'foundation' ? 'Foundation' : 'Higher'} Tier`);
     });
   });
 
-  // Snapshot Banner actions
+  // Snapshot Banner
   document.getElementById('btn-import-snapshot').addEventListener('click', () => {
     isTutorSnapshotMode = false;
     personalBackupState = null;
     history.replaceState(null, '', window.location.pathname + window.location.search);
     document.getElementById('tutor-snapshot-banner').classList.add('hidden');
     persistAndRender();
-    showToast('Student plan saved to this device');
+    showToast('Saved snapshot to this device.');
   });
 
   document.getElementById('btn-exit-snapshot').addEventListener('click', () => {
-    if (personalBackupState) {
-      state = personalBackupState;
-    } else {
-      state = loadState();
-    }
+    state = personalBackupState || loadState();
     isTutorSnapshotMode = false;
     history.replaceState(null, '', window.location.pathname + window.location.search);
     document.getElementById('tutor-snapshot-banner').classList.add('hidden');
     renderApp();
-    showToast('Returned to your saved plan');
+    showToast('Returned to your plan.');
   });
 
-  // Checklist Subject Pills
-  document.querySelectorAll('.subject-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      ui.subjectFilter = pill.dataset.subject;
-      document.querySelectorAll('.subject-pill').forEach(p => p.classList.toggle('active', p === pill));
-      renderChecklist();
-    });
-  });
-
-  // Checklist Filters
+  // Checklist Search & Quick Filter Pills
   document.getElementById('input-topic-search').addEventListener('input', e => {
     ui.searchQuery = e.target.value;
     renderChecklist();
   });
 
-  document.getElementById('select-paper-filter').addEventListener('change', e => {
-    ui.paperFilter = e.target.value;
-    renderChecklist();
+  document.querySelectorAll('[data-filter-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.filterMode = btn.dataset.filterMode;
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b === btn));
+      renderChecklist();
+    });
   });
 
-  document.getElementById('select-rating-filter').addEventListener('change', e => {
-    ui.ratingFilter = e.target.value;
-    renderChecklist();
+  // Priorities Filter Pills & Actions
+  document.querySelectorAll('[data-psubj]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.prioritySubject = btn.dataset.psubj;
+      document.querySelectorAll('[data-psubj]').forEach(b => b.classList.toggle('active', b === btn));
+      renderPrioritiesView();
+    });
   });
 
-  document.getElementById('chk-rp-only').addEventListener('change', e => {
-    ui.rpOnly = e.target.checked;
-    renderChecklist();
+  document.querySelectorAll('[data-pband]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.priorityBand = btn.dataset.pband;
+      document.querySelectorAll('[data-pband]').forEach(b => b.classList.toggle('active', b === btn));
+      renderPrioritiesView();
+    });
   });
 
-  document.getElementById('btn-toggle-expand-all').addEventListener('click', () => {
-    const units = getActiveUnits(state.tier);
-    const allCollapsed = units.every(u => ui.collapsedUnits.has(u.id));
-    if (allCollapsed) {
-      ui.collapsedUnits.clear();
-    } else {
-      units.forEach(u => ui.collapsedUnits.add(u.id));
-    }
-    renderChecklist();
-  });
-
-  // Priorities View Filters & Actions
-  document.getElementById('select-priority-subject').addEventListener('change', e => {
-    ui.prioritySubjectFilter = e.target.value;
-    renderPrioritiesView();
-  });
-
-  document.getElementById('select-priority-band').addEventListener('change', e => {
-    ui.priorityBandFilter = e.target.value;
-    renderPrioritiesView();
-  });
-
-  document.getElementById('btn-print-report').addEventListener('click', () => {
-    window.print();
-  });
+  document.getElementById('btn-print-report').addEventListener('click', () => window.print());
 
   document.getElementById('btn-sync-to-timetable').addEventListener('click', () => {
     if (!state.timetable.dayOff) {
       setActiveView('timetable');
-      showToast('First choose your mandatory day off (Saturday or Sunday).');
+      showToast('Pick Saturday or Sunday off first to generate your timetable.');
       return;
     }
     state.timetable.slots = generateSmartTimetable(state);
     persistAndRender();
     setActiveView('timetable');
-    showToast('Timetable updated with your highest-priority Science topics!');
+    showToast('Timetable filled with your top-priority Science topics!');
   });
 
-  // Timetable Mandatory Day Off Gate & Switcher
+  // Timetable Mandatory Day Off & Settings
   document.querySelectorAll('[data-dayoff]').forEach(btn => {
     btn.addEventListener('click', () => {
       const chosen = btn.dataset.dayoff;
-      const hadDayOff = !!state.timetable.dayOff;
+      const had = !!state.timetable.dayOff;
       state.timetable.dayOff = chosen;
-      // Clear any slots on the chosen rest day so it stays strictly rest-only
-      if (state.timetable.slots[chosen]) {
-        state.timetable.slots[chosen] = {};
-      }
-      // If switching or setting up for the first time with an empty schedule, auto-generate immediately
+      if (state.timetable.slots[chosen]) state.timetable.slots[chosen] = {};
       const stats = getWeeklyTimetableStats(state);
-      if (!hadDayOff || stats.totalSessions === 0) {
+      if (!had || stats.totalSessions === 0) {
         state.timetable.slots = generateSmartTimetable(state);
       }
       persistAndRender();
-      showToast(`${chosen === 'sat' ? 'Saturday' : 'Sunday'} set as your mandatory day off!`);
+      showToast(`${chosen === 'sat' ? 'Saturday' : 'Sunday'} locked as your weekly day off.`);
     });
   });
 
   document.getElementById('select-pomodoros-per-day').addEventListener('change', e => {
     state.timetable.pomodorosPerDay = Number(e.target.value);
-    persistAndRender({ renderAll: false });
+    persistAndRender(false);
   });
 
   document.getElementById('select-dinner-slot').addEventListener('change', e => {
     state.timetable.dinnerSlot = e.target.value;
-    persistAndRender({ renderAll: false });
+    persistAndRender(false);
   });
 
   document.getElementById('btn-auto-generate').addEventListener('click', () => {
-    if (!state.timetable.dayOff) {
-      showToast('Please choose Saturday or Sunday as your day off first.');
-      return;
-    }
+    if (!state.timetable.dayOff) return;
     state.timetable.slots = generateSmartTimetable(state);
     persistAndRender();
-    showToast('Smart 25-min Pomodoro timetable generated for all your GCSEs!');
+    showToast('Timetable built for all your GCSE subjects!');
   });
 
   document.getElementById('btn-reset-completed').addEventListener('click', () => {
     state.timetable.completed = {};
     persistAndRender();
-    showToast('Weekly Pomodoro ticks cleared.');
+    showToast('Completed ticks reset.');
   });
 
   document.getElementById('btn-clear-timetable').addEventListener('click', () => {
     state.timetable.slots = {};
     state.timetable.completed = {};
     persistAndRender();
-    showToast('All timetable slots cleared.');
+    showToast('Schedule cleared.');
   });
 
-  // Manage GCSE Subjects Modal
+  // GCSE Subjects Modal
   document.getElementById('btn-manage-subjects').addEventListener('click', () => {
     renderSubjectsModal();
     openModal('modal-subjects');
@@ -1182,19 +1137,30 @@ function bindStaticEvents() {
     const name = input.value.trim();
     if (!name) return;
     const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3);
-    state.gcseSubjects.push({
-      id,
-      name,
-      color: pickSubjectColor(state.gcseSubjects.length),
-      isScience: false
-    });
+    state.gcseSubjects.push({ id, name, color: pickSubjectColor(state.gcseSubjects.length), isScience: false });
     input.value = '';
     persistAndRender();
     renderSubjectsModal();
-    showToast(`Added ${name} to your GCSE subjects.`);
+    showToast(`Added ${name}.`);
   });
 
-  // Slot Editor Modal Form
+  // Slot Modal Quick Actions & Editor Form
+  document.getElementById('btn-slot-launch-timer').addEventListener('click', () => {
+    if (!ui.editingSlot) return;
+    const { dayKey, time } = ui.editingSlot;
+    closeModal('modal-slot');
+    openTimerForSlot(dayKey, time);
+  });
+
+  document.getElementById('btn-slot-toggle-complete').addEventListener('click', () => {
+    if (!ui.editingSlot) return;
+    const key = `${ui.editingSlot.dayKey}_${ui.editingSlot.time}`;
+    state.timetable.completed[key] = !state.timetable.completed[key];
+    persistAndRender();
+    closeModal('modal-slot');
+    showToast(state.timetable.completed[key] ? 'Pomodoro marked complete!' : 'Marked incomplete.');
+  });
+
   document.getElementById('slot-type-select').addEventListener('change', () => syncSlotEditorFields());
   document.getElementById('slot-subject-select').addEventListener('change', () => syncSlotEditorFields());
 
@@ -1216,22 +1182,22 @@ function bindStaticEvents() {
       const subjectId = document.getElementById('slot-subject-select').value;
       const topicId = document.getElementById('slot-topic-select').value;
       const customNote = document.getElementById('slot-custom-note').value.trim();
-      const foundTopic = topicId ? ALL_TOPICS.find(t => t.id === topicId) : null;
+      const topic = topicId ? ALL_TOPICS.find(t => t.id === topicId) : null;
       state.timetable.slots[dayKey][time] = {
         type: 'study',
         subjectId,
-        topicId: foundTopic ? foundTopic.id : '',
-        topicTitle: foundTopic ? `${foundTopic.id} ${foundTopic.title}` : '',
+        topicId: topic ? topic.id : '',
+        topicTitle: topic ? `${topic.id} ${topic.title}` : '',
         customNote
       };
     }
 
     closeModal('modal-slot');
     persistAndRender();
-    showToast('Timetable slot saved.');
+    showToast('Session updated.');
   });
 
-  // Pomodoro Timer Modal Controls
+  // Pomodoro Timer Controls
   document.getElementById('btn-timer-focus').addEventListener('click', () => setTimerMode('focus'));
   document.getElementById('btn-timer-break').addEventListener('click', () => setTimerMode('break'));
   document.getElementById('btn-timer-toggle').addEventListener('click', toggleTimer);
@@ -1242,31 +1208,25 @@ function bindStaticEvents() {
       persistAndRender();
     }
     closeModal('modal-timer');
-    showToast('Pomodoro session marked complete!');
+    showToast('Pomodoro completed!');
   });
 
-  // Share & Backup Modal
-  document.getElementById('btn-open-share').addEventListener('click', () => {
-    const shareUrl = encodeTutorShareUrl(state);
-    document.getElementById('input-share-url').value = shareUrl;
-    openModal('modal-share');
-  });
-
+  // Copy Tutor Share Link & Backup Import/Export
   document.getElementById('btn-copy-share-url').addEventListener('click', async () => {
     const input = document.getElementById('input-share-url');
     try {
       await navigator.clipboard.writeText(input.value);
-      showToast('Tutor share link copied to clipboard!');
+      showToast('Tutor link copied!');
     } catch (_) {
       input.select();
       document.execCommand('copy');
-      showToast('Tutor share link copied!');
+      showToast('Tutor link copied!');
     }
   });
 
   document.getElementById('btn-export-json').addEventListener('click', () => {
     exportStateJson(state);
-    showToast('Backup JSON downloaded.');
+    showToast('Backup downloaded.');
   });
 
   document.getElementById('input-import-json').addEventListener('change', e => {
@@ -1276,100 +1236,110 @@ function bindStaticEvents() {
     reader.onload = () => {
       try {
         const imported = JSON.parse(reader.result);
-        if (!imported || typeof imported !== 'object') throw new Error('Invalid file');
+        if (!imported || typeof imported !== 'object') throw new Error('Invalid');
         state = {
           ...state,
           ...imported,
           ratings: imported.ratings || {},
           pinned: imported.pinned || {},
           gcseSubjects: Array.isArray(imported.gcseSubjects) && imported.gcseSubjects.length ? imported.gcseSubjects : state.gcseSubjects,
-          timetable: {
-            ...state.timetable,
-            ...(imported.timetable || {})
-          }
+          timetable: { ...state.timetable, ...(imported.timetable || {}) }
         };
         persistAndRender();
-        closeModal('modal-share');
-        showToast('Revision schedule restored from backup!');
+        closeModal('modal-profile');
+        showToast('Backup restored!');
       } catch (_) {
-        showToast('Could not read that JSON backup file.');
+        showToast('Invalid backup file.');
       }
       e.target.value = '';
     };
     reader.readAsText(file);
   });
 
-  // Close Modals (close button or backdrop click or Escape key)
+  // Modal Close Handlers
   document.querySelectorAll('[data-close-modal]').forEach(btn => {
     btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
   });
-
-  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-    backdrop.addEventListener('click', e => {
-      if (e.target === backdrop) closeModal(backdrop.id);
-    });
+  document.querySelectorAll('.modal-backdrop').forEach(b => {
+    b.addEventListener('click', e => { if (e.target === b) closeModal(b.id); });
   });
-
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(m => closeModal(m.id));
     }
   });
 
-  // Delegated Dynamic Click Handler (Ratings, Accordions, Pins, Timetable Slots, Subjects)
+  // Delegated Dynamic Interactions
   document.addEventListener('click', e => {
-    // 1. Confidence Rating Button (0★ – 3★)
-    const rateBtn = e.target.closest('[data-rate-topic]');
-    if (rateBtn) {
-      const topicId = rateBtn.dataset.rateTopic;
-      const val = Number(rateBtn.dataset.rateValue);
-      state.ratings[topicId] = val;
-      persistAndRender();
-      return;
-    }
-
-    // 2. Unit Accordion Toggle
-    const unitBtn = e.target.closest('[data-toggle-unit]');
-    if (unitBtn) {
-      const uid = unitBtn.dataset.toggleUnit;
-      if (ui.collapsedUnits.has(uid)) {
-        ui.collapsedUnits.delete(uid);
-      } else {
-        ui.collapsedUnits.add(uid);
-      }
+    // 1. Switch Subject Tab (Biology / Chemistry / Physics)
+    const subjTab = e.target.closest('[data-select-subject]');
+    if (subjTab) {
+      ui.activeSubject = subjTab.dataset.selectSubject;
+      renderSubjectTabs();
       renderChecklist();
       return;
     }
 
-    // 3. Tutor Pin Topic Toggle
+    // 2. Rate Topic (0★ – 3★)
+    const rateBtn = e.target.closest('[data-rate-topic]');
+    if (rateBtn) {
+      const id = rateBtn.dataset.rateTopic;
+      state.ratings[id] = Number(rateBtn.dataset.rateValue);
+      persistAndRender();
+      return;
+    }
+
+    // 3. Expand / Collapse Unit Card
+    const unitBtn = e.target.closest('[data-toggle-unit]');
+    if (unitBtn) {
+      const uid = unitBtn.dataset.toggleUnit;
+      if (ui.expandedUnits.has(uid)) ui.expandedUnits.delete(uid);
+      else ui.expandedUnits.add(uid);
+      renderChecklist();
+      return;
+    }
+
+    // 4. Pin Topic to #1
     const pinBtn = e.target.closest('[data-pin-topic]');
     if (pinBtn) {
       const tid = pinBtn.dataset.pinTopic;
       state.pinned[tid] = !state.pinned[tid];
       persistAndRender();
-      showToast(state.pinned[tid] ? 'Pinned topic to top of tutor priorities' : 'Topic unpinned');
+      showToast(state.pinned[tid] ? 'Pinned to #1 priority' : 'Unpinned');
       return;
     }
 
-    // 4. Jump / Reset Helper Buttons
-    if (e.target.closest('#btn-reset-checklist-filters')) {
-      ui.subjectFilter = 'all';
-      ui.paperFilter = 'all';
-      ui.ratingFilter = 'all';
-      ui.rpOnly = false;
+    // 5. Jump from Weakest Chapters straight to that Unit
+    const jumpUnit = e.target.closest('[data-jump-unit]');
+    if (jumpUnit) {
+      const [subj, uid] = jumpUnit.dataset.jumpUnit.split('|');
+      ui.activeSubject = subj;
+      ui.filterMode = 'all';
       ui.searchQuery = '';
       document.getElementById('input-topic-search').value = '';
-      document.getElementById('select-paper-filter').value = 'all';
-      document.getElementById('select-rating-filter').value = 'all';
-      document.getElementById('chk-rp-only').checked = false;
-      document.querySelectorAll('.subject-pill').forEach(p => p.classList.toggle('active', p.dataset.subject === 'all'));
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b.dataset.filterMode === 'all'));
+      ui.expandedUnits.add(uid);
+      setActiveView('checklist');
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`unit-${uid.replace(/\./g, '-')}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+
+    // 6. Helper Reset / Jump Buttons
+    if (e.target.closest('#btn-reset-checklist-filters')) {
+      ui.filterMode = 'all';
+      ui.searchQuery = '';
+      document.getElementById('input-topic-search').value = '';
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b.dataset.filterMode === 'all'));
       renderChecklist();
       return;
     }
 
     if (e.target.closest('#btn-jump-unrated')) {
-      ui.ratingFilter = 'unrated';
-      document.getElementById('select-rating-filter').value = 'unrated';
+      ui.filterMode = 'unrated';
+      document.querySelectorAll('[data-filter-mode]').forEach(b => b.classList.toggle('active', b.dataset.filterMode === 'unrated'));
       setActiveView('checklist');
       return;
     }
@@ -1379,7 +1349,7 @@ function bindStaticEvents() {
       return;
     }
 
-    // 5. Timetable Mobile Day Tab
+    // 7. Mobile Timetable Day Tab
     const dayTab = e.target.closest('[data-mobile-day]');
     if (dayTab) {
       ui.mobileDayKey = dayTab.dataset.mobileDay;
@@ -1387,48 +1357,27 @@ function bindStaticEvents() {
       return;
     }
 
-    // 6. Start Pomodoro Timer Button (must be checked BEFORE edit slot!)
-    const timerBtn = e.target.closest('[data-start-timer]');
-    if (timerBtn) {
-      e.stopPropagation();
-      const [dayKey, time] = timerBtn.dataset.startTimer.split('|');
-      openTimerForSlot(dayKey, time);
+    // 8. Open Timetable Session Modal (Timer + Tick + Edit)
+    const slotBtn = e.target.closest('[data-open-slot]');
+    if (slotBtn) {
+      const [dayKey, time] = slotBtn.dataset.openSlot.split('|');
+      openSlotModal(dayKey, time);
       return;
     }
 
-    // 7. Toggle Pomodoro Complete Tick (must be checked BEFORE edit slot!)
-    const doneBtn = e.target.closest('[data-toggle-done]');
-    if (doneBtn) {
-      e.stopPropagation();
-      const key = doneBtn.dataset.toggleDone;
-      state.timetable.completed[key] = !state.timetable.completed[key];
-      persistAndRender();
-      return;
-    }
-
-    // 8. Edit Timetable Slot
-    const slotCard = e.target.closest('[data-edit-slot]');
-    if (slotCard) {
-      const [dayKey, time] = slotCard.dataset.editSlot.split('|');
-      openSlotEditor(dayKey, time);
-      return;
-    }
-
-    // 9. Remove GCSE Subject
-    const remSubj = e.target.closest('[data-remove-subject]');
-    if (remSubj) {
-      const id = remSubj.dataset.removeSubject;
+    // 9. Remove / Add GCSE Subject
+    const delSubj = e.target.closest('[data-remove-subject]');
+    if (delSubj) {
+      const id = delSubj.dataset.removeSubject;
       state.gcseSubjects = state.gcseSubjects.filter(s => s.id !== id);
       persistAndRender();
       renderSubjectsModal();
       return;
     }
 
-    // 10. Add Suggested GCSE Subject
     const addSug = e.target.closest('[data-add-suggested]');
     if (addSug) {
-      const id = addSug.dataset.addSuggested;
-      const found = SUGGESTED_GCSE_SUBJECTS.find(s => s.id === id);
+      const found = SUGGESTED_GCSE_SUBJECTS.find(s => s.id === addSug.dataset.addSuggested);
       if (found && !state.gcseSubjects.some(s => s.id === found.id)) {
         state.gcseSubjects.push({ ...found, isScience: false });
         persistAndRender();
@@ -1438,5 +1387,4 @@ function bindStaticEvents() {
   });
 }
 
-// Start Application
 init();

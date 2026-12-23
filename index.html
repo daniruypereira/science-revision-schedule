@@ -3,60 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Science Revision Schedule — AQA GCSE Combined Science (8464) &amp; Pomodoro Planner</title>
-  <meta name="description" content="Responsive AQA GCSE Combined Science (8464) revision checklist with 0–3 star confidence ratings, automatic revision priority ranking for tutors, and a 25-minute Pomodoro evening timetable." />
-  <meta name="theme-color" content="#F8F7F4" />
+  <title>Science Revision Schedule — AQA GCSE Combined Science (8464)</title>
+  <meta name="description" content="Student-friendly AQA GCSE Combined Science (8464) revision checklist with 0–3 star confidence ratings, tutor priority list, and 25-minute Pomodoro timetable." />
+  <meta name="theme-color" content="#F7F8FA" />
 
-  <!-- Custom Academic SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E7A56'/%3E%3Cpath d='M12 7h8M14 7v6.2L9.2 21.8A2 2 0 0 0 11 25h10a2 2 0 0 0 1.8-3.2L18 13.2V7' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 19h9' stroke='%239EE5C6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23167953'/%3E%3Cpath d='M12 7h8M14 7v6.2L9.2 21.8A2 2 0 0 0 11 25h10a2 2 0 0 0 1.8-3.2L18 13.2V7' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 19h9' stroke='%239EE5C6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Tutor Snapshot Banner (shown only when opening a #share= link) -->
+  <!-- Tutor Snapshot Banner (only visible when opened via #share= link) -->
   <div id="tutor-snapshot-banner" class="snapshot-banner hidden" role="status">
     <div class="container snapshot-banner-inner">
       <div class="snapshot-banner-text">
-        <strong>Tutor Snapshot View</strong>
+        <span class="snapshot-pill">Tutor View</span>
         <span id="snapshot-banner-details">Viewing a shared student revision plan.</span>
       </div>
       <div class="snapshot-banner-actions">
-        <button id="btn-import-snapshot" class="btn btn-sm btn-primary" type="button">Save to This Device</button>
-        <button id="btn-exit-snapshot" class="btn btn-sm btn-ghost" type="button">Return to My Plan</button>
+        <button id="btn-import-snapshot" class="btn btn-sm btn-primary" type="button">Save Copy</button>
+        <button id="btn-exit-snapshot" class="btn btn-sm btn-ghost" type="button">Exit</button>
       </div>
     </div>
   </div>
 
-  <!-- Top Application Header -->
+  <!-- Calm, Minimal Top Header -->
   <header class="app-header">
     <div class="container header-inner">
       <div class="brand-block">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 3h6M10 3v5.6L5.1 17.5A2 2 0 0 0 6.8 20.5h10.4a2 2 0 0 0 1.7-3L14 8.6V3"/>
             <path d="M8.5 14.5h7"/>
           </svg>
         </div>
         <div class="brand-titles">
           <h1 class="app-title">Science Revision Schedule</h1>
-          <p class="app-subtitle">AQA Combined Science: Trilogy (8464)</p>
+          <span class="app-subtitle">AQA Combined Science 8464</span>
         </div>
       </div>
 
-      <!-- Desktop Primary Navigation -->
-      <nav class="desktop-nav" aria-label="Primary navigation">
+      <!-- Desktop 3-Tab Navigation -->
+      <nav class="desktop-nav" aria-label="Main navigation">
         <button id="nav-checklist" class="nav-tab active" data-view="checklist" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>Checklist</span>
         </button>
         <button id="nav-priorities" class="nav-tab" data-view="priorities" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h6"/></svg>
-          <span>Priorities &amp; Tutor</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          <span>Priorities</span>
           <span id="nav-urgent-count" class="nav-badge hidden">0</span>
         </button>
         <button id="nav-timetable" class="nav-tab" data-view="timetable" type="button">
@@ -65,318 +63,330 @@
         </button>
       </nav>
 
-      <!-- Header Utilities: Student Name, Tier, Save Status, Share -->
-      <div class="header-controls">
-        <div class="student-field">
-          <label for="input-student-name" class="sr-only">Student name</label>
-          <input id="input-student-name" type="text" maxlength="40" placeholder="Student name…" autocomplete="name" />
-        </div>
-
-        <div class="tier-switch" role="group" aria-label="Exam Tier">
-          <button id="btn-tier-higher" class="tier-btn active" data-tier="higher" type="button" title="Higher Tier (includes HT only topics)">Higher</button>
-          <button id="btn-tier-foundation" class="tier-btn" data-tier="foundation" type="button" title="Foundation Tier (hides HT only topics)">Foundation</button>
-        </div>
-
-        <button id="btn-open-share" class="btn btn-outline btn-icon-label" type="button" title="Share progress with your tutor or back up data">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-          <span class="hide-xs">Tutor Share</span>
-        </button>
-
-        <span id="save-indicator" class="save-indicator" aria-live="polite" title="Changes save automatically in your browser">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      <!-- Minimal Right Actions: Save Status + Profile/Settings Button -->
+      <div class="header-right">
+        <span id="save-indicator" class="save-pill" aria-live="polite" title="All progress saves automatically on this device">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <span id="save-indicator-text">Saved</span>
         </span>
+
+        <button id="btn-open-profile" class="profile-btn" type="button" aria-label="Student settings and Tutor Share">
+          <span id="header-profile-label" class="profile-name">Higher Tier</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="app-main container">
     <!-- =========================================================
          VIEW 1: SCIENCE REVISION CHECKLIST
     ========================================================== -->
     <section id="view-checklist" class="view-section active" aria-label="Science Revision Checklist">
-      <!-- June 2027 Paper 1 Exam Countdown Bar -->
-      <div id="exam-strip" class="exam-strip" aria-label="Upcoming AQA 8464 June 2027 Paper 1 exam dates"></div>
+      <!-- Friendly 3-Subject Selector Cards (Biology / Chemistry / Physics) -->
+      <div id="subject-tabs-grid" class="subject-switcher" role="tablist" aria-label="Choose a science subject"></div>
 
-      <!-- Compact Confidence Legend & Overall Progress -->
-      <div class="checklist-summary-bar">
-        <div class="progress-overview">
-          <div class="progress-text-row">
-            <span class="progress-heading">Syllabus Confidence Progress</span>
-            <span id="checklist-progress-meta" class="progress-meta">0 / 225 topics rated</span>
-          </div>
-          <div class="progress-track" aria-hidden="true">
-            <div id="checklist-progress-fill" class="progress-fill" style="width: 0%"></div>
-          </div>
+      <!-- Focused Checklist Toolbar: Search + Quick Filter Pills -->
+      <div class="checklist-toolbar">
+        <div class="search-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <label for="input-topic-search" class="sr-only">Search topics</label>
+          <input id="input-topic-search" type="search" placeholder="Find a topic (e.g. osmosis, electrolysis, forces)…" />
         </div>
-        <div class="rating-legend" aria-label="Star rating key">
-          <span class="legend-item"><strong class="legend-dot dot-0">0★</strong> Not confident</span>
-          <span class="legend-item"><strong class="legend-dot dot-1">1★</strong> Needs work</span>
-          <span class="legend-item"><strong class="legend-dot dot-2">2★</strong> Getting there</span>
-          <span class="legend-item"><strong class="legend-dot dot-3">3★</strong> Very confident</span>
+
+        <div class="quick-filters" role="group" aria-label="Filter checklist">
+          <button class="filter-pill active" data-filter-mode="all" type="button">All</button>
+          <button class="filter-pill" data-filter-mode="unrated" type="button">Unrated</button>
+          <button class="filter-pill" data-filter-mode="urgent" type="button">Needs Work (0–1★)</button>
+          <button class="filter-pill" data-filter-mode="practicals" type="button">Practicals</button>
         </div>
       </div>
 
-      <!-- Filters & Search Toolbar -->
-      <div class="filter-toolbar">
-        <div class="subject-pills" role="tablist" aria-label="Filter by science subject">
-          <button class="subject-pill active" data-subject="all" type="button">All Science</button>
-          <button class="subject-pill pill-biology" data-subject="biology" type="button">Biology</button>
-          <button class="subject-pill pill-chemistry" data-subject="chemistry" type="button">Chemistry</button>
-          <button class="subject-pill pill-physics" data-subject="physics" type="button">Physics</button>
-        </div>
-
-        <div class="filter-controls">
-          <div class="search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <label for="input-topic-search" class="sr-only">Search syllabus topics</label>
-            <input id="input-topic-search" type="search" placeholder="Search topic or code (e.g. osmosis)…" />
-          </div>
-
-          <select id="select-paper-filter" class="select-control" aria-label="Filter by exam paper">
-            <option value="all">Paper 1 &amp; 2</option>
-            <option value="1">Paper 1 Only</option>
-            <option value="2">Paper 2 Only</option>
-          </select>
-
-          <select id="select-rating-filter" class="select-control" aria-label="Filter by confidence rating">
-            <option value="all">All Confidence</option>
-            <option value="unrated">Unrated Only</option>
-            <option value="0">0★ Not Confident</option>
-            <option value="1">1★ Needs Work</option>
-            <option value="2">2★ Getting There</option>
-            <option value="3">3★ Very Confident</option>
-          </select>
-
-          <label class="toggle-chip" for="chk-rp-only">
-            <input id="chk-rp-only" type="checkbox" />
-            <span>Practicals Only</span>
-          </label>
-
-          <button id="btn-toggle-expand-all" class="btn btn-subtle btn-sm" type="button">Collapse All</button>
+      <!-- Subtle Guide Strip -->
+      <div class="rating-guide-bar">
+        <span class="guide-prompt">Rate how confident you feel on each topic:</span>
+        <div class="guide-scale">
+          <span class="scale-chip chip-0">0★ Not confident</span>
+          <span class="scale-chip chip-1">1★ Needs work</span>
+          <span class="scale-chip chip-2">2★ Getting there</span>
+          <span class="scale-chip chip-3">3★ Very confident</span>
         </div>
       </div>
 
-      <!-- Checklist Units Container -->
-      <div id="checklist-container" class="units-list"></div>
+      <!-- Paper 1 & Paper 2 Grouped Collapsible Units -->
+      <div id="checklist-container" class="papers-stack"></div>
     </section>
 
     <!-- =========================================================
-         VIEW 2: REVISION PRIORITIES & TUTOR AT-A-GLANCE
+         VIEW 2: REVISION PRIORITIES & TUTOR OVERVIEW
     ========================================================== -->
     <section id="view-priorities" class="view-section" aria-label="Revision Priorities and Tutor Overview">
-      <div class="section-header-row">
+      <div class="page-intro">
         <div>
-          <h2 class="section-title">Revision Priorities &amp; Tutor Overview</h2>
-          <p class="section-desc">Automatically ranked from your 0–3 star ratings, weighted by Paper 1 exam dates (May 2027) and Required Practicals.</p>
+          <h2 class="page-heading">Revision Priorities</h2>
+          <p class="page-lead">Automatically ranked from your star ratings so you and your tutor know what to tackle first.</p>
         </div>
-        <div class="section-actions">
-          <button id="btn-sync-to-timetable" class="btn btn-primary btn-sm" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
-            <span>Send Top Priorities to Timetable</span>
-          </button>
-          <button id="btn-print-report" class="btn btn-outline btn-sm" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Print / PDF</span>
-          </button>
+        <div class="page-actions">
+          <button id="btn-sync-to-timetable" class="btn btn-primary" type="button">Fill Timetable with Priorities</button>
+          <button id="btn-share-from-priorities" class="btn btn-outline" type="button">Share with Tutor</button>
+          <button id="btn-print-report" class="btn btn-subtle" type="button">Print / PDF</button>
         </div>
       </div>
 
-      <!-- Tutor At-a-Glance Subject Cards -->
-      <div id="tutor-subject-grid" class="subject-readiness-grid"></div>
+      <!-- Tutor At-a-Glance: 3 Subject Health Cards with Visual Stacked Bar -->
+      <div id="tutor-subject-grid" class="readiness-grid"></div>
 
-      <!-- Unrated Warning Callout (if any) -->
-      <div id="unrated-callout" class="callout-strip hidden"></div>
+      <!-- Unrated Reminder (only shown when helpful) -->
+      <div id="unrated-callout" class="gentle-callout hidden"></div>
 
-      <!-- Two-Column Desktop Split: Ranked Priority Queue + Weakest Units Breakdown -->
+      <!-- Main Priority Layout -->
       <div class="priorities-layout">
-        <!-- Left / Primary: Ranked Priority List -->
-        <div class="priority-queue-panel">
-          <div class="panel-header">
-            <h3 class="panel-title">Prioritised Topic Queue</h3>
-            <div class="priority-filter-row">
-              <select id="select-priority-subject" class="select-control select-sm" aria-label="Filter priorities by subject">
-                <option value="all">All Subjects</option>
-                <option value="biology">Biology</option>
-                <option value="chemistry">Chemistry</option>
-                <option value="physics">Physics</option>
-              </select>
-              <select id="select-priority-band" class="select-control select-sm" aria-label="Filter priorities by urgency">
-                <option value="needs-work">Urgent (0★ &amp; 1★)</option>
-                <option value="all">All Rated Topics</option>
-                <option value="0">Critical Only (0★)</option>
-                <option value="1">High Only (1★)</option>
-                <option value="2">Medium Only (2★)</option>
-                <option value="3">Confident Only (3★)</option>
-              </select>
+        <div class="card-panel">
+          <div class="card-panel-head">
+            <div>
+              <h3 class="card-panel-title">Priority Topic List</h3>
+              <p class="card-panel-sub">Lowest confidence &amp; earliest Paper 1 exams appear first</p>
             </div>
           </div>
+
+          <!-- Clean Pill Filters (no clunky dropdowns!) -->
+          <div class="priority-pills-bar">
+            <div class="pill-group" id="priority-subject-pills" role="group" aria-label="Filter by subject">
+              <button class="filter-pill active" data-psubj="all" type="button">All Science</button>
+              <button class="filter-pill" data-psubj="biology" type="button">Biology</button>
+              <button class="filter-pill" data-psubj="chemistry" type="button">Chemistry</button>
+              <button class="filter-pill" data-psubj="physics" type="button">Physics</button>
+            </div>
+            <div class="pill-group" id="priority-band-pills" role="group" aria-label="Filter by priority">
+              <button class="filter-pill active" data-pband="needs-work" type="button">Urgent (0–1★)</button>
+              <button class="filter-pill" data-pband="0" type="button">0★ Only</button>
+              <button class="filter-pill" data-pband="2" type="button">2★ Medium</button>
+              <button class="filter-pill" data-pband="all" type="button">All Rated</button>
+            </div>
+          </div>
+
           <div id="priority-list-container" class="priority-list"></div>
         </div>
 
-        <!-- Right / Secondary: Weakest Units Heatmap for Tutor -->
-        <aside class="weakest-units-panel" aria-label="Weakest syllabus units">
-          <div class="panel-header">
-            <h3 class="panel-title">Weakest Units (Tutor Glance)</h3>
-            <span class="panel-hint">Lowest avg ★ first</span>
+        <aside class="card-panel" aria-label="Weakest chapters at a glance">
+          <div class="card-panel-head">
+            <div>
+              <h3 class="card-panel-title">Weakest Chapters</h3>
+              <p class="card-panel-sub">Tutor at-a-glance chapter summary</p>
+            </div>
           </div>
-          <div id="weakest-units-container" class="weakest-units-list"></div>
+          <div id="weakest-units-container" class="weakest-list"></div>
         </aside>
       </div>
     </section>
 
     <!-- =========================================================
-         VIEW 3: REVISION TIMETABLE (POMODORO 25-MIN, 5PM–10PM)
+         VIEW 3: POMODORO REVISION TIMETABLE (5PM – 10PM BEDTIME)
     ========================================================== -->
-    <section id="view-timetable" class="view-section" aria-label="Revision Timetable">
-      <div class="section-header-row">
+    <section id="view-timetable" class="view-section" aria-label="Pomodoro Revision Timetable">
+      <div class="page-intro">
         <div>
-          <h2 class="section-title">GCSE Pomodoro Revision Timetable</h2>
-          <p class="section-desc">School mornings protected · Active evening revision <strong>17:00 – 22:00 (Bedtime)</strong> in focused <strong>25-minute Pomodoro</strong> slots with one mandatory weekend rest day.</p>
+          <h2 class="page-heading">Revision Timetable</h2>
+          <p class="page-lead">School mornings protected · Focused <strong>25-min Pomodoro</strong> sessions from <strong>5:00 PM to 10:00 PM</strong> (bedtime) across all your GCSEs.</p>
         </div>
-        <div class="section-actions">
-          <button id="btn-manage-subjects" class="btn btn-outline btn-sm" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            <span>My GCSE Subjects</span>
-          </button>
-          <button id="btn-auto-generate" class="btn btn-primary btn-sm" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-            <span>Auto-Generate Timetable</span>
-          </button>
+        <div class="page-actions" id="tt-header-actions">
+          <button id="btn-manage-subjects" class="btn btn-outline" type="button">Edit GCSE Subjects</button>
+          <button id="btn-auto-generate" class="btn btn-primary" type="button">Auto-Build Plan</button>
         </div>
       </div>
 
-      <!-- Mandatory Day Off Gate (shown prominently until student chooses Saturday or Sunday) -->
+      <!-- Step 1: Mandatory Weekend Day Off Prompt -->
       <div id="day-off-gate" class="day-off-gate hidden">
-        <div class="gate-content">
-          <span class="gate-eyebrow">Step 1 · Required Rest Policy</span>
-          <h3>Choose Your Mandatory Day Off</h3>
-          <p>Rest is essential for memory consolidation and avoiding burnout. Pick either <strong>Saturday</strong> or <strong>Sunday</strong> as your protected no-revision day to unlock your weekly Pomodoro timetable.</p>
-          <div class="gate-choices">
-            <button id="btn-gate-sat" class="day-choice-card" data-dayoff="sat" type="button">
-              <span class="day-choice-title">Saturday Off</span>
-              <span class="day-choice-sub">Rest all day Saturday · Revise Mon–Fri &amp; Sunday (17:00–22:00)</span>
-            </button>
-            <button id="btn-gate-sun" class="day-choice-card" data-dayoff="sun" type="button">
-              <span class="day-choice-title">Sunday Off</span>
-              <span class="day-choice-sub">Rest all day Sunday · Revise Mon–Fri &amp; Saturday (17:00–22:00)</span>
-            </button>
-          </div>
+        <div class="gate-badge">Required before starting</div>
+        <h3>Pick Your Weekly Day Off</h3>
+        <p>Every revision timetable needs one full rest day so your brain can consolidate what you've learnt. Choose <strong>Saturday</strong> or <strong>Sunday</strong> — that day stays completely free of revision.</p>
+        <div class="gate-choices">
+          <button id="btn-gate-sat" class="day-choice-card" data-dayoff="sat" type="button">
+            <span class="day-choice-title">Take Saturday Off</span>
+            <span class="day-choice-sub">Rest all Saturday · Revise Mon–Fri &amp; Sunday evenings (5–10 PM)</span>
+          </button>
+          <button id="btn-gate-sun" class="day-choice-card" data-dayoff="sun" type="button">
+            <span class="day-choice-title">Take Sunday Off</span>
+            <span class="day-choice-sub">Rest all Sunday · Revise Mon–Fri &amp; Saturday evenings (5–10 PM)</span>
+          </button>
         </div>
       </div>
 
-      <!-- Active Timetable Controls & Grid (shown once Day Off is selected) -->
+      <!-- Active Timetable Workspace -->
       <div id="timetable-workspace" class="hidden">
-        <!-- Settings Strip -->
-        <div class="timetable-controls-card">
-          <div class="tt-control-group">
-            <span class="tt-control-label">Mandatory Day Off</span>
-            <div class="segmented-control" role="group" aria-label="Choose mandatory day off">
+        <!-- Simple Control Strip -->
+        <div class="tt-toolbar-card">
+          <div class="tt-toolbar-group">
+            <span class="tt-label">Mandatory Day Off</span>
+            <div class="seg-control" role="group" aria-label="Mandatory day off">
               <button id="btn-dayoff-sat" class="seg-btn" data-dayoff="sat" type="button">Saturday Off</button>
               <button id="btn-dayoff-sun" class="seg-btn" data-dayoff="sun" type="button">Sunday Off</button>
             </div>
           </div>
 
-          <div class="tt-control-group">
-            <label class="tt-control-label" for="select-pomodoros-per-day">Pomodoros / Evening</label>
-            <select id="select-pomodoros-per-day" class="select-control select-sm">
-              <option value="2">2 slots (50 mins)</option>
-              <option value="3">3 slots (1h 15m)</option>
-              <option value="4" selected>4 slots (1h 40m · Recommended)</option>
-              <option value="5">5 slots (2h 05m)</option>
-              <option value="6">6 slots (2h 30m)</option>
-              <option value="7">7 slots (2h 55m)</option>
-              <option value="8">8 slots (3h 20m)</option>
+          <div class="tt-toolbar-group">
+            <label class="tt-label" for="select-pomodoros-per-day">Sessions / Evening</label>
+            <select id="select-pomodoros-per-day" class="clean-select">
+              <option value="2">2 × 25m (50 min)</option>
+              <option value="3">3 × 25m (1h 15m)</option>
+              <option value="4" selected>4 × 25m (1h 40m)</option>
+              <option value="5">5 × 25m (2h 05m)</option>
+              <option value="6">6 × 25m (2h 30m)</option>
             </select>
           </div>
 
-          <div class="tt-control-group">
-            <label class="tt-control-label" for="select-dinner-slot">Dinner Break</label>
-            <select id="select-dinner-slot" class="select-control select-sm">
-              <option value="17:30">17:30 – 18:30</option>
-              <option value="18:00">18:00 – 19:00</option>
-              <option value="18:30" selected>18:30 – 19:30</option>
-              <option value="19:00">19:00 – 20:00</option>
+          <div class="tt-toolbar-group">
+            <label class="tt-label" for="select-dinner-slot">Dinner Break</label>
+            <select id="select-dinner-slot" class="clean-select">
+              <option value="17:30">5:30 – 6:30 PM</option>
+              <option value="18:00">6:00 – 7:00 PM</option>
+              <option value="18:30" selected>6:30 – 7:30 PM</option>
+              <option value="19:00">7:00 – 8:00 PM</option>
               <option value="none">No fixed break</option>
             </select>
           </div>
 
-          <div class="tt-stats-pill" id="tt-weekly-summary">
-            0 / 0 Pomodoros done
-          </div>
+          <div class="tt-progress-badge" id="tt-weekly-summary">0 / 0 done</div>
         </div>
 
-        <!-- GCSE Subjects Coverage Strip -->
-        <div id="gcse-coverage-bar" class="gcse-coverage-bar" aria-label="GCSE subjects scheduled this week"></div>
+        <!-- GCSE Subjects Scheduled Strip -->
+        <div id="gcse-coverage-bar" class="coverage-strip" aria-label="Your GCSE subjects this week"></div>
 
-        <!-- Mobile / Tablet Day Switcher -->
-        <div id="mobile-day-tabs" class="mobile-day-tabs" role="tablist" aria-label="Select day of week"></div>
+        <!-- Day Picker Bar (visible on tablet & mobile, plus helpful quick jump) -->
+        <div id="mobile-day-tabs" class="day-tabs" role="tablist" aria-label="Choose day of the week"></div>
 
-        <!-- Weekly Schedule Grid (Desktop 7-col / Mobile single active day) -->
-        <div id="timetable-grid-container" class="timetable-grid-wrapper"></div>
+        <!-- Clean Schedule Container (Desktop Week View + Mobile/Tablet Day View) -->
+        <div id="timetable-grid-container" class="schedule-surface"></div>
 
-        <div class="timetable-footer-actions">
-          <button id="btn-reset-completed" class="btn btn-subtle btn-sm" type="button">Reset Completed Ticks</button>
-          <button id="btn-clear-timetable" class="btn btn-subtle btn-sm btn-danger-text" type="button">Clear All Slots</button>
+        <div class="tt-bottom-bar">
+          <span class="tt-tip">Tap any session card to start its 25-minute Pomodoro timer, tick it off, or change the subject.</span>
+          <div class="tt-bottom-btns">
+            <button id="btn-reset-completed" class="btn btn-subtle btn-sm" type="button">Reset Ticks</button>
+            <button id="btn-clear-timetable" class="btn btn-subtle btn-sm btn-danger" type="button">Clear Schedule</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar (< 640px) -->
+  <!-- Mobile Bottom Navigation Bar -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <button class="mobile-nav-btn active" data-view="checklist" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>Checklist</span>
     </button>
     <button class="mobile-nav-btn" data-view="priorities" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h6"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
       <span>Priorities</span>
       <span id="mobile-urgent-dot" class="mobile-dot hidden"></span>
     </button>
     <button class="mobile-nav-btn" data-view="timetable" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
       <span>Timetable</span>
     </button>
   </nav>
 
   <!-- =========================================================
-       MODAL 1: EDIT TIMETABLE SLOT
+       MODAL: STUDENT PROFILE, TIER & TUTOR SHARE
+  ========================================================== -->
+  <div id="modal-profile" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-profile-title" class="modal-title">Student Settings &amp; Tutor Share</h3>
+          <p class="modal-subtitle">Changes save automatically in your browser every time you visit.</p>
+        </div>
+        <button class="modal-close" data-close-modal="modal-profile" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-row">
+          <div class="form-group">
+            <label for="input-student-name">Student Name</label>
+            <input id="input-student-name" type="text" class="text-input full-width" maxlength="40" placeholder="Enter your name…" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label>AQA Science Tier</label>
+            <div class="seg-control full-seg" role="group" aria-label="Exam tier">
+              <button id="btn-tier-higher" class="seg-btn active" data-tier="higher" type="button">Higher Tier (HT)</button>
+              <button id="btn-tier-foundation" class="seg-btn" data-tier="foundation" type="button">Foundation Tier</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-divider"></div>
+
+        <div class="form-group">
+          <label for="input-share-url">Send Live Snapshot to Your Tutor</label>
+          <p class="field-hint">Copy and send this link to your tutor so they can immediately view your rated checklist, priority list, and timetable.</p>
+          <div class="copy-row">
+            <input id="input-share-url" type="text" class="text-input mono-input" readonly />
+            <button id="btn-copy-share-url" class="btn btn-primary" type="button">Copy Link</button>
+          </div>
+        </div>
+
+        <div class="modal-divider"></div>
+
+        <div class="backup-row">
+          <div>
+            <strong>Transfer Between Devices</strong>
+            <p class="field-hint">Export or restore a backup file of your progress.</p>
+          </div>
+          <div class="backup-btns">
+            <button id="btn-export-json" class="btn btn-outline btn-sm" type="button">Download Backup</button>
+            <label class="btn btn-outline btn-sm" for="input-import-json">Restore Backup</label>
+            <input id="input-import-json" type="file" accept="application/json,.json" class="sr-only" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: TIMETABLE SESSION DETAIL, TIMER & EDITOR
   ========================================================== -->
   <div id="modal-slot" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-slot-title">
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3 id="modal-slot-title" class="modal-title">Edit Pomodoro Slot</h3>
-          <p id="modal-slot-subtitle" class="modal-subtitle">Monday · 17:00 – 17:25 (25 min)</p>
+          <h3 id="modal-slot-title" class="modal-title">Pomodoro Session</h3>
+          <p id="modal-slot-subtitle" class="modal-subtitle">Monday · 5:00 – 5:25 PM</p>
         </div>
-        <button class="modal-close" data-close-modal="modal-slot" type="button" aria-label="Close dialog">&times;</button>
+        <button class="modal-close" data-close-modal="modal-slot" type="button" aria-label="Close">&times;</button>
       </div>
+
+      <!-- Quick Study Action Bar (shown when slot already has a study subject) -->
+      <div id="slot-quick-actions" class="slot-quick-actions hidden">
+        <button id="btn-slot-launch-timer" class="btn btn-primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Start 25m Timer</span>
+        </button>
+        <button id="btn-slot-toggle-complete" class="btn btn-outline" type="button">Mark Complete ✓</button>
+      </div>
+
       <form id="form-slot-editor" class="modal-body">
         <div class="form-group">
-          <label for="slot-type-select">Slot Activity</label>
-          <select id="slot-type-select" class="select-control full-width">
-            <option value="study">GCSE Revision (25-min Pomodoro)</option>
-            <option value="break">Dinner / Rest Break</option>
-            <option value="free">Free Time (Empty)</option>
+          <label for="slot-type-select">What are you doing in this slot?</label>
+          <select id="slot-type-select" class="clean-select full-width">
+            <option value="study">25-min GCSE Revision (Pomodoro)</option>
+            <option value="break">Dinner / Break</option>
+            <option value="free">Leave Free</option>
           </select>
         </div>
 
         <div id="slot-study-fields">
           <div class="form-group">
             <label for="slot-subject-select">GCSE Subject</label>
-            <select id="slot-subject-select" class="select-control full-width"></select>
+            <select id="slot-subject-select" class="clean-select full-width"></select>
           </div>
 
           <div id="slot-science-topic-group" class="form-group hidden">
-            <label for="slot-topic-select">Science Focus Topic (ordered by priority)</label>
-            <select id="slot-topic-select" class="select-control full-width"></select>
+            <label for="slot-topic-select">Science Focus Topic (priority order)</label>
+            <select id="slot-topic-select" class="clean-select full-width"></select>
           </div>
 
           <div class="form-group">
-            <label for="slot-custom-note">Focus Note (optional)</label>
-            <input id="slot-custom-note" type="text" class="text-input full-width" maxlength="80" placeholder="e.g. Past paper Qs, flashcards, equations…" />
+            <label for="slot-custom-note">Session Note (optional)</label>
+            <input id="slot-custom-note" type="text" class="text-input full-width" maxlength="80" placeholder="e.g. Past paper questions, flashcards…" />
           </div>
         </div>
 
@@ -394,32 +404,32 @@
   </div>
 
   <!-- =========================================================
-       MODAL 2: MANAGE GCSE SUBJECTS
+       MODAL: MANAGE GCSE SUBJECTS
   ========================================================== -->
   <div id="modal-subjects" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-subjects-title">
-    <div class="modal-card modal-card-wide">
+    <div class="modal-card modal-wide">
       <div class="modal-header">
         <div>
           <h3 id="modal-subjects-title" class="modal-title">My GCSE Subjects</h3>
-          <p class="modal-subtitle">Add every subject you study so your Pomodoro timetable covers all of your GCSEs.</p>
+          <p class="modal-subtitle">Your timetable automatically includes every GCSE subject listed here.</p>
         </div>
-        <button class="modal-close" data-close-modal="modal-subjects" type="button" aria-label="Close dialog">&times;</button>
+        <button class="modal-close" data-close-modal="modal-subjects" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="form-group">
-          <label>Active GCSE Subjects</label>
-          <div id="active-subjects-list" class="subject-chips-grid"></div>
+          <label>Your Active GCSEs</label>
+          <div id="active-subjects-list" class="chips-wrap"></div>
         </div>
 
         <div class="form-group">
-          <label>Quick-Add Common GCSEs</label>
-          <div id="suggested-subjects-list" class="suggested-chips-grid"></div>
+          <label>Tap to Add Other GCSEs</label>
+          <div id="suggested-subjects-list" class="chips-wrap"></div>
         </div>
 
-        <form id="form-add-custom-subject" class="custom-subject-row">
-          <label for="input-custom-subject" class="sr-only">Add custom GCSE subject</label>
-          <input id="input-custom-subject" type="text" class="text-input" maxlength="36" placeholder="Add another subject (e.g. Economics, Sociology)…" />
-          <button class="btn btn-primary btn-sm" type="submit">Add Subject</button>
+        <form id="form-add-custom-subject" class="copy-row" style="margin-top:16px;">
+          <label for="input-custom-subject" class="sr-only">Custom GCSE subject</label>
+          <input id="input-custom-subject" type="text" class="text-input" maxlength="36" placeholder="Add another subject (e.g. Economics)…" />
+          <button class="btn btn-primary" type="submit">Add</button>
         </form>
       </div>
       <div class="modal-footer">
@@ -429,22 +439,23 @@
   </div>
 
   <!-- =========================================================
-       MODAL 3: 25-MIN POMODORO TIMER
+       MODAL: 25-MINUTE POMODORO FOCUS TIMER
   ========================================================== -->
   <div id="modal-timer" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-timer-title">
-    <div class="modal-card modal-card-timer">
+    <div class="modal-card modal-timer">
       <div class="modal-header">
         <div>
-          <h3 id="modal-timer-title" class="modal-title">Pomodoro Focus Timer</h3>
-          <p id="timer-session-meta" class="modal-subtitle">25-minute focused study session</p>
+          <h3 id="modal-timer-title" class="modal-title">Pomodoro Timer</h3>
+          <p id="timer-session-meta" class="modal-subtitle">25-minute focused revision</p>
         </div>
-        <button class="modal-close" data-close-modal="modal-timer" type="button" aria-label="Close timer">&times;</button>
+        <button class="modal-close" data-close-modal="modal-timer" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body timer-body">
-        <div class="timer-mode-tabs">
+        <div class="seg-control">
           <button id="btn-timer-focus" class="seg-btn active" type="button">25m Focus</button>
           <button id="btn-timer-break" class="seg-btn" type="button">5m Break</button>
         </div>
+
         <div class="timer-ring-wrap">
           <svg class="timer-ring" viewBox="0 0 180 180" aria-hidden="true">
             <circle class="timer-ring-bg" cx="90" cy="90" r="80" />
@@ -455,7 +466,8 @@
             <span id="timer-phase-label" class="timer-phase">Focus Session</span>
           </div>
         </div>
-        <div class="timer-controls">
+
+        <div class="timer-actions">
           <button id="btn-timer-toggle" class="btn btn-primary" type="button">Start Focus</button>
           <button id="btn-timer-reset" class="btn btn-outline" type="button">Reset</button>
           <button id="btn-timer-complete" class="btn btn-subtle" type="button">Mark Done ✓</button>
@@ -464,48 +476,6 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 4: TUTOR SHARE & BACKUP
-  ========================================================== -->
-  <div id="modal-share" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-share-title">
-    <div class="modal-card modal-card-wide">
-      <div class="modal-header">
-        <div>
-          <h3 id="modal-share-title" class="modal-title">Share with Tutor &amp; Backup</h3>
-          <p class="modal-subtitle">Your progress auto-saves on this device. Send a live snapshot link to your tutor anytime.</p>
-        </div>
-        <button class="modal-close" data-close-modal="modal-share" type="button" aria-label="Close dialog">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="share-box">
-          <label for="input-share-url">Live Tutor Snapshot Link</label>
-          <p class="share-help">When your tutor opens this link, they immediately see your rated checklist, priority queue, and weekly timetable — no login needed.</p>
-          <div class="share-url-row">
-            <input id="input-share-url" type="text" class="text-input mono-input" readonly />
-            <button id="btn-copy-share-url" class="btn btn-primary btn-sm" type="button">Copy Link</button>
-          </div>
-        </div>
-
-        <div class="backup-divider"></div>
-
-        <div class="backup-grid">
-          <div class="backup-card">
-            <h4>Download Backup File</h4>
-            <p>Save a <code>.json</code> copy of your ratings and timetable to transfer between devices.</p>
-            <button id="btn-export-json" class="btn btn-outline btn-sm" type="button">Export JSON</button>
-          </div>
-          <div class="backup-card">
-            <h4>Restore Backup File</h4>
-            <p>Load a previously exported Science Revision Schedule <code>.json</code> file.</p>
-            <label class="btn btn-outline btn-sm file-btn" for="input-import-json">Import JSON</label>
-            <input id="input-import-json" type="file" accept="application/json,.json" class="sr-only" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/app.js"></script>
